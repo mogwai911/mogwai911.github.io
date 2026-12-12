@@ -125,3 +125,28 @@ test('the first greeting stays usable on a slow connection and after a failed re
   await expect(still).toBeVisible();
   expect(attempts).toBe(2);
 });
+
+test('a touch visitor can open the walkthrough during page entry',async({browser,browserName,baseURL})=>{
+  const page=await browser.newPage({
+    baseURL, viewport:{width:375,height:667}, hasTouch:true,
+    isMobile:browserName!=='firefox', reducedMotion:'no-preference',
+  });
+  try {
+    await page.goto('/zh/#selected');
+    await page.locator('.home-selected .case-link').first().tap();
+    await page.waitForURL('**/zh/projects/tb2-diagnostics/');
+    // A locator tap can silently retry until a transition has ended. Check
+    // which element actually receives the first touch before dispatching it.
+    const target=await page.locator('.case-identity .button').evaluate(async button=>{
+      await document.fonts.ready;
+      await new Promise<void>(resolve=>requestAnimationFrame(()=>resolve()));
+      const box=button.getBoundingClientRect();
+      const x=box.x+box.width/2,y=box.y+box.height/2;
+      return {x,y,ready:button.contains(document.elementFromPoint(x,y))};
+    });
+    expect(target.ready).toBe(true);
+    await page.touchscreen.tap(target.x,target.y);
+    await expect(page).toHaveURL(/\/zh\/projects\/tb2-diagnostics\/walkthrough\/$/);
+    await expect(page.locator('.socket-demo')).toBeVisible();
+  } finally {await page.close();}
+});

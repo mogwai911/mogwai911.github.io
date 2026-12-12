@@ -252,11 +252,19 @@ p:lang(zh-CN) { text-align: start; }
   .email-row a { font-size: clamp(0.875rem,5.17cqi,1.125rem); }
   .email-row a .icon { display: none; }
 }
-@media (prefers-reduced-motion: no-preference) {
+/* A full-page transition captures taps on the outgoing snapshot. Keep the
+   incoming page interactive on phones and on touch-capable laptops. */
+@media (prefers-reduced-motion: no-preference) and (hover:hover) and (pointer:fine) and (not (any-pointer:coarse)) {
   @view-transition { navigation: auto; }
-  html { scroll-behavior: smooth; }
   ::view-transition-group(root) { animation-duration: .28s; }
   .masthead { view-transition-name: masthead; }
+}
+@media (prefers-reduced-motion: no-preference) and (any-pointer:coarse) {
+  main { animation: touch-entry .18s ease-out; }
+  @keyframes touch-entry { from { opacity: .86; } }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
   .mobile-menu[open] nav { animation: enter .25s var(--ease) both; }
   @keyframes enter { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
 }
