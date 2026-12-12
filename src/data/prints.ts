@@ -29,4 +29,3 @@ export const art = [
     alt: { en: 'A red sun rises behind the black ink slopes of Huashan.', zh: '华山群峰呈浓淡相间的墨色，朱日从峰后升起。' },
   },
 ];
-

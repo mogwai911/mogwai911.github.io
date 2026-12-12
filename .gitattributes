@@ -1,0 +1,13 @@
+# POSIX entry points and rows read by shell scripts must retain LF.
+*.sh    text eol=lf
+*.tsv   text eol=lf
+# The standalone reader embeds these styles, scripts and chapters verbatim.
+*.mjs   text eol=lf
+*.js    text eol=lf
+*.ts    text eol=lf
+*.css   text eol=lf
+*.html  text eol=lf
+*.astro text eol=lf
+*.md    text eol=lf
+*.svg   text eol=lf
+*.txt   text eol=lf
