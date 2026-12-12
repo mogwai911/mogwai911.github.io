@@ -1,36 +1,21 @@
 ---
 import type { Lang, ProjectCase } from '../data/content';
-import { repository } from '../data/atlas';
+import AgreementTable from './AgreementTable.astro';
+import { repository, walkthrough, localize } from '../data/atlas';
 import Icon from './Icon.astro';
 interface Props { lang:Lang; project:ProjectCase }
 const {lang, project} = Astro.props;
 const zh=lang==='zh';
 const tb2=project.slug==='tb2-diagnostics';
-const reports = [
-  {label:zh?'开发集':'Development',n:25,strict:88,relaxed:92},
-  {label:zh?'测试集':'Test',n:20,strict:70,relaxed:75},
-];
 ---
 {tb2 && <div class="scores">
-  <table>
-    <caption>{zh?'诊断标签与人工判断的一致率':'Agreement with human diagnosis'}</caption>
-    <thead>
-      <tr><th scope="col">{zh?'样本':'Sample'}</th><th scope="col">{zh?'严格':'Strict'}</th><th scope="col">{zh?'宽松':'Relaxed'}</th></tr>
-    </thead>
-    <tbody>
-      {reports.map(report=><tr>
-        <th scope="row">{report.label}<span class="mono">n = {report.n}</span></th>
-        {[report.strict,report.relaxed].map(value=><td><span>{value}%</span><i style={'--amount:'+value+'%'}></i></td>)}
-      </tr>)}
-    </tbody>
-  </table>
-  <p>{zh?'严格口径要求主要原因与人工标注一致。宽松口径允许主要或次要原因命中。两组数字沿用历史报告的汇总，衡量的是诊断标签的一致程度。':'Strict agreement requires the same primary cause. Relaxed agreement also counts a match in the secondary label. These are historical report totals for diagnostic agreement, distinct from task pass rates.'}</p>
-  <p>{zh?'原报告留存的逐条记录不完整，部分明细与汇总数字存在出入，无法从公开材料完整复算。':'The surviving case records are incomplete, and some counts differ from the summaries. The published data cannot reproduce every total.'}</p>
+  <AgreementTable {lang}/>
   <div class="actions">
     <a class="inline" href={repository+'/blob/main/docs/evaluation.md'} target="_blank" rel="noreferrer">{zh?'评测方法':'Evaluation notes'}<Icon name="external" size={15}/></a>
-    <a class="inline" href={repository+'/blob/main/docs/diagnostic-data.md'} target="_blank" rel="noreferrer">{zh?'数据范围与限制':'Data limitations'}<Icon name="external" size={15}/></a>
+    <a class="inline" href={localize(lang,walkthrough+'#validation')}>{zh?'查看原始计数与数据限制':'Inspect counts and data limits'}<Icon name="right" size={15}/></a>
   </div>
-  <h3>{zh?'项目复盘记录':'Project review notes'}</h3>
+  <h3>{zh?'我的复盘记录':'My project notes'}</h3>
+  <p>{zh?'以下三项来自个人复盘，公开的一致率表没有列出它们的逐条数据。':'I recorded these three figures separately. The public agreement table does not include their underlying observations.'}</p>
 </div>}
 <ul class="evidence">
   {project.evidence[lang].map(point=><li>{point}</li>)}
@@ -46,18 +31,9 @@ const reports = [
   </div>
 </div>
 <style>
-  .scores table { width:100%; margin-bottom:20px; border-collapse:collapse; }
-  caption { font-size:clamp(1.375rem,1.8vw,2rem); text-align:left; font-weight:590; margin-bottom:24px; line-height:1.35; letter-spacing:-.03em; }
-  th { text-align:left; font-weight:530; font-size:0.9375rem; }
-  td,th { width:32%; padding-block:12px; border-bottom:1px solid var(--line); }
-  thead th { border-top:1px solid var(--ink); color:var(--muted); }
-  th:first-child { width:36%; }
-  th span { margin-left:14px; color:var(--muted); font-size:0.75rem; }
-  td span { font:650 clamp(1.625rem,2.45vw,2.5rem)/1 var(--display); font-variant-numeric:tabular-nums; letter-spacing:-.043em; }
-  td i { display:block; width:80%; height:4px; margin-top:10px; background:linear-gradient(90deg,var(--jade) var(--amount),#d7dcd5 var(--amount)); }
-  .scores p { color:var(--muted); font-size:0.9375rem; margin-top:8px; }
   .scores .actions { margin-block: 15px 34px; gap:6px 22px; }
-  .scores h3 { margin-bottom:16px; }
+  .scores h3 { margin-bottom:10px; }
+  .scores p { font-size:.9375rem; color:var(--muted); margin-bottom:16px; }
   .evidence li { text-wrap:pretty; display:flex; gap:20px; align-items:baseline; border-bottom:1px solid var(--line); padding-block:16px; line-height:1.56; font-weight:510; }
   .evidence li:first-child { border-top:1px solid var(--ink); }
   .evidence li::before { content:""; display:block; flex:none; width:8px; height:8px; transform:rotate(45deg); background:var(--jade); }
@@ -66,7 +42,5 @@ const reports = [
   .limits p { margin-top:10px; font-size:clamp(1rem,1.06vw,1.125rem); color:var(--text); }
   @media(max-width:630px) {
     .limits { grid-template-columns:1fr; gap:24px; }
-    th span { display:block; margin:4px 0 0; }
-    th { font-size:0.8125rem; }
   }
 </style>

@@ -1,6 +1,6 @@
 ---
 import type { Lang, ProjectCase } from '../data/content';
-import { repository, externalCase, localize } from '../data/atlas';
+import { repository, walkthrough, localize } from '../data/atlas';
 import ScreenGallery from './ScreenGallery.astro';
 import Icon from './Icon.astro';
 interface Props { lang: Lang; project: ProjectCase }
@@ -25,7 +25,8 @@ const trace = zh ? [
     <div class="label-line"><span class="micro">{zh?'诊断结果':'Diagnosis'}</span><code>verifier_fail.misunderstanding</code></div>
     <p>{zh?'修正办法是把任务约定的路径写进验收条件，并用独立测试逐项核对名称、位置和格式。':'The next fix is to make the required path an explicit acceptance criterion. An independent test should check the name, path and format before the agent declares the task complete.'}</p>
     <div class="actions">
-      <a class="inline" target="_blank" rel="noreferrer" href={externalCase+(zh?'zh/':'')}>{zh?'查看完整诊断演示':'Open the walkthrough'}<Icon name="external" size={16}/></a>
+      <a class="inline" href={localize(lang,walkthrough)}>{zh?'逐步查看诊断依据':'Follow the diagnosis'}<Icon name="right" size={16}/></a>
+      <a class="inline" href="#scenario">{zh?'试试复核分流':'Try review routing'}<Icon name="down" size={16}/></a>
       <a class="text-link" href={repository+'/blob/main/docs/failure_cases.md'} target="_blank" rel="noreferrer">{zh?'脱敏案例来源':'Sanitized cases'}<Icon name="external" size={15}/></a>
     </div>
   </div>
@@ -40,8 +41,8 @@ const trace = zh ? [
     </div>
     <figure>
       <img width="800" height="560" loading="lazy" src="/field/huangshan-contours.svg" alt={zh?'以黄山为中心的局部等高线图':'Contour lines from a small area in Huangshan'}/>
-      <figcaption>{zh?'验证示例 · 来自本站的地形绘制，独立于原研究。':'Illustration from this site’s terrain study, independent of the research dataset.'}</figcaption>
-      <a class="inline" href={localize(lang,'/terrain/#huangshan')}>{zh?'查看高程对照':'Compare the terrain'}<Icon name="right" size={16}/></a>
+      <figcaption>{zh?'黄山等高线示意图，使用公开的 SRTM 数据绘制，独立于原研究。':'Sample contours of Huangshan drawn from public SRTM data, separate from the study.'}</figcaption>
+      <a class="text-link" rel="noreferrer" target="_blank" href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">{zh?'高程数据来源':'Elevation data credits'}<Icon name="external" size={15}/></a>
     </figure>
   </div>
 }

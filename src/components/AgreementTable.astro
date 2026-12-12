@@ -1,0 +1,62 @@
+---
+import type { Lang } from '../data/content';
+import { reports } from '../data/diagnostics';
+interface Props { lang:Lang; detail?:boolean }
+const {lang,detail=false}=Astro.props;
+const zh=lang==='zh';
+---
+  <div class="agreement">
+  <table>
+    <caption>{zh?'诊断标签与人工判断的一致率':'Agreement with human diagnosis'}</caption>
+    <thead>
+      <tr><th scope="col">{zh?'样本':'Sample'}</th><th scope="col">{zh?'严格':'Strict'}</th><th scope="col">{zh?'宽松':'Relaxed'}</th></tr>
+    </thead>
+    <tbody>
+      {reports.map(report=><tr>
+        <th scope="row">{report.label[lang]}<span class="mono">n = {report.n}</span></th>
+        {[report.strict,report.relaxed].map((count,i)=><td>
+          <b aria-hidden="true">{zh?(i?'宽松':'严格'):(i?'Relaxed':'Strict')}</b>
+          <span>{100*count/report.n}%</span>
+          {detail && <small class="mono">{count} / {report.n}</small>}
+          <i style={'--amount:'+(100*count/report.n)+'%'}></i>
+        </td>)}
+      </tr>)}
+    </tbody>
+  </table>
+  </div>
+  <p>{zh?'严格口径要求系统和人工给出相同的主因。宽松口径还接受系统的次要标签命中人工主因。':'Strict agreement requires the same primary cause. Relaxed agreement also counts the human primary cause among the system’s secondary labels.'}</p>
+  <p>{zh?'以上数字取自历史报告，反映诊断标签与人工判断的一致程度。任务通过率另行统计。公开的逐条记录不完整，无法复算全部汇总数字。':'These historical totals measure diagnostic agreement. Task pass rates are tracked separately. The public records are incomplete, so the full totals cannot be reproduced.'}</p>
+<style>
+  .agreement { container-type:inline-size; }
+  td b { display:none; }
+  td span, td small { white-space:nowrap; }
+  table { width:100%; margin-bottom:20px; border-collapse:collapse; }
+  caption { font-size:clamp(1.375rem,1.8vw,2rem); text-align:left; font-weight:590; margin-bottom:24px; line-height:1.35; letter-spacing:-.03em; }
+  th { text-align:left; font-weight:530; font-size:0.9375rem; }
+  td,th { width:32%; padding-block:12px; border-bottom:1px solid var(--line); }
+  thead th { border-top:1px solid var(--ink); color:var(--muted); }
+  th:first-child { width:36%; }
+  th span { margin-left:14px; color:var(--muted); font-size:0.75rem; }
+  td span { font:650 clamp(1.625rem,2.45vw,2.5rem)/1 var(--display); font-variant-numeric:tabular-nums; letter-spacing:-.043em; }
+  td i { display:block; width:80%; height:4px; margin-top:10px; background:linear-gradient(90deg,var(--jade) var(--amount),#d7dcd5 var(--amount)); }
+  p { color:var(--muted); font-size:0.9375rem; margin-top:8px; }
+  td small { display:inline-block; color:var(--muted); font-size:0.875rem; margin-left:14px; }
+  @media(max-width:1100px) {
+    td small { display:block; margin:5px 0 0; }
+  }
+  @media(max-width:630px) {
+    th span { display:block; margin:4px 0 0; }
+    th { font-size:0.8125rem; }
+  }
+  @container(max-width:16rem) {
+    table, caption, tbody { display:block; }
+    thead { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden; }
+    tr { display:block; }
+    th[scope=row] { display:flex; align-items:baseline; flex-wrap:wrap; gap:0 .65em; width:100%; border-top:1px solid var(--ink); font-weight:640; }
+    th span { margin:0; white-space:nowrap; }
+    td { display:flex; flex-wrap:wrap; align-items:baseline; gap:6px .6em; width:100%; }
+    td b { display:block; width:100%; font-size:.875rem; font-weight:520; color:var(--muted); }
+    td i { width:100%; }
+    td small { margin:0; font-size:.8125rem; }
+  }
+</style>

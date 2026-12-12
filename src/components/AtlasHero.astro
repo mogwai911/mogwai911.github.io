@@ -1,7 +1,5 @@
 ---
 import { art, localize } from '../data/atlas';
-import { markers } from '../data/markers';
-import { describeSample } from '../data/prints';
 import type { Lang } from '../data/content';
 import Icon from './Icon.astro';
 import FlightRing from './FlightRing.astro';
@@ -10,7 +8,6 @@ const { lang } = Astro.props;
 const zh = lang === 'zh';
 const first = art[0];
 const wave = zh ? '和测绘兔小图打个招呼' : 'Say hi to Topo, the survey rabbit';
-const terrain = localize(lang,'/terrain/');
 ---
 <section class="hero" aria-labelledby="hero-name" data-hero>
   <div class="frame hero-body">
@@ -18,7 +15,7 @@ const terrain = localize(lang,'/terrain/');
       <p class="mast-label"><i aria-hidden="true"></i>{zh ? '个人作品集' : 'Personal portfolio'} <span>/</span> 2026</p>
       <h1 id="hero-name" lang="en"><span>K</span>ylian</h1>
       <p class="specialisms">{zh ? 'AI 应用' : 'AI applications'} <i></i> {zh ? 'Agent 评测' : 'Agent evaluation'} <i></i> GIS</p>
-      <p class="intro">{zh ? <>我从空间数据出发，构建 AI 工具，<br class="zh-break"/>也研究智能体在真实任务中为何失败。</> : <>I build AI tools and study why agents fail.<br/>I got my start in geospatial data.</>}</p>
+      <p class="intro">{zh ? <>我做过高精地图，现在做 AI 工具，<br class="zh-break"/>也研究智能体为什么会在真实任务里出错。</> : <>I build AI tools and study why agents fail.<br/>I got my start working on HD maps.</>}</p>
       <div class="actions">
         <a class="button" href="#selected">{zh ? '浏览作品' : 'Explore work'} <Icon name="down" weight={2.3} size={18}/></a>
         <a class="inline" href={localize(lang, '/about/')}>{zh ? '关于我' : 'About me'} <Icon name="right" weight={2.1} size={17}/></a>
@@ -38,21 +35,10 @@ const terrain = localize(lang,'/terrain/');
       </button>
       <span class="sr-only" data-hello aria-live="polite"></span>
     </div>
-    <div class="survey-line" hidden aria-hidden="true">
-      <svg width="100%" height="100%" fill="none"><path stroke="currentColor" stroke-dasharray="4 6" stroke-linecap="round" stroke-width="1.7"/></svg>
-      <span class="spot"><i></i><span class="spot-reading mono"></span></span>
-    </div>
     <div class="flight-tools frame">
-      <div class="flight-controls">
-        <a href={terrain+'?view=flight#'+first.file} class="land-link" data-place-link>
-          <span class="locator" aria-hidden="true"><Icon name="compass" size={22}/></span>
-          <span><strong data-caption>{first.name[lang]}</strong>
-            <span class="sample-mobile mono" aria-hidden="true" data-sample>{markers[first.file].metres} m</span>
-            <span class="land-action">{zh?'看地形对照':<span>Compare<span class="terrain-tail"> terrain</span></span>}<Icon name="right" size={13}/></span>
-            <span class="sr-only" data-coords>{describeSample(first.file,lang)}</span>
-          </span>
-        </a>
-        <div class="environments" role="group" aria-label={zh?'选择地形场景':'Choose a landscape'} hidden>
+      <div class="flight-controls" hidden>
+        <span class="scene-label" aria-hidden="true"><Icon name="compass" size={19}/>{zh?'背景':'Scene'}</span>
+        <div class="environments" role="group" aria-label={zh?'切换背景':'Choose a background'}>
           {art.map((place,i) => <button type="button" data-pick={i} aria-pressed={i===0?'true':'false'} aria-label={place.name[lang]} title={place.name[lang]}>
             <img src={`/flight/${place.file}-tile.webp`} alt="" width="236" height="137"/>
             <span aria-hidden="true">{place.name[lang]}</span>
@@ -61,12 +47,6 @@ const terrain = localize(lang,'/terrain/');
         <span class="sr-only" aria-live="polite" data-announce></span>
       </div>
     </div>
-  </div>
-  <div class="frame hero-foot">
-    <a class="source" href={terrain}>
-      <svg width="25" height="23" viewBox="0 0 25 23" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m12.5 2 11 5-11 5-11-5zM1.5 11.5l11 5 11-5M1.5 16l11 5 11-5"/></svg>
-      {zh ? '地形图集' : 'Terrain atlas'} <span class="hair"></span><span>USGS / SRTM</span>
-    </a>
   </div>
 </section>
 <script>

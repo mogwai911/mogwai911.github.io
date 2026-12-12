@@ -2,7 +2,6 @@ import { projects, f1Notes, type Lang, type ProjectCase } from './content';
 
 export const github = 'https://github.com/mogwai911';
 export const repository = github + '/agent-failure-diagnosis-case-study';
-export const externalCase = 'https://mogwai911.github.io/agent-failure-diagnosis-case-study/';
 export const companion = { repo: github + '/chen-qianyu-codex-pet', page: 'https://petdex.dev/pets/chen-qianyu-3' };
 
 export function localize(lang: Lang, path = '/') {
@@ -12,6 +11,7 @@ export const inOrder = ['tb2-diagnostics', 'fomo-firewall', 'geoagent'] as const
 export const cases = inOrder.map(slug => projects.find(p => p.slug === slug)!);
 export const film = projects.find(p => p.slug === 'aigc-pov')!;
 export const projectUrl = (p: ProjectCase) => '/projects/' + p.slug + '/';
+export const walkthrough = projectUrl(cases[0]) + 'walkthrough/';
 /** Preserve the author’s full titles in metadata while separating long subtitles. */
 export function noteHeadline(title: string) {
   const question=title.search(/[?？]/);
@@ -92,7 +92,7 @@ export function navigation(lang: Lang) {
 export function sectionFor(path: string) {
   if (path === '/') return 'home';
   if (path === '/about/') return 'about';
-  if (path === '/work/' || cases.some(p => path === projectUrl(p))) return 'work';
+  if (path === '/work/' || path === walkthrough || cases.some(p => path === projectUrl(p))) return 'work';
   if (['/hobbies/', projectUrl(film), '/pet/'].includes(path) || path.startsWith('/f1/')) return 'interests';
   return null;
 }
@@ -103,10 +103,13 @@ export function siteMap(lang: Lang) {
   return [
     { ...nav[0], items: [
       { title: zh ? '作品精选' : 'Selected work', path: '/#selected' },
-      { title: zh ? '地形图集' : 'Terrain atlas', path: '/terrain/' },
       { title: zh ? '联系我' : 'Contact', path: '/#contact' },
     ] },
-    { ...nav[1], items: cases.map(p => ({ title: p.title, path: projectUrl(p) })) },
+    { ...nav[1], items: [
+      { title: cases[0].title, path: projectUrl(cases[0]) },
+      { title: zh ? 'TB2 诊断详解' : 'TB2 diagnosis walkthrough', path: walkthrough, child: true },
+      ...cases.slice(1).map(p => ({ title: p.title, path: projectUrl(p) })),
+    ] },
     { ...nav[2], items: [
       { title: zh ? 'F1 短札' : 'F1 notes', path: '/f1/' },
       ...f1Notes.map(note => ({ title: note.title[lang], path: articleUrl(note.id), child: true })),

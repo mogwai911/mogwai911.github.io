@@ -41,7 +41,7 @@ test('late and failed landscape requests never overwrite a newer selection',asyn
   await page.setViewportSize({width:390,height:844});
   await page.goto('/zh/');
   const pick=page.locator('[data-pick]');
-  const caption=page.locator('[data-caption]');
+  const caption=page.locator('[data-pick][aria-pressed=true]');
   let release!:()=>void;
   const delayed = new Promise<void>(r=>{release=r;});
   const match=/\/flight\/wuling(?:-sm)?\.webp$/;
@@ -50,52 +50,40 @@ test('late and failed landscape requests never overwrite a newer selection',asyn
   await pick.nth(1).click();
   await started;
   await pick.nth(2).click();
-  await expect(caption).toHaveText('华山');
+  await expect(caption).toHaveAccessibleName('华山');
   const completed=page.waitForResponse(match);
   release();
   await completed;
   await expect(page.locator('.scenery img')).toHaveCount(1);
-  await expect(caption).toHaveText('华山');
-  await expect(page.locator('[data-place-link]')).toHaveJSProperty('href',new URL('/zh/terrain/?view=flight#huashan',page.url()).href);
+  await expect(caption).toHaveAccessibleName('华山');
+  await expect(page.locator('.scenery img')).toHaveAttribute('data-place','huashan');
   await expect(page.locator('[aria-pressed=true][data-pick]')).toHaveCount(1);
   await page.unroute(match);
   await page.reload();
-  await expect(caption).toHaveText('华山');
+  await expect(caption).toHaveAccessibleName('华山');
   await page.route(match,route=>route.abort('failed'));
   await pick.nth(1).click();
   await expect(page.locator('[data-announce]')).toContainText('重试');
-  await expect(caption).toHaveText('华山');
+  await expect(caption).toHaveAccessibleName('华山');
   await expect(page.locator('.loading[data-pick]')).toHaveCount(0);
 });
 
-test('the seven-second film is user initiated, seekable and decodable',async({page})=>{
-  await page.goto('/terrain/');
-  const film=page.locator('video');
-  await expect(film).toHaveJSProperty('paused',true);
-  const codec=await film.evaluate((v:HTMLVideoElement)=>v.canPlayType('video/mp4; codecs="avc1.640028"'));
-  if (!codec) {
-    // Some Playwright builds omit licensed H.264 playback. Check the always-available fallback.
-    await page.locator('.film-text summary').click();
-    await expect(page.locator('.film-text p')).toBeVisible();
-    console.log('No H.264 decoder in this browser build');
-    return;
-  }
-  await page.locator('[data-play-film]').press('Enter');
-  await expect(page.locator('[data-play-film]')).toBeHidden();
-  await expect(film).toHaveJSProperty('controls',true);
-  await expect(film).toBeFocused();
-  await expect.poll(()=>film.evaluate((v:HTMLVideoElement)=>v.currentTime),{timeout:12_000}).toBeGreaterThan(1);
-  const dimensions=await film.evaluate((v:HTMLVideoElement)=>{
-    v.pause();
-    v.currentTime=5;
-    return [v.videoWidth,v.videoHeight,v.duration];
-  });
-  expect(dimensions).toEqual([1920,1080,7]);
-  await expect.poll(()=>film.evaluate((v:HTMLVideoElement)=>v.readyState)).toBeGreaterThan(1);
-  await expect.poll(()=>film.evaluate((v:HTMLVideoElement)=>v.currentTime)).toBeCloseTo(5,2);
-  await film.evaluate((v:HTMLVideoElement)=>v.play());
-  await expect(film).toHaveJSProperty('ended',true,{timeout:12_000});
-  await expect(film).toHaveJSProperty('error',null);
+test('two distinct routes enter B in the simulation and respect reduced motion',async({page})=>{
+  await page.goto('/projects/tb2-diagnostics/walkthrough/');
+  const control=page.locator('.ports input').first();
+  await control.press('ArrowRight');
+  const path=page.locator('.switched.wire');
+  await expect(path).toBeVisible();
+  await expect(path).toHaveCSS('animation-duration','0.43s');
+  await expect(page.locator('.probe:first-child .icon:visible')).toHaveCount(1);
+  await expect(page.locator('.wires .tip:visible')).toHaveCount(2);
+  await expect(page.locator('.wires .intact')).toHaveCount(2);
+  await expect(page.locator('.wires .intact:visible')).toHaveCount(0);
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await expect(path).toHaveCSS('animation-name','none');
+  await page.locator('.ports input').last().press('ArrowLeft');
+  await expect(page.locator('.probe:first-child .icon:visible')).toHaveCount(1);
+  await expect(page.locator('.wires .intact.tip')).toBeVisible();
 });
 
 test('the first greeting stays usable on a slow connection and after a failed request',async({page})=>{

@@ -143,7 +143,8 @@ try {
     await page.locator('nav [href="#rounds"]').click();
     const picker=page.locator('#round-picker');
     records=await page.locator('.record').count();
-    assert.ok(records>=23);
+    assert.ok(records>=31);
+    assert.equal(await picker.inputValue(),'r'+(records-1));
     assert.equal(await picker.locator('option').count(),records);
     await picker.selectOption('r17');
     assert.equal(await page.locator('.record:visible').count(),1);

@@ -10,7 +10,7 @@
 .case-abstract { font-size:clamp(1rem,1.23vw,1.3125rem); color:var(--muted); max-width:43ch; margin-top:12px; }
 .case-abstract:lang(zh) { max-width:26em; }
 .case-identity .actions { margin-top:32px; gap:10px 26px; }
-.case-identity .button:hover .icon { transform:translateY(4px); }
+.case-identity .button[href^="#"]:hover .icon { transform:translateY(4px); }
 .film-type {
   display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; overflow:hidden;
   background:#0d1520 url(/images/aigc-pov.webp) no-repeat 50% 42% / cover; width:100%; min-width:0; aspect-ratio:1.29;
@@ -114,3 +114,6 @@
 .chapter-nav .project-jump { font:680 1.0625rem/1.35 var(--display); gap:12px; padding-top:6px; border-bottom:1px solid var(--ink); }
 .project-jump:hover span { color:var(--jade); }
 .chapter-picker .project-jump { border-bottom:0; padding-bottom:6px; }
+.role-tags { display:flex; flex-wrap:wrap; gap:0 .5em; }
+.role-tags span { overflow-wrap:anywhere; }
+.role-tags span:not(:last-child)::after { content:' /'; margin-left:.24em; color:var(--dim); }

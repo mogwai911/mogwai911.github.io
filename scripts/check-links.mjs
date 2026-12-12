@@ -8,7 +8,8 @@ import { sharePath } from '../src/data/shares.mjs';
 
 const dist = fileURLToPath(new URL('../dist/', import.meta.url));
 const domain = 'https://mogwai911.github.io';
-const ignoredProject = '/agent-failure-diagnosis-case-study/';
+const report = '/agent-failure-diagnosis-case-study/research/report.pdf';
+const retired = new Set(['/terrain/', '/en/terrain/', '/zh/terrain/']);
 const files = new Map();
 const pages = new Map();
 const problems = new Set();
@@ -20,7 +21,7 @@ const errors = (path, reason) => problems.add(path + ' → ' + reason);
 const pagePath = path => path.replace(/\/index\.html$/, '/');
 const read = path => readFile(files.get(path),'utf8');
 const lang = path => path.startsWith('/zh/') ? 'zh-CN' : 'en';
-const isPublic = path => !path.startsWith('/en/') && path !== '/404.html';
+const isPublic = path => !path.startsWith('/en/') && path !== '/404.html' && !retired.has(path);
 
 async function scan(dir) {
   for (const item of await readdir(dir,{withFileTypes:true})) {
@@ -62,7 +63,7 @@ function collect(path, raw) {
     if (tag==='main') mains++;
     if (tag==='img' && !('alt' in a)) errors(path,'missing alt on '+a.src);
     if (tag==='meta') {
-      meta.set(a.property ?? a.name,a.content);
+      meta.set(a.property ?? a.name ?? a['http-equiv'],a.content);
       if (['og:image','twitter:image'].includes(a.property??a.name)) refs.push([path,a.content]);
     }
     if (tag==='link' && a.rel==='canonical') canon=a.href;
@@ -79,6 +80,13 @@ function collect(path, raw) {
     if (tag==='style') urls(path,node.childNodes[0]?.value??'');
   });
   if (language!==lang(path) || h1!==1 || mains!==1) errors(path,'invalid language or heading/main count');
+  if (retired.has(path)) {
+    const home = lang(path)==='en' ? '/' : '/zh/';
+    if (!title?.trim() || meta.get('robots')!=='noindex' || canon!==domain+home ||
+      meta.get('refresh')!=='0;url='+home || !refs.some(([from,url,anchor])=>from===path && anchor && url===home))
+      errors(path,'invalid retired page redirect');
+    return;
+  }
   if (!title?.trim() || !meta.get('description')?.trim()) errors(path,'missing title or description');
   const image = sharePath(language==='en'?'en':'zh',path.replace(/^\/(zh|en)\//,'/'));
   for (const name of ['og:image','twitter:image']) {
@@ -115,8 +123,9 @@ for (const [from,href,anchor] of refs) {
   if (/^(mailto:|tel:|data:|blob:)/.test(href)) continue;
   try {
     const url = new URL(href,domain+from);
-    if (url.origin!==domain || url.pathname.startsWith(ignoredProject)) continue;
+    if (url.origin!==domain || url.pathname===report) continue;
     const path = pagePath(decodeURIComponent(url.pathname));
+    if (retired.has(path)) errors(from,'link to retired page '+href);
     if (pages.has(path)) {
       const id = decodeURIComponent(url.hash.slice(1));
       if (id && !pages.get(path).ids.has(id)) errors(from,href+' has no target');
@@ -126,6 +135,7 @@ for (const [from,href,anchor] of refs) {
     else errors(from,'missing '+href);
   } catch { errors(from,'invalid URL '+href); }
 }
+for (const path of retired) if (!pages.has(path)) errors(path,'missing legacy redirect');
 for (const image of covers) {
   if(!files.has(image)) continue;
   const {width,height,format}=await sharp(files.get(image)).metadata();

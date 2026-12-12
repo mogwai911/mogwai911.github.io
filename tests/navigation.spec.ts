@@ -14,46 +14,29 @@ test('translation keeps the last chapter at the tablet scroll limit',async({page
   await expect(page.locator('[data-copy]').last()).toBeInViewport();
 });
 
-test('the same terrain sample survives an explicit return from the home page',async({page})=>{
-  await page.setViewportSize({width:320,height:740});
-  await page.goto('/zh/terrain/#wuling');
-  await page.locator('#wuling .edition label').last().click();
-  await page.locator('#wuling input[type=range]').press('End');
-  await page.locator('a.brand').click();
-  await page.locator('[data-pick]').nth(1).click();
-  await expect(page.locator('[data-sample]')).toHaveText('775 m');
-  await expect(page.locator('[data-coords]')).toContainText('29.3532');
-  await page.locator('[data-place-link]').click();
-  await expect(page).toHaveURL(/\/zh\/terrain\/#wuling$/);
-  await expect(page.locator('#wuling .comparator .geo-point')).toBeVisible();
-  await expect(page.locator('#wuling .sample-key').first()).toContainText('775 m');
-  await expect(page.locator('#wuling input[type=range]')).toHaveValue('42');
+test('retired gallery bookmarks lead to the same language home, never a content page',async({page})=>{
+  for(const prefix of ['/zh','/en','']) {
+    const home=prefix==='/zh'?'/zh/':'/';
+    await page.goto(prefix+'/terrain/?view=flight#wuling');
+    await expect.poll(()=>new URL(page.url()).pathname).toBe(home);
+    await expect(page.locator('h1')).toHaveText('Kylian');
+    await expect(page.locator('a[href*="terrain/"]')).toHaveCount(0);
+    await expect(page.locator('.flight-controls')).toBeVisible();
+    await expect(page.locator('.hero')).not.toContainText(/样点|Terrain atlas|地形图集|SRTM/i);
+  }
 });
 
-test('terrain comparison hides labels before the cut would truncate them',async({page})=>{
-  for(const prefix of ['/','/zh/']){
-    await page.setViewportSize({width:320,height:740});
-    await page.goto(prefix+'terrain/#huangshan');
-    await page.evaluate(()=>document.fonts.ready);
-    for(const width of [320,390,940]){
-      await page.setViewportSize({width,height:740});
-      const bad=await page.locator('#huangshan').evaluate(section=>{
-        const slider=section.querySelector<HTMLInputElement>('input[type=range]')!;
-        const failures:number[]=[];
-        for(let i=0;i<=100;i++){
-          slider.valueAsNumber=i;
-          slider.dispatchEvent(new Event('input'));
-          const bar=section.querySelector('.divide')!.getBoundingClientRect().left;
-          for (const label of section.querySelectorAll('.art-label')){
-            if(!label.getClientRects().length||getComputedStyle(label).visibility==='hidden') continue;
-            const rect=label.getBoundingClientRect();
-            if(label.closest('.pigment')?rect.left<bar+1:rect.right>bar-1)failures.push(i);
-          }
-        }
-        return failures;
-      });
-      expect(bad).toEqual([]);
-    }
+test('the map nests the walkthrough under TB2 and keeps Work selected',async({page})=>{
+  for(const prefix of ['/zh','']){
+    await page.goto(prefix+'/map/');
+    const url=prefix+'/projects/tb2-diagnostics/';
+    const link=page.locator('.directory li.child a[href="'+url+'walkthrough/"]');
+    await expect(link).toHaveCount(1);
+    await expect(page.locator('.directory li:has(a[href="'+url+'"])+li.child a')).toHaveAttribute('href',url+'walkthrough/');
+    await link.click();
+    await expect(page.locator('.primary [aria-current]')).toHaveAttribute('href',prefix+'/work/');
+    await page.locator('.continuation').click();
+    await expect.poll(()=>new URL(page.url()).pathname).toBe(url);
   }
 });
 

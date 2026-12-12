@@ -22,9 +22,6 @@ html[data-large-type] { --anchor:16px; }
 [data-large-type] .chapter-title .mono { height:auto; min-height:32px; padding-block:4px; align-self:start; }
 [data-large-type] .reader-options { flex-wrap:wrap; }
 [data-large-type] .reader-options label { min-width:min(100%,8em); }
-[data-large-type] .plate-nav { display:flex; flex-wrap:wrap; gap:8px 24px; }
-[data-large-type] .plate-nav a { display:flex; flex-direction:row; align-items:center; gap:10px; }
-[data-large-type] .plate-nav a:last-child { margin-left:0; }
 [data-large-type] .hero { min-height:0; display:flex; flex-direction:column; }
 [data-large-type] .hero-body { padding:36px 0 0; }
 [data-large-type] .lead { width:100%; }
@@ -34,7 +31,6 @@ html[data-large-type] { --anchor:16px; }
   position:relative; width:100%; height:auto; padding-top:calc(var(--plane) * .9); margin-top:24px;
 }
 [data-large-type] .scenery { inset:-24px 0 0; mask-image:linear-gradient(0deg,black 0%,black 45%, #0009 72%,transparent 100%); }
-[data-large-type] :is(.hero-foot,.survey-line,.spot-reading) { display:none; }
 [data-large-type] .flight-tools { position:relative; bottom:0; width:100%; justify-content:center; }
 [data-large-type] .flight-controls { flex-wrap:wrap; padding:16px; gap:14px; width:100%; justify-content:center; clip-path:none; }
 [data-large-type] .environments { max-width:100%; gap:8px; flex-wrap:wrap; justify-content:center; }
@@ -42,7 +38,6 @@ html[data-large-type] { --anchor:16px; }
 [data-large-type] .environments img { height:54px; }
 [data-large-type] .environments span:first-of-type { position:relative; display:block; inset:0; padding:3px 6px; white-space:normal; }
 [data-large-type] .environments span.place-index:lang(en), [data-large-type] .environments .place-index { display:none; }
-[data-large-type] .land-link .sample-mobile { display:block; }
 [data-large-type] .pilot .speech,[data-large-type] .pilot .greeting { inset:-10% auto auto 0; padding:6px; transform:rotate(-4deg); }
 @media (max-width:1140px) {
   [data-large-type] :is(.cards,.home-off) { grid-template-columns:minmax(0,1fr); }
@@ -63,12 +58,9 @@ html[data-large-type] { --anchor:16px; }
   [data-large-type] .environments span:first-of-type { grid-column:2; display:grid; place-items:center; min-height:48px; }
 }
 [data-large-type] .case-identity h1 { font-size:min(15.65vw,clamp(2rem,8vw,4rem)); }
-[data-large-type] .plate-coords .mono { white-space:pre-wrap; }
 [data-large-type] .survey-map .pin.switch>span { line-height:1; height:max(44px,1.45em); width:max(44px,1.45em); }
 [data-large-type] .story-title h1 span { white-space:normal; }
 [data-large-type] .home-selected,[data-large-type] .home-off,[data-large-type] .print-entry { scroll-margin-top:12px; }
-[data-large-type] :is(.print-intro,.print-entry,.method) { grid-template-columns:minmax(0,1fr); gap:28px; }
-[data-large-type] .plate-text { min-width:0; }
 @media(max-width:420px) {
   [data-large-type] .mast-label { font-size:0.625rem; gap:6px; }
   [data-large-type] .mast-label i { display:none; }

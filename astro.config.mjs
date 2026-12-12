@@ -7,5 +7,8 @@ export default defineConfig({
   output: 'static',
   devToolbar: { enabled: false },
   trailingSlash: 'always',
-  integrations: [sitemap({ filter: (page) => !new URL(page).pathname.startsWith('/en/') })],
+  integrations: [sitemap({ filter: (page) => {
+    const path = new URL(page).pathname;
+    return !path.startsWith('/en/') && !/^\/(?:zh\/)?terrain\/$/.test(path);
+  } })],
 });

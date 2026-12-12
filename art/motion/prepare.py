@@ -35,6 +35,6 @@ def draw(frame):
     subprocess.run(['magick','ppm:-','-resize','1920x','-gravity','center','-crop','1920x1080+0+0','+repage','-depth','8',path],input=ppm.stdout,check=True)
     if frame%12==0: print(frame,round(phase,3),flush=True)
 # The print and camera have a shared projection. Both use the same centre crop.
-subprocess.run(['magick',root/'public/field/huangshan.webp','-resize','1920x','-gravity','center','-crop','1920x1080+0+0','+repage',out/'print.png'],check=True)
+subprocess.run(['magick',root/'output/archive/huangshan.webp','-resize','1920x','-gravity','center','-crop','1920x1080+0+0','+repage',out/'print.png'],check=True)
 with ThreadPoolExecutor(max_workers=3) as pool:
     list(pool.map(draw,range(1,73)))

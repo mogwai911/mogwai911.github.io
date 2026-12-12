@@ -4,6 +4,8 @@
 
 如果正在查看交付文件，`Kylian-Review.html` 是独立的图文对照手册，可在浏览器中打开。`Kylian-Source.zip` 是本工程的源码快照，`Kylian-Static.zip` 的根目录是网站发布内容，`Kylian-Studio.zip` 包含可编辑的美术场景和原尺寸素材。
 
+TB2 Diagnostics 从项目概览进入六步诊断详解。中文路径为 `/zh/projects/tb2-diagnostics/walkthrough/`，英文为 `/projects/tb2-diagnostics/walkthrough/`。旧项目的 GitHub 仓库及 PDF 仍作为原始资料链接。山景只在首页作为背景切换，历史图集地址回到同语言首页。
+
 - [设计说明与参考出处](DESIGN.md)
 - [迭代记录与阶段截图](docs/ITERATIONS.md)
 - [网站验收记录](design-qa.md)
@@ -27,7 +29,7 @@ npm run check
 npm run serve
 ```
 
-如果只有发布包，把它的内容解压到同一目录，通过静态服务器将包含 `index.html` 的这一层作为站点根目录即可。比如进入该目录后运行 `python -m http.server 8080 --bind 127.0.0.1`。要检查视频拖动和自定义 404，推荐用源码工程自带的 `npm run serve`。
+如果只有发布包，把它的内容解压到同一目录，通过静态服务器将包含 `index.html` 的这一层作为站点根目录即可。比如进入该目录后运行 `python -m http.server 8080 --bind 127.0.0.1`。要检查分段下载和自定义 404，推荐用源码工程自带的 `npm run serve`。
 
 ## 目录与日常修改
 
@@ -36,15 +38,18 @@ npm run serve
 | `src/pages` | 英文、中文、旧英文别名和错误页的静态入口 |
 | `src/data/content.ts` | 作者信息、履历、项目、证据与 F1 随笔正文 |
 | `src/data/atlas.ts` | 导航、网站地图、项目排序、卡片文案、项目外链与短札标题拆分 |
-| `src/data/prints.ts`、`markers.ts`、`survey.ts` | 三处地形说明与采样。后两份由高程脚本生成 |
+| `src/data/diagnostics.ts` | TB2 诊断流程、案例与改进、历史计数、原始文档 |
+| `src/data/prints.ts`、`survey.ts` | 首页背景选项与 GeoAgent 演示测点。后者由高程脚本生成 |
 | `src/layouts/BaseLayout.astro` | 语言互链、规范地址、分享信息和公共页面骨架 |
-| `src/components` | 首页角色与轨迹、作品对比、项目证明、流程、图片查看器、短札、兴趣、关于、桌宠和地形交互 |
+| `src/components` | 首页角色、作品对比、TB2 诊断详解、各项目流程、图片查看器、短札、兴趣、关于和桌宠 |
 | `src/styles`、`src/scripts` | 全局风格、字号适配、页面布局、键盘与跨页状态、会话计时 |
-| `public` | 本站静态图片、字体、图集、视频和分享卡 |
+| `public` | 本站静态图片、字体、问候动画和分享卡 |
 | `art`、`licenses` | 可复现的美术制作代码和相关许可。无需执行这部分即可构建网站 |
 | `tests`、`scripts` | 自动化测试、链接和隐私检查、静态服务器与离线读本生成器 |
 | `docs` | `compare` 为双语新旧图对照，`gallery` 与 `pages` 为当前版本的首屏和长图，`iterations` 为逐轮凭据。文档不进入发布包 |
 | `dist`、`output` | 分别由网站构建和素材工具生成，默认不纳入 Git |
+
+TB2 的三个章节为 `#roadmap`、`#mapping`、`#validation`。将 `?step=4#roadmap` 加到详解地址后可直达人工复核，用 `?view=all#roadmap` 展开全部步骤。主线与支撑文档的界线、标签统计口径和来源见 [设计说明](DESIGN.md)。
 
 新增正式地址时同步修改各语言入口、`siteMap`、`scripts/review/pages.mjs` 以及 `art/shares.mjs` 的画面选择。更新大段中文后按美术说明重新生成字体子集。修改个人资料和作品集文案后应检查两种语言，尤其是数字所用数据集、分工和研究范围。
 

@@ -166,8 +166,8 @@ export const projects: ProjectCase[] = [
       en: 'Turning long agent-failure traces into evidence-backed error types and repair priorities, reducing the cost of manual review.',
     },
     why: {
-      zh: '团队只看到“任务失败”，就无法判断下一轮该改规划、工具调用、环境理解还是执行策略。人工逐条看日志平均需要 770 秒，而且不同人可能给出不同结论，评测结果很难稳定地指导迭代。',
-      en: 'A team that only sees “task failed” cannot tell whether to improve planning, tool use, environment understanding, or execution. Manual trace review averaged 770 seconds and reviewers could disagree, making evaluation an unstable guide for iteration.',
+      zh: '团队只看到“任务失败”，就无法判断下一轮该改规划、工具调用、环境理解还是执行策略。按我的项目复盘记录，人工逐条看日志平均需要 770 秒。即便读完同一份记录，不同人也可能给出不同结论。',
+      en: 'A team that only sees “task failed” cannot tell whether to improve planning, tool use, environment understanding, or execution. My project notes put manual review at 770 seconds per trace on average. Two readers could still disagree about the cause.',
     },
     value: {
       zh: '结构化诊断把“感觉这个 Agent 不行”变成“哪一层失败、证据是什么、先修什么”，让研发和评测人员能基于同一套口径复盘。',
@@ -183,12 +183,12 @@ export const projects: ProjectCase[] = [
     },
     decisions: {
       zh: [
-        { action: '先人工分析 46 条失败轨迹，再建立 L1/L2 分类。', reason: '分类必须来自真实失败模式；如果直接让模型生成标签，口径会漂移，也难以比较不同批次。' },
+        { action: '先人工复核 46 条运行记录，再区分结果和原因。', reason: '归档里有 20 条超时、20 条验收失败、4 条基础设施问题和 2 条成功记录。先记结果（L1），再根据证据判断主因（L2），不同批次才有可比性。' },
         { action: '强制每个判断绑定日志、命令、报错或耗时证据。', reason: '证据链让结论可以被复核，减少“解释听起来合理，但轨迹并不支持”的空诊断。' },
         { action: '把低置信度与冲突样本交回人工仲裁。', reason: '自动化最适合先筛选和统一格式；保留人工兜底能控制误判风险，并继续补全分类边界。' },
       ],
       en: [
-        { action: 'Manually analyze 46 failed traces before building an L1/L2 taxonomy.', reason: 'Categories need to come from observed failures; model-invented labels drift and make batches difficult to compare.' },
+        { action: 'Review 46 runs and separate outcomes from causes.', reason: 'The archive covers 20 timeouts, 20 verifier failures, 4 infrastructure issues and 2 successes. I recorded the outcome (L1) before assessing the cause (L2), so batches could be compared.' },
         { action: 'Require every judgment to cite logs, commands, errors, or timing evidence.', reason: 'An evidence chain keeps diagnoses reviewable and prevents explanations that sound plausible but are unsupported by the trace.' },
         { action: 'Return low-confidence and conflicting cases to human arbitration.', reason: 'Automation is best used for triage and consistent formatting; human fallback controls misclassification risk and expands taxonomy boundaries.' },
       ],

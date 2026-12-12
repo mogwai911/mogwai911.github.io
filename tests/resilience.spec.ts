@@ -15,10 +15,12 @@ test('blocking browser storage leaves the current-page interactions usable',asyn
   await page.setViewportSize({width:390,height:844});
   await page.goto('/zh/');
   await page.locator('[data-pick]').last().click();
-  await expect(page.locator('[data-caption]')).toHaveText('华山');
-  await page.locator('[data-place-link]').click();
-  await page.locator('#huashan .edition label').last().click();
-  await expect(page.locator('#huashan .pigment .print').first()).toBeVisible();
+  await expect(page.locator('[data-pick][aria-pressed=true]')).toHaveAccessibleName('华山');
+  await page.goto('/zh/projects/tb2-diagnostics/walkthrough/');
+  await page.locator('.ports label').last().click();
+  await expect(page.locator('.readout .retest')).toBeVisible();
+  await page.locator('.stage-tabs button').last().click();
+  await expect(page.locator('#step-6')).toBeVisible();
   await page.goto('/work/');
   await page.locator('[data-view=grid]').click();
   await expect(page.locator('.card-cover').first()).toBeVisible();
@@ -34,24 +36,20 @@ test('blocking browser storage leaves the current-page interactions usable',asyn
   expect(remote).toEqual([]);
 });
 
-test('a failed film request leaves both a text version and a direct link',async({page})=>{
-  await page.route('**/field/terrain.mp4',route=>route.fulfill({status:503,body:''}));
-  await page.goto('/zh/terrain/');
-  const film=page.locator('video');
-  const button=page.locator('[data-play-film]');
-  await expect(button).toBeVisible();
-  await expect(film).toHaveJSProperty('paused',true);
-  await button.click();
-  await expect(page.locator('.film-error')).toBeVisible({timeout:12_000});
-  await expect(page.locator('.film-error a')).toHaveAttribute('href','/field/terrain.mp4');
-  await page.locator('.film-text summary').press('Enter');
-  await expect(page.locator('.film-text p')).toContainText('等高线');
-  await page.locator('#huangshan input[type=range]').press('Home');
-  await expect(page.locator('#huangshan input[type=range]')).toHaveValue('0');
+test('invalid step parameters recover to the first step and preserve a working exit',async({page})=>{
+  await page.goto('/projects/tb2-diagnostics/walkthrough/?step=80&view=invalid#roadmap');
+  await expect(page.locator('#step-1')).toBeVisible();
+  await expect(page.locator('[role=tab][aria-selected=true]')).toHaveCount(1);
+  await page.locator('.next-stage').click();
+  await expect(page.locator('#step-2')).toBeVisible();
+  await page.reload();
+  await expect(page.locator('#step-2')).toBeVisible();
+  await page.locator('.case-head .return').click();
+  await expect(page.locator('.case-identity h1')).toHaveText('TB2 Diagnostics');
 });
 
-test('delayed controls reserve space for the timer and landscape comparison',async({page})=>{
-  for(const [path,target] of [['/zh/pet/','.session-hint'],['/zh/terrain/','#wuling']]){
+test('delayed controls reserve space for the timer and home',async({page})=>{
+  for(const [path,target] of [['/zh/pet/','.session-hint'],['/zh/','#selected']]){
     await page.goto(path);
     await page.evaluate(()=>document.fonts.ready);
     for(const width of [320,390,1440]){
@@ -59,14 +57,11 @@ test('delayed controls reserve space for the timer and landscape comparison',asy
       const offsetChange=await page.locator(target).evaluate(el=>{
         // Simulate server-rendered control state without depending on Astro's
         // automatic inlining threshold or the bundle name.
-        const controls=document.querySelectorAll<HTMLElement>('.pet-tools, .print-entry figcaption');
-        const plates=document.querySelectorAll('.comparator');
+        const controls=document.querySelectorAll<HTMLElement>('.pet-tools, .flight-controls');
         const top=el.getBoundingClientRect().top;
         controls.forEach(n=>n.hidden=true);
-        plates.forEach(n=>n.classList.remove('ready'));
         const change=el.getBoundingClientRect().top-top;
         controls.forEach(n=>n.hidden=false);
-        plates.forEach(n=>n.classList.add('ready'));
         return change;
       });
       expect(Math.abs(offsetChange),path+' '+width).toBeLessThan(1);

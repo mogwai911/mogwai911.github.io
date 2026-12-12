@@ -49,23 +49,23 @@ test('switching languages halfway through the works keeps the same project',asyn
   }
 });
 
-test('a sample value is visible once even if the projected pin cannot fit',async({page})=>{
+test('the background chooser has just one selection at every width',async({page})=>{
   await page.goto('/zh/');
-  for(const [n,height] of [694,775,1609].entries()){
+  for(const [n,name] of ['黄山','武陵源','华山'].entries()){
     await page.locator('[data-pick]').nth(n).click();
-    await expect(page.locator('[data-sample]')).toContainText(String(height));
+    const selected=page.locator('[data-pick][aria-pressed=true]');
+    await expect(selected).toHaveAccessibleName(name);
     for(const width of [320,390,768,970,971,978,980,1024,1366]){
       await page.setViewportSize({width,height:844});
-      const label=page.locator('.spot-reading:visible, [data-sample]:visible');
-      await expect(label).toHaveCount(1);
-      await expect(label).toContainText(String(height));
+      await expect(selected).toHaveCount(1);
+      await expect(selected.locator('span:visible')).toHaveText(name);
     }
   }
 });
 
 test('double default text size keeps titles, labels and controls readable',async({page})=>{
   test.setTimeout(120_000);
-  for(const path of ['/','/zh/','/about/','/zh/about/','/projects/tb2-diagnostics/','/projects/fomo-firewall/','/terrain/']){
+  for(const path of ['/','/zh/','/about/','/zh/about/','/projects/tb2-diagnostics/','/projects/fomo-firewall/','/projects/tb2-diagnostics/walkthrough/','/zh/projects/tb2-diagnostics/walkthrough/']){
     await page.goto(path);
     await page.evaluate(async()=>{
       await document.fonts.ready;
@@ -79,7 +79,7 @@ test('double default text size keeps titles, labels and controls readable',async
         const errors:string[]=[];
         const root=document.documentElement;
         if(root.scrollWidth>innerWidth+1)errors.push('page overflow');
-        const elements=document.querySelectorAll<HTMLElement>('h1,.specialisms,.plate-nav,.hero .actions,.flight-controls,.case-opening,.proof-panel,.chapter-picker summary,.edition,.trace-options label,.reader-options,.land-link,.proof-title');
+        const elements=document.querySelectorAll<HTMLElement>('h1,.specialisms,.stage-tabs,.hero .actions,.flight-controls,.case-opening,.proof-panel,.chapter-picker summary,.patch,.stage-buttons,.agreement,.trace-options label,.reader-options,.readout,.proof-title');
         for(const el of elements){
           if(!el.clientWidth)continue;
           const bounds=el.getBoundingClientRect();

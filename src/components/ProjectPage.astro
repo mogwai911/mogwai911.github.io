@@ -1,6 +1,6 @@
 ---
 import type { Lang, ProjectCase } from '../data/content';
-import { cases, plateOf, localize, projectUrl, num, externalCase, repository } from '../data/atlas';
+import { cases, plateOf, localize, projectUrl, num, walkthrough, repository } from '../data/atlas';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from './Icon.astro';
 import ProjectSubnav from './ProjectSubnav.astro';
@@ -22,8 +22,7 @@ const next=cases[(pos+1)%cases.length];
 const parent=movie?'/hobbies/':'/work/';
 const back=movie?(zh?'全部兴趣':'All interests'):(zh?'全部作品':'All work');
 const source=tb2?repository:project.link;
-const view=tb2?externalCase+(zh?'zh/':''):project.video?.url;
-const viewTitle=tb2?(zh?'完整诊断演示':'Full walkthrough'):(zh?'在哔哩哔哩看成片':'Watch on Bilibili');
+const view = project.video?.url;
 const sample = {
   'tb2-diagnostics': zh?'失败实例':'Failure case',
   'fomo-firewall': zh?'界面与操作':'The interface',
@@ -33,7 +32,7 @@ const sample = {
 const sections = [
   { id:'context', title:zh?'问题与角色':'Context & role' },
   { id:'example', title:sample },
-  { id:'workflow', title:zh?'流程演示':'Try the workflow' },
+  { id:'workflow', title:tb2?(zh?'复核分流':'Review routing'):(zh?'流程演示':'Try the workflow') },
   { id:'decisions', title:zh?'关键取舍':'Key decisions' },
   { id:'results', title:zh?'结果与边界':'Results & limits' },
 ];
@@ -49,9 +48,10 @@ const sections = [
           <p class="case-subtitle">{project.displayTitle[lang]}</p>
           <p class="case-abstract">{plate.summary[lang]}</p>
           <div class="actions">
-            <a href="#example" class="button">{movie ? (zh?'影片介绍':'Film notes') : project.images ? (zh?'查看界面':'View screens') : (zh?'看实例':'See example')}<Icon name="down" size={17}/></a>
-            {!movie && <a href={project.images?'#workflow':'#scenario'} class="inline">{zh?(project.images?'查看流程':tb2?'试一次诊断':'试一次验证'):project.images?'Full workflow':'Try the workflow'}<Icon name="down" size={16}/></a>}
-            {view && !tb2 && <a href={view} class="inline" target="_blank" rel="noreferrer">{viewTitle}<Icon name="external" size={16}/></a>}
+            {tb2 ? <a href={localize(lang,walkthrough)} class="button">{zh?'六步诊断详解':'Walkthrough'}<Icon name="right" size={17}/></a> :
+              <a href="#example" class="button">{movie ? (zh?'影片介绍':'Film notes') : project.images ? (zh?'查看界面':'View screens') : (zh?'看实例':'See example')}<Icon name="down" size={17}/></a>}
+            {!movie && <a href={tb2?'#example':project.images?'#workflow':'#scenario'} class="inline">{tb2?(zh?'看失败实例':'Failure case'):zh?(project.images?'查看流程':'试一次验证'):project.images?'Full workflow':'Try the workflow'}<Icon name="down" size={16}/></a>}
+            {view && <a href={view} class="inline" target="_blank" rel="noreferrer">{zh?'在哔哩哔哩看成片':'Watch on Bilibili'}<Icon name="external" size={16}/></a>}
             {source && !project.images && <a class="inline" target="_blank" rel="noreferrer" href={source}>GitHub<Icon name="external" size={16}/></a>}
           </div>
         </div>
@@ -76,9 +76,9 @@ const sections = [
             <p class="case-prose">{project.why[lang]}</p>
             <dl class="role">
               <dt>{zh?'我的工作':'My role'}</dt>
-              <dd>{project.role[lang]}</dd>
+              <dd>{project.role[lang].replaceAll('LLM-as-Judge','LLM‑as‑Judge')}</dd>
               <dt>{zh?'领域':'Focus'}</dt>
-              <dd lang="en">{project.tags.join('  /  ')}</dd>
+              <dd lang="en" class="role-tags">{project.tags.map(tag=><span>{tag}</span>)}</dd>
               {source && project.images && <>
                 <dt>{zh?'代码':'Source'}</dt>
                 <dd><a href={source} class="inline" rel="noreferrer" target="_blank">GitHub<Icon name="external" size={16}/></a></dd>

@@ -107,32 +107,28 @@ test('no script still provides the main route, gallery, notes and the case branc
     await page.locator('.outcome').nth(1).click();
     await expect(page.locator('#result-1')).toBeVisible();
     await expect(page.locator('[data-open-screen]').first()).toHaveAttribute('href',/digest.webp$/);
-    await page.goto('/terrain/');
-    await expect(page.locator('video')).toHaveAttribute('controls','');
-    await expect(page.locator('[data-play-film]')).toBeHidden();
-    await expect(page.locator('#huangshan .proof-image .daylight').first()).toBeVisible();
-    const plates=page.locator('#huangshan .proof-image');
-    const before=await plates.first().boundingBox();
-    const after=await plates.last().boundingBox();
-    expect(after!.y).toBeGreaterThanOrEqual(before!.y+before!.height-1);
-    await page.locator('#huangshan .edition label').last().click();
-    await expect(page.locator('#huangshan .proof-image .print').first()).toBeVisible();
+    await page.goto('/zh/projects/tb2-diagnostics/');
+    await page.locator('.case-identity .button').click();
+    await expect(page.locator('.stage-tabs')).toBeHidden();
+    await expect(page.locator('[data-step]:visible')).toHaveCount(6);
+    await expect(page.locator('.failure-pairs dt')).toHaveCount(4);
+    await page.locator('.ports label').last().click();
+    await expect(page.locator('.readout .retest')).toBeVisible();
+    await page.locator('#validation .audit-note summary').press('Enter');
+    await expect(page.locator('#validation .audit-note p').first()).toBeVisible();
     await page.goto('/f1/');
     await page.locator('#notes li a').first().click();
     await expect(page.locator('.paper-column')).toBeVisible();
   } finally { await page.close(); }
 });
 
-test('video, keyboard and shared URLs are served as static assets',async({page,request})=>{
-  await page.goto('/terrain/');
-  const film=page.locator('video');
-  await expect(page.locator('[data-play-film]')).toBeVisible();
-  await expect(film).toHaveAttribute('preload','none');
-  const partial=await request.get('/field/terrain.mp4',{headers:{range:'bytes=0-95'}});
+test('shared pages include the walkthrough and omit the retired gallery',async({request})=>{
+  const path='/projects/tb2-diagnostics/walkthrough/';
+  const map=await (await request.get('/sitemap-0.xml')).text();
+  expect(map).not.toContain('/terrain/');
+  for (const prefix of ['','/zh']) expect(map).toContain('https://mogwai911.github.io'+prefix+path);
+  expect(map).not.toContain('/en'+path);
+  const partial=await request.get('/flight/wave.webp',{headers:{range:'bytes=0-95'}});
   expect(partial.status()).toBe(206);
   expect((await partial.body()).length).toBe(96);
-  await page.locator('.film-text summary').press('Enter');
-  await expect(page.locator('.film-text p')).toBeVisible();
-  const map=await request.get('/sitemap-0.xml');
-  expect((await map.text())).toContain('https://mogwai911.github.io/zh/terrain/');
 });

@@ -13,22 +13,26 @@ test('a direct compare link overrides the previous grid view',async({page})=>{
   await expect(page.locator('.card-cover').first()).toBeVisible();
 });
 
-test('translation retains a terrain style and split, without changing other mountains',async({page})=>{
+test('translation carries the selected step, diagnosis and reader view',async({page})=>{
+  const path='/projects/tb2-diagnostics/walkthrough/';
   await page.setViewportSize({width:390,height:844});
-  await page.goto('/zh/terrain/#wuling');
-  await page.locator('#wuling .edition label').last().click();
-  await page.locator('#wuling input[type=range]').press('Home');
+  await page.goto('/zh'+path);
+  await page.locator('.ports label').last().click();
+  await page.locator('.case-identity .button').click();
+  await page.getByRole('tab').nth(4).click();
   const translate=page.locator('[data-alt-link]');
-  await expect(translate).toHaveAttribute('href','/terrain/#wuling');
+  await expect(translate).toHaveAttribute('href',path+'?step=5#roadmap');
   await translate.click();
-  await expect(page.locator('#wuling .pigment .print').first()).toBeVisible();
-  await expect(page.locator('#wuling input[type=range]')).toHaveValue('0');
-  await expect(page.locator('#wuling input[type=range]')).toHaveAttribute('aria-valuetext',/100% print/);
-  await expect(page.locator('#huashan input[type=range]')).toHaveValue('42');
-  await expect(page.locator('#huashan .pigment .daylight').first()).toBeVisible();
-  await page.locator('#wuling [data-restore]').click();
+  await expect(page.locator('#step-5 code')).toBeVisible();
+  await expect(page.locator('.ports input[value=B]')).toBeChecked();
+  await expect(page.locator('[data-current-title]')).toHaveText('Six-step diagnosis');
+  await page.locator('.expand-route').click();
+  await expect(page.locator('[data-step]:visible')).toHaveCount(6);
+  await expect(translate).toHaveAttribute('href','/zh'+path+'?step=5&view=all#roadmap');
   await translate.click();
-  await expect(page.locator('#wuling input[type=range]')).toHaveValue('42');
+  await expect(page.locator('[data-step]:visible')).toHaveCount(6);
+  await page.locator('.expand-route').click();
+  await expect(page.getByRole('tab',{selected:true})).toContainText('失败诊断');
 });
 
 test('the article trial, its full diagram and the translated case agree',async({page})=>{
@@ -68,9 +72,8 @@ test('landscape phones can see both the action and the effect',async({page})=>{
       await expect.soft(page.locator('.flight-controls')).toBeInViewport({ratio:.96,timeout:1000});
       await page.locator('[data-pick="1"]').click();
       await expect(page.locator('[data-pick="1"]')).toHaveAttribute('aria-pressed','true');
-      await page.locator('[data-place-link]').click();
-      await expect.soft(page.locator('#wuling .edition')).toBeInViewport({ratio:.99,timeout:1000});
-      await expect.soft(page.locator('#wuling .comparator')).toBeInViewport({ratio:.88,timeout:1000});
+      await expect(page.locator('.scenery [data-place="wuling"]')).toBeInViewport();
+      await expect(page.locator('a[href*="/terrain/"]')).toHaveCount(0);
       await page.goto(path+'projects/tb2-diagnostics/#scenario');
       await expect.soft(page.locator('.outcome').first()).toBeInViewport({ratio:.9,timeout:1000});
       const tops=await page.locator('.outcome').evaluateAll(items=>items.map(item=>item.getBoundingClientRect().top));

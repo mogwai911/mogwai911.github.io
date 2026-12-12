@@ -9,7 +9,7 @@ mkdir -p "$stage/output/topo/frames" "$stage/terrain/flight" "$stage/terrain/ink
 cp -R licenses "$stage/"
 cp art/README.md "$stage/README.md"
 cp output/topo/frames/pose-????.png "$stage/output/topo/frames/"
-cp public/field/terrain.mp4 public/flight/wave.webp "$stage/watch/"
+cp output/archive/terrain.mp4 public/flight/wave.webp "$stage/watch/"
 for name in huangshan wuling huashan; do
   cp "public/field/$name-contours.svg" "$stage/terrain/"
   for part in "$name" "$name-shade"; do

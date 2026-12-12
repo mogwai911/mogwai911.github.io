@@ -20,18 +20,18 @@ test('after a case, Back and Tab continue from the selected project',async({page
   }
 });
 
-test('English intro actions remain clear of all three point labels',async({page})=>{
+test('English intro actions remain clear of all three background choices',async({page})=>{
   await page.goto('/');
   await page.evaluate(()=>document.fonts.ready);
   for(const [n,name] of ['huangshan','wuling','huashan'].entries()){
     await page.locator('[data-pick]').nth(n).click();
-    await expect(page.locator('[data-place-link]')).toHaveAttribute('href',new RegExp('#'+name+'$'));
+    await expect(page.locator('.scenery img').last()).toHaveAttribute('data-place',name);
     for(const width of [971,988,1000,1024,1100,1101,1200,1440]) {
       await page.setViewportSize({width,height:780});
       const issues=await page.evaluate(async()=>{
         await new Promise<void>(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r())));
-        const samples=Array.from(document.querySelectorAll('.spot-reading,[data-sample]')).filter(el=>el.getClientRects().length);
-        if(samples.length!==1) return ['sample count: '+samples.length];
+        const samples=Array.from(document.querySelectorAll('.flight-controls')).filter(el=>el.getClientRects().length);
+        if(samples.length!==1) return ['background chooser count: '+samples.length];
         const r=samples[0].getBoundingClientRect();
         return Array.from(document.querySelectorAll('.hero .actions a')).filter(el=>{
           const a=el.getBoundingClientRect();

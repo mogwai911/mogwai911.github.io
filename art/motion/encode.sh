@@ -1,8 +1,8 @@
 #!/bin/sh
-# A silent 7-second film. Native HTML video controls provide play/pause and seeking.
+# A silent 7-second film. Studio archive only.
 set -eu
 frames=output/motion/frames
-mkdir -p public/field output/motion
+mkdir -p output/archive output/motion
 test "$(find "$frames" -name 'F????.png' | wc -l)" -eq 168
 # An all-zero AAC clock keeps Linux WebKit/GStreamer from stalling in the first
 # five frames on a video-only stream. The artwork has no audible content.
@@ -14,6 +14,6 @@ ffmpeg -v error -y -framerate 24 -start_number 1 -i "$frames/F%04d.png" \
 ffmpeg -v error -y -i output/motion/video.mp4 \
   -f lavfi -i anullsrc=channel_layout=mono:sample_rate=48000 -c:v copy \
   -c:a aac -b:a 32k -shortest -t 7 \
-  -movflags +faststart public/field/terrain.mp4
-magick "$frames/F0027.png" -resize 1440x -quality 86 public/field/poster.webp
-ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,nb_frames,duration,width,height,r_frame_rate -of json public/field/terrain.mp4
+  -movflags +faststart output/archive/terrain.mp4
+magick "$frames/F0027.png" -resize 1440x -quality 86 output/archive/poster.webp
+ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,nb_frames,duration,width,height,r_frame_rate -of json output/archive/terrain.mp4

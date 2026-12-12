@@ -48,8 +48,12 @@ html,body { margin:0; padding:0; }
 .cover.aigc-pov .spread { width:604px; }
 .cover.about .spread { mask-image:none; width:613px; clip-path:polygon(24% 0,100% 0,100% 100%,0 100%); }
 .cover.about .spread img { object-position:33% 50%; }
-.cover.terrain .spread { width:885px; mask-image:linear-gradient(99deg,transparent 0%,black 53%); }
-.cover.terrain .spread img { object-position:78% 100%; }
+.cover.walkthrough { --cover-tint:#a5f0da; }
+.cover.walkthrough .cover-head { font-size:70px; line-height:1.09; }
+.cover.walkthrough .cover-head:lang(zh) { font-size:80px; line-height:1.2; }
+.cover.walkthrough .cover-image { width:522px; right:54px; }
+.cover.walkthrough .socket-demo { width:100%; box-shadow:0 15px 28px #10282f26; }
+.cover.walkthrough .socket-demo figcaption { display:none; }
 .cover.pet .cover-image { right:30px; width:480px; row-gap:20px; align-content:center; background:var(--ink); transform:skew(-7deg); }
 .cover.pet .cover-image > * { transform:skew(7deg); }
 .cover.pet .companion-sprite { --pet:275px; }

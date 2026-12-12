@@ -72,6 +72,7 @@
   const records=all('.record');
   const picker=one('#round-picker');
   const expand=one('#expand');
+  picker.selectedIndex=records.length-1;
   let full=false;
   let printSnapshot;
   window.addEventListener('beforeprint',()=>{

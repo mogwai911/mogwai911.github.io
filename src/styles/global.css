@@ -385,7 +385,7 @@ p:lang(zh-CN) { text-align: start; }
   :is(button,.button,.flag,.art-label,.outcome,.edition label,.screen-shot span,.trace label,.reader label) { border:1px solid ButtonText; }
   :is(button[aria-pressed=true],label:has(input:checked),nav [aria-current]) { outline:3px double Highlight; outline-offset:-4px; }
   :is(button,a,summary,[tabindex="0"]):focus-visible { outline:3px solid Highlight !important; outline-offset:3px; }
-  .pilot :is(.greeting,.speech),.survey-line .spot,.geo-point,.divide span,.step-mark { forced-color-adjust:none; }
+  .pilot :is(.greeting,.speech),.geo-point,.divide span,.step-mark { forced-color-adjust:none; }
   .divide { border-left:2px solid CanvasText; }
   .mobile-menu summary span { border-color:ButtonText; }
   .chapter-picker summary,.mobile-menu summary { outline-offset:2px; }

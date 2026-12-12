@@ -1,0 +1,153 @@
+---
+import type { Lang } from '../data/content';
+import Icon from './Icon.astro';
+interface Props { lang:Lang }
+const zh=Astro.props.lang==='zh';
+const label=zh?'自检路径':'Test path';
+---
+<figure class="socket-demo">
+  <fieldset class="patch">
+    <legend class="sr-only">{label}</legend>
+    <div class="patch-head">
+      <span class="patch-label" aria-hidden="true"><i class="signal"></i>{label}</span>
+      <div class="ports">
+        {['A','B'].map((id,i)=><label>
+          <input class="sr-only" type="radio" name="socket" value={id} checked={i===0}/>
+          <span>{id} · {zh?(i?'模拟':'原始'):(i?'What if':'Original')}</span>
+        </label>)}
+      </div>
+    </div>
+    <div class="connections" aria-hidden="true">
+      <div class="probes">
+        <span class="probe"><Icon name="check" size={16} weight={2.7}/><Icon name="close" size={16} weight={2.7}/>{zh?'自检':'Self-check'}</span>
+        <span class="probe"><Icon name="close" size={16} weight={2.7}/>{zh?'验收':'Verifier'}</span>
+      </div>
+      <svg class="wires" viewBox="0 0 200 160" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" fill="none">
+        <path class="wire intact" d="M0 40H184" pathLength="1"/>
+        <path class="tip intact" d="M183 33L196 40L183 47Z"/>
+        <path class="wire switched" d="M0 40H40L108 108H184" pathLength="1"/>
+        <path class="tip switched" d="M183 101L196 108L183 115Z"/>
+        <g class="only-b">
+          <path class="wire failed" d="M0 120H184"/>
+          <path class="tip failed" d="M183 113L196 120L183 127Z"/>
+        </g>
+        <g class="switched">
+          <path class="wire failed" d="M0 120H60L72 132H184"/>
+          <path class="tip failed" d="M183 125L196 132L183 139Z"/>
+        </g>
+      </svg>
+      <div class="sockets">
+        <div class="outlet active"><b>A</b><span>{zh?'实际入口':'Actual'}</span></div>
+        <div class="outlet vacant"><b>B</b><span>{zh?'约定入口':'Required'}</span></div>
+      </div>
+    </div>
+    <div class="plain-routes" aria-hidden="true">
+      <p class="original">{zh?'自检 → A · 通过':'Self-check → A · Pass'}</p>
+      <p class="retest">{zh?'自检 → B · 失败':'Self-check → B · Fail'}</p>
+      <p>{zh?'验收 → B · 失败':'Verifier → B · Fail'}</p>
+    </div>
+    <div class="readout" aria-live="polite" aria-atomic="true">
+      <div class="original">
+        <strong>{zh?'自检通过，验收失败。':'Self-check passes. Verification fails.'}</strong>
+        <p>{zh?'服务在 A。自检也连接 A，验收却要访问 B。':'The service and self-check use A. The verifier expects B.'}</p>
+      </div>
+      <div class="retest">
+        <strong>{zh?'自检和验收都失败了。':'Both checks fail.'}</strong>
+        <p>{zh?'改用 B 自检，就能在交付前发现服务还在 A。':'Checking B first exposes the mismatch before handoff. The service is still at A.'}</p>
+      </div>
+    </div>
+  </fieldset>
+  <figcaption>{zh?'脱敏示例。A、B 代指套接字路径，B 自检为模拟。':'A and B represent socket paths. The self-check at B is simulated.'}</figcaption>
+</figure>
+<style>
+  .socket-demo { margin:0; min-width:0; container-type:inline-size; color:white; }
+  .patch {
+    --ok:var(--spring); --fail:#ff9075; --surface:#102329;
+    width:100%; min-width:0; margin:0; border:0; padding:5.25% 6%;
+    background:radial-gradient(ellipse at top right,#254347,transparent 72%),#0f1c23;
+    position:relative; isolation:isolate;
+  }
+  .patch::before {
+    content:""; position:absolute; inset:0; z-index:-1;
+    background:radial-gradient(#97e4cf38 .85px,transparent 1px) center/10px 10px;
+    mask-image:linear-gradient(0deg,transparent 18%,#000 50%,transparent 95%);
+  }
+  .patch-head,.patch-label,.ports,.outlet { display:flex; align-items:center; }
+  .patch-head { justify-content:space-between; gap:8px; flex-wrap:wrap; }
+  .patch-label { font-weight:590; font-size:clamp(.875rem,3.05cqi,1.25rem); gap:10px; }
+  .signal { background:var(--ok); }
+  .ports { gap:5px; }
+  label { position:relative; cursor:pointer; }
+  label span { min-height:44px; padding:5px clamp(10px,2.6cqi,21px); display:grid; place-items:center; border:1px solid #92aaaa; color:#f5fbfa; font-size:clamp(.875rem,2.65cqi,1.125rem); font-weight:640; line-height:1.32; }
+  label:hover span { color:var(--ok); border-color:currentColor; }
+  label input:checked + span { color:var(--ink); background:var(--ok); border-color:var(--ok); }
+  label input:focus-visible + span { outline:2px dashed white; outline-offset:3px; }
+  .connections { display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:stretch; margin-block:5% 6%; }
+  .probes,.sockets { display:grid; grid-template-rows:1fr 1fr; align-items:center; }
+  .probes { color:var(--fail); }
+  .probe { font-size:clamp(.875rem,3cqi,1.25rem); line-height:1.35; display:flex; gap:12px; align-items:center; font-weight:600; padding-right:1px; }
+  .probe :global(.icon:first-child) { margin-right:-4px; }
+  .probe :global(.icon:nth-child(2)), .patch:has([value=B]:checked) .probe:first-child :global(.icon:first-child) { display:none; }
+  .patch:has([value=B]:checked) .probe :global(.icon:nth-child(2)) { display:block; margin-right:-4px; }
+  .probe::after { content:""; margin-left:auto; width:10px; height:10px; transform:rotate(45deg); background:currentColor; box-shadow:0 0 12px currentColor; }
+  .probe:first-child { color:var(--ok); }
+  .wires { width:100%; height:clamp(130px,33cqi,220px); align-self:center; overflow:visible; }
+  .wires path { vector-effect:non-scaling-stroke; }
+  .wire { stroke-width:2.6; }
+  .intact.wire { stroke:var(--ok); }
+  .intact.tip { fill:var(--ok); }
+  .switched.wire,.failed.wire { stroke:var(--fail); }
+  .failed.wire { stroke-dasharray:6 5; }
+  .failed.tip,.switched.tip { fill:var(--fail); }
+  .sockets { padding-left:1.25cqi; }
+  .outlet { min-height:clamp(44px,9.3cqi,78px); padding-inline:2.1cqi; gap:2cqi; line-height:1.25; background:var(--surface); border:1px solid currentColor; }
+  .outlet b { color:inherit; font:500 clamp(1.25rem,5cqi,2.5rem)/1 var(--mono); }
+  .outlet span { font-size:clamp(.8125rem,2.7cqi,1.125rem); font-weight:580; flex:1; }
+  .active { color:var(--ok); }
+  .vacant { color:var(--fail); border-style:dashed; }
+  .readout { border-top:1px solid #668085; padding-top:4%; }
+  .readout strong { display:block; font:640 clamp(1.1875rem,4.66cqi,2.25rem)/1.32 var(--display); letter-spacing:-.024em; }
+  .readout p { margin-top:7px; line-height:1.6; font-size:clamp(.875rem,2.89cqi,1.125rem); min-height:3.2em; color:#d7e4e3; }
+  .switched,.retest,.patch:has([value=B]:checked) :is(.intact,.original,.only-b) { display:none; }
+  .patch:has([value=B]:checked) :is(.switched,.retest) { display:block; }
+  .patch:has([value=B]:checked) .probe:first-child { color:var(--fail); }
+  figcaption { margin-top:10px; font-size:.8125rem; color:var(--muted); line-height:1.55; }
+  @media(prefers-reduced-motion:no-preference) {
+    .wire:is(.intact,.switched) { stroke-dasharray:1; animation:connect .43s var(--ease) both; }
+    @keyframes connect { from { stroke-dashoffset:1; } to { stroke-dashoffset:0; } }
+  }
+  @container(max-width:400px) {
+    .patch { padding:17px 16px 18px; }
+    .patch-label { gap:7px; }
+    .outlet { padding-inline:8px; }
+    .probe { gap:8px; }
+    .ports { gap:3px; }
+    .connections { margin-block:4% 5%; }
+    .readout strong:lang(en) { font-size:1.0625rem; }
+    label span { padding-inline:10px; }
+  }
+  @container(max-width:300px) {
+    .patch-label .signal { display:none; }
+    .probe { gap:6px; }
+    .probe :global(.icon) { width:13px; }
+    .patch-label,.probe,label span { font-size:.8125rem; }
+    label span { padding-inline:6px; }
+  }
+  @media(max-width:750px) { .socket-demo { margin-top:30px; } }
+  :global([data-large-type]) .socket-demo { margin-top:32px; max-width:48rem; }
+  .plain-routes { display:none; color:var(--fail); font-size:.9375rem; font-weight:580; padding-block:20px; line-height:1.6; }
+  .plain-routes .original { color:var(--ok); }
+  .plain-routes p+p { margin-top:6px; }
+  @container(max-width:16rem) {
+    .connections { display:none; }
+    .plain-routes { display:block; }
+    .ports { flex-wrap:wrap; width:100%; gap:8px; margin-top:8px; }
+    .ports label { flex:1 0 auto; }
+    .readout p { min-height:0; }
+  }
+  @media(forced-colors:active) {
+    .wire { stroke:CanvasText !important; }
+    .tip { fill:CanvasText !important; }
+    .probe::after { background:CanvasText; }
+  }
+</style>

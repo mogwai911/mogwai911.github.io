@@ -74,7 +74,7 @@ const legend=tb2?(zh?'选择一段轨迹':'Inspect a step'):reader?(zh?'决定�
         </div>)}
       </div>
     </>:<>
-      <div class="proof-title"><span class="led"></span>{zh?'黄山 · 高程采样':'Huangshan · Elevation'} <span class="mono">SRTM</span></div>
+      <div class="proof-title"><span class="led"></span>{zh?'验证空间结果':'Spatial validation'} <span class="mono">SRTM</span></div>
       <div class="survey-map">
         <img width="800" height="560" src="/field/huangshan-contours.svg" alt={zh?'黄山局部等高线图':'Detail of Huangshan contour lines'} />
         <svg class="journey" aria-hidden="true" viewBox="0 0 800 560">
@@ -95,7 +95,7 @@ const legend=tb2?(zh?'选择一段轨迹':'Inspect a step'):reader?(zh?'决定�
   </fieldset>
   <figcaption>{tb2 ? (zh?'选择步骤查看结果。示例根据脱敏案例重绘。':'Select a step. Reconstructed from a sanitized case.') :
     reader?(zh?'选择文章的去向。用本站案例模拟，原型截图见下文。':'Choose a path for a sample from this site. The original product screens follow.') :
-      (zh?'点击测点查看高度。数据来自本站地形图集，独立于原研究。':'Pick a point. This example uses the site’s terrain data, separate from the original study.')}</figcaption>
+      (zh?'选一个测点查看海拔。演示采用公开的 SRTM 数据，独立于原研究。':'Pick a point to see its elevation. This demo uses public SRTM data, separate from the study.')}</figcaption>
 </figure>
 <style>
   .proof { min-width:0; container-type:inline-size; }

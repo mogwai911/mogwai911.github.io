@@ -28,6 +28,13 @@ for (const width of [390,1440]) {
       } else if(path==='/projects/fomo-firewall/'){
         await page.locator('[data-open-screen]').first().click();
         await inspect(path+' viewer');
+      } else if (path==='/projects/tb2-diagnostics/walkthrough/') {
+        await page.locator('.ports label').last().click();
+        await page.locator('.stage-tabs button').last().click();
+        await inspect(path+' simulated, last stage');
+        await page.locator('.expand-route').click();
+        await page.locator('#validation .audit-note summary').click();
+        await inspect(path+' expanded');
       } else if (path==='/'&&width<780) {
         await page.locator('[data-nav] summary').click();
         await inspect(path+' menu');
@@ -72,5 +79,11 @@ test('both contrast palettes retain elevation contours and legible trace marks',
       return getComputedStyle(el).color===getComputedStyle(icon).color;
     }));
     expect(marks).toEqual([true,true,true]);
+    await page.goto('/zh/projects/tb2-diagnostics/walkthrough/');
+    await page.locator('.ports label').last().click();
+    await expect(page.locator('.wires .intact:visible')).toHaveCount(0);
+    await page.locator('.stage-tabs button').nth(3).click();
+    await page.locator('.next-stage').focus();
+    await expect(page.locator('[aria-selected=true]')).toHaveCSS('outline-style','double');
   }
 });

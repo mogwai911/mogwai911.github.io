@@ -1,0 +1,21 @@
+---
+import type { Lang } from '../data/content';
+import { localize } from '../data/atlas';
+interface Props { lang:Lang }
+const { lang } = Astro.props;
+const zh = lang==='zh';
+const home = localize(lang);
+const label = zh?'回到 Kylian 的主页':'Return to Kylian’s homepage';
+---
+<!doctype html>
+<html lang={zh?'zh-CN':'en'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta http-equiv="refresh" content={`0;url=${home}`} />
+    <link rel="canonical" href={new URL(home,Astro.site)} />
+    <title>{label}</title>
+  </head>
+  <body><main><h1><a href={home}>{label}</a></h1></main></body>
+</html>

@@ -18,10 +18,12 @@ const page=await browser.newPage({
   deviceScaleFactor:2, reducedMotion:'reduce'
 });
 try {
+  const only = process.argv.slice(2);
   for (const lang of ['en','zh']) {
+    if(only.length && !only.includes('/')) continue;
     await page.goto(origin+(lang==='en'?'/':'/zh/'));
     await page.addStyleTag({content:`
-      .masthead, .hero .actions, .hero-foot, .survey-line, .flight-tools, [data-wave], .intro { display:none; }
+      .masthead, .hero .actions, .flight-tools, [data-wave], .intro { display:none; }
       .hero { --rise:50%; --plane:598px; --axis:307px; height:630px; min-height:0; border:0; }
       .hero-body { width:calc(100% - 136px); padding:0; }
       .lead { width:56%; }
@@ -47,7 +49,7 @@ try {
   for (const route of routes) {
     const path=route.replace(/^\/zh\//,'/');
     const lang=route.startsWith('/zh/')?'zh':'en';
-    if(path==='/')continue;
+    if(path==='/' || (only.length && !only.includes(path))) continue;
     await page.goto(origin+route);
     await page.addStyleTag({content:stylesheet});
     await page.evaluate(async({path,lang})=>{
@@ -75,7 +77,7 @@ try {
       head.querySelector('.seal')?.remove();
       const label=post?(zh?'F1 短札':'F1 notes')+'   /   '+words('.story-title .flag')
         :words('.case-identity .eyeline')||words('.page-title .flag')||words('.portrait .flag')||
-        words('.pet-layout .eyeline')||words('.print-preface .flag')||(zh?'工作之外':'Interests');
+        words('.pet-layout .eyeline')||(zh?'工作之外':'Interests');
       brand.append(select('.brand .monogram').cloneNode(true),'Kylian',el('span','',label));
       const device={'tb2-diagnostics':'tb2','fomo-firewall':'fomo','geoagent':'geo'}[name];
       function photo(path,style='spread'){
@@ -91,18 +93,18 @@ try {
       else if(name==='about')photo('/images/vienna-hero-1800.webp');
       else if(name==='hobbies')photo('/images/f1-notes-1800.webp');
       else if(name==='aigc-pov')photo('/images/aigc-pov.webp');
-      else if(name==='terrain')photo('/flight/huangshan.webp');
+      else if(name==='walkthrough')graphic.append(select('.socket-demo').cloneNode(true));
       else if(name==='pet')graphic.append(select('.companion-sprite').cloneNode(true),el('strong','','25:00'));
       else {
         graphic.classList.add('map-line');
         graphic.append(select('.drawing svg').cloneNode(true));
       }
-      if(path.startsWith('/projects/')){
+      if(path.startsWith('/projects/')&&name!=='walkthrough'){
         head.lang='en';
         subtitle.textContent=words('.case-subtitle');
       }
       if(post)subtitle.textContent=words('.story-subtitle');
-      if(name==='terrain')subtitle.textContent=zh?'黄山、武陵源与华山':'Huangshan, Wulingyuan and Huashan';
+      if(name==='walkthrough')subtitle.textContent=zh?'从一次失败追到接口约定':'Tracing a failed service check';
       if(name==='work')subtitle.textContent=zh?'AI 应用、Agent 评测与 GIS':'AI applications, agent evaluation and GIS';
       if(name==='hobbies')subtitle.textContent=zh?'F1 短札、影像与桌宠':'F1 notes, a film and a desktop pet';
       text.append(head);

@@ -78,6 +78,13 @@ function measure() {
   let chapter = '';
   let rowTop = -Infinity;
   for (const item of chapters) {
+    // Only expanded sections are independent reading positions. A tab
+    // panel keeps the tab strip and its heading in view on translation.
+    if(item.dataset.chapter==='subsection') {
+      if(item.getAttribute('role')!=='tabpanel' &&
+        item.getBoundingClientRect().top <= parseFloat(getComputedStyle(item).scrollMarginTop)+12) chapter=item.id;
+      continue;
+    }
     const top=item.getBoundingClientRect().top;
     if (item.dataset.chapter==='project') {
       // Cards can share a grid row. Don't select the last card just
@@ -97,8 +104,10 @@ function measure() {
     chapter = stillReading && !document.activeElement?.closest('#contact') ? explicit!.id : 'contact';
   }
   if (scrollY < 6 && location.hash!=='#contact') chapter = '';
-  if (!missing) langLink.href = alt + (chapter ? '#' + chapter : '');
-  const section = chapter === 'scenario' ? 'workflow' : chapter;
+  const subchapter = chapter ? document.getElementById(chapter)?.dataset.parent : undefined;
+  const search = subchapter ? '?view=all' : langLink.dataset.search ?? '';
+  if (!missing) langLink.href = alt + search + (chapter ? '#' + chapter : '');
+  const section = subchapter ?? (chapter === 'scenario' ? 'workflow' : chapter);
   if (currentTitle) {
     const active = links.find(link => link.hash==='#'+section && picker?.contains(link));
     const name=active?.lastElementChild?.textContent ?? firstLabel;
@@ -122,6 +131,7 @@ window.addEventListener('scroll', schedule, { passive: true });
 window.addEventListener('resize', schedule);
 window.addEventListener('pageshow', schedule);
 window.addEventListener('hashchange', schedule);
+window.addEventListener('readingstate', schedule);
 document.addEventListener('focusin', schedule);
 document.fonts.ready.then(schedule);
 measure();
