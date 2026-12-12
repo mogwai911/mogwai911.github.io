@@ -1,0 +1,19 @@
+---
+import type { Lang } from '../data/content';
+interface Props { lang: Lang }
+const {lang} = Astro.props;
+---
+<div role="img" aria-label={lang==='zh'?'陈千语桌宠':'Chen Qianyu desktop pet'} class="companion-sprite"></div>
+<style>
+  .companion-sprite {
+    /* Original 1536 × 144 sheet has eight 192 × 144 slots. The last two are empty. */
+    width:var(--pet,192px); aspect-ratio:4/3; flex:none;
+    background:url(/images/chen-qianyu-avatar.webp) 0 0 / 800% 100% no-repeat;
+  }
+  @media(prefers-reduced-motion:no-preference) {
+    :global(.pet-stage:not([data-still])) .companion-sprite, :global(.pet-link:hover) .companion-sprite {
+      animation: blink 1.4s steps(6,end) infinite;
+    }
+    @keyframes blink { to { background-position-x:calc(-6 * var(--pet,192px)); } }
+  }
+</style>

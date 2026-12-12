@@ -1,91 +1,108 @@
 ---
-import type { Lang } from '../data/content';
-import { f1Notes, projects } from '../data/content';
+import { f1Notes,type Lang } from '../data/content';
+import { localize, articleUrl, film, projectUrl } from '../data/atlas';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import SiteHeader from './SiteHeader.astro';
-
+import PageTitle from './PageTitle.astro';
+import Icon from './Icon.astro';
+import RacePhoto from './RacePhoto.astro';
+import PetAvatar from './PetAvatar.astro';
+import NextPage from './NextPage.astro';
 interface Props { lang: Lang }
-const { lang } = Astro.props;
-const isZh = lang === 'zh';
-const canonicalPath = isZh ? '/zh/hobbies/' : '/hobbies/';
-const alternatePath = isZh ? '/hobbies/' : '/zh/hobbies/';
-const petPath = isZh ? '/zh/pet/' : '/pet/';
-const f1Path = isZh ? '/zh/f1/' : '/f1/';
-const projectBase = isZh ? '/zh/projects' : '/projects';
-const aigc = projects.find((project) => project.slug === 'aigc-pov')!;
-const description = isZh ? 'Kylian 的兴趣：F1 长期观察、AIGC 多镜头影像与 Codex 桌宠。' : 'Kylian’s hobbies: long-form F1 notes, multi-shot AIGC film, and a Codex desktop pet.';
+const {lang}=Astro.props;
+const zh=lang==='zh';
+const title=zh?'工作之外':'Interests';
+const description=zh?'我喜欢拍照，也喜欢看 F1。偶尔把一个好奇的问题，做成一段短片或一只桌宠。':'I take photographs and follow Formula 1. Sometimes an idea turns into a short film or a little desktop companion.';
 ---
-
-<BaseLayout lang={lang} title={`${isZh ? '兴趣' : 'Hobbies'} — Kylian`} description={description} canonicalPath={canonicalPath} alternatePath={alternatePath}>
-  <div class="site-shell side-shell">
-    <SiteHeader lang={lang} alternatePath={alternatePath} compact />
-    <main id="content">
-      <header class="simple-hero content-width side-hero" data-reveal>
-        <p class="section-label">Hobbies / beyond work</p>
-        <h1>{isZh ? <>有些想法，<br /><em>只是很想看它出现。</em></> : <>Some ideas simply<br /><em>ask to be made visible.</em></>}</h1>
-        <p>{isZh ? '这里放着工作主线之外的观察与制作：F1 长期短札、AIGC 影像，以及一只 Codex 桌宠。它们来自不同形式的好奇，也保留各自的表达方式。' : 'This is where observations and things made beyond work live: long-form F1 notes, AIGC film, and a Codex pet. They come from different kinds of curiosity and keep their own forms.'}</p>
-      </header>
-
-      <section class="f1-feature content-width">
-        <figure data-reveal>
-          <picture><source media="(max-width: 720px)" srcset="/images/f1-notes-960.webp" /><img src="/images/f1-notes-1800.webp" alt={isZh ? 'Kylian 在现场拍摄的一辆经典方程式赛车' : 'A classic formula racing car photographed by Kylian in person'} width="1800" height="1200" /></picture>
-          <figcaption>{isZh ? '现场摄影 · 德国' : 'On-site photograph · Germany'}</figcaption>
-        </figure>
-        <div data-reveal>
-          <p class="section-label">Notes / F1</p>
-          <h2>{isZh ? '我看 F1，不只是在看速度。' : 'I do not watch F1 only for speed.'}</h2>
-          <p>{isZh ? '车手、工程、资本与规则在一条赛道上彼此牵制。我把一些值得长期想的问题写下来。' : 'Drivers, engineering, capital, and rules constrain one another on the same track. I write down questions worth thinking about over time.'}</p>
-          <ul>{f1Notes.map((note) => <li><a href={`${f1Path}#${note.id}`}><span>{note.category[lang]}</span>{note.title[lang]}</a></li>)}</ul>
-          <a class="button-link button-link--light" href={f1Path}>{isZh ? '阅读 F1 Notes' : 'Read F1 Notes'} <span>↗</span></a>
+<BaseLayout {lang} title={title+' — Kylian'} path="/hobbies/" {description}>
+  <PageTitle {title} label={zh?'兴趣与实验':'After hours'} summary={description}/>
+  <div class="frame">
+    <section class="feature-race" id="racing" data-chapter>
+      <figure>
+        <a class="photo photo-link" href={localize(lang,'/f1/')}><RacePhoto {lang} eager/></a>
+        <figcaption class="micro">{zh?'个人摄影 · 德国':'Personal photograph · Germany'}</figcaption>
+      </figure>
+      <div>
+        <span class="eyeline"><span class="signal"></span>{zh?'随笔':'Writing'} / 01</span>
+        <h2>{zh?'F1 短札':'F1 notes'}</h2>
+        <p>{zh?'成绩表只给出一个顺序。我想弄明白，车手、工程师和制定规则的人，分别怎样改变了这个顺序。':'The results sheet gives me a finishing order. I want to know what the drivers, engineers and rule makers each did to shape it.'}</p>
+        <ul>
+          {f1Notes.map(note=><li><a href={localize(lang,articleUrl(note.id))}>
+            <span class="micro">{note.category[lang]}</span>
+            <span>{note.title[lang].split(/[？?：:]/)[0]}{note.title[lang].includes(zh?'？':'?')?(zh?'？':'?'):''}</span>
+            <Icon name="right" size={18}/>
+          </a></li>)}
+        </ul>
+        <a class="inline" href={localize(lang,'/f1/')}>{zh?'全部短札':'All F1 notes'}<Icon name="right" size={17}/></a>
+      </div>
+    </section>
+    <section class="off-grid rule" aria-label={zh?'影像与桌宠':'Film and desktop companion'} id="experiments" data-chapter>
+      <article>
+        <a class="photo photo-link" href={localize(lang,projectUrl(film))}>
+          <img src="/images/aigc-pov.webp" alt={film.images![0].alt[lang]} width="1600" height="900" loading="lazy"/>
+          <span class="time-code mono">≈ 01:40</span>
+        </a>
+        <span class="eyeline"><i class="signal"></i>{zh?'影像实验':'Film experiment'} / 02</span>
+        <h2>{zh?'第一人称短片':'AIGC POV'}</h2>
+        <p>{zh?'“山田小姐今天休息，不在店里哦。”一段主观视角的旅程，考验的是怎样让前后两个镜头属于同一个世界。':'“Miss Yamada is off today.” In a film made from separate generated clips, how could I keep the viewer in the same world from shot to shot?'}</p>
+        <div class="actions">
+          <a class="inline" href={localize(lang,projectUrl(film))}>{zh?'短片制作手记':'Making the film'}<Icon name="right" size={17}/></a>
+          <a class="text-link" target="_blank" rel="noreferrer" href={film.video!.url}>{zh?'在哔哩哔哩看成片':'Watch on Bilibili'}<Icon name="external" size={16}/></a>
         </div>
-      </section>
-
-      <header class="editorial-heading editorial-heading--stacked content-width" data-reveal>
-        <p class="section-label">Made by curiosity</p>
-        <h2>{isZh ? '做出来的东西。' : 'Things I made.'}</h2>
-      </header>
-
-      <section class="side-feature side-feature--film content-width">
-        <figure data-reveal>
-          <img src="/images/aigc-pov.webp" alt={aigc.images?.[0]?.alt[lang]} width="1600" height="900" />
-          <figcaption>AIGC POV · 2025–26</figcaption>
-        </figure>
-        <div data-reveal>
-          <p class="section-label">A film made in fragments</p>
-          <h2>{aigc.displayTitle[lang]}</h2>
-          <p>{isZh ? '我想知道：当角色、镜头和动作被拆成很多次生成，怎样才能让观众仍然相信它们属于同一段经历？于是我把提示词、角色约束和镜头衔接整理成一套可以重复修改的制作方法。' : 'I wanted to know how viewers could still believe that separate generations—characters, shots, and actions—belonged to one continuous experience. I turned prompts, character constraints, and shot transitions into a method that could be revised rather than blindly rerolled.'}</p>
-          <div class="side-feature__actions">
-            <a class="button-link" href={`${projectBase}/${aigc.slug}/`}>{isZh ? '看它是怎么做出来的' : 'See how it was made'} <span>↗</span></a>
-            {aigc.video && <a class="quiet-link" href={aigc.video.url} target="_blank" rel="noreferrer" title={aigc.video.title[lang]}>{isZh ? '在 Bilibili 看成片' : 'Watch the finished film'} <span>↗</span></a>}
-          </div>
+      </article>
+      <article>
+        <a class="photo pet-link" href={localize(lang,'/pet/')}>
+          <PetAvatar {lang}/><i></i>
+        </a>
+        <span class="eyeline"><i class="signal"></i>{zh?'桌面伙伴':'Desktop companion'} / 03</span>
+        <h2>{zh?'陈千语桌宠':'Chen Qianyu'}</h2>
+        <p>{zh?'写代码时常有需要等一等的时刻。我给 Codex 做了一只桌宠，现在她也能在浏览器里陪你专注 25 分钟。':'Coding comes with little pockets of waiting. I made a companion for Codex who can also keep you company through a 25-minute focus session here.'}</p>
+        <div class="actions">
+          <a class="inline" href={localize(lang,'/pet/')}>{zh?'在线体验':'Try in this browser'}<Icon name="right" size={17}/></a>
         </div>
-      </section>
-
-      <section class="side-feature side-feature--pet content-width">
-        <div class="pet-window" data-reveal>
-          <div
-            class="pet-avatar"
-            role="img"
-            aria-label={isZh ? '陈千语桌宠的待机动画' : 'Chen Qianyu desktop pet idle animation'}
-          ></div>
-          <p class="pet-window__meta"><span>CHEN QIANYU · IDLE</span><span>PETDEX NO. 3379</span></p>
-        </div>
-        <div data-reveal>
-          <p class="section-label">A small companion</p>
-          <h2>{isZh ? '陈千语，一只陪 Agent 等待的 Codex 桌宠' : 'Chen Qianyu, a Codex pet for the moments between tasks'}</h2>
-          <p>{isZh ? '等待 Agent 完成任务通常只剩一个进度状态。我想让这段时间多一点生命感，于是把任务状态、等待和反馈做成一只会变化的桌面角色。它没有宏大价值，只是确实让我想把它做出来。' : 'Waiting for an agent usually collapses into a progress state. I wanted that time to feel a little more alive, so I turned task status, waiting, and feedback into a changing desktop character. It has no grand value claim; I simply wanted it to exist.'}</p>
-          <div class="side-feature__actions">
-            <a class="button-link" href={petPath}>{isZh ? '直接在线打开' : 'Open in browser'} <span>↗</span></a>
-            <a class="quiet-link" href="https://petdex.dev/pets/chen-qianyu-3" target="_blank" rel="noreferrer">{isZh ? '在 PetDex 看她' : 'Meet her on PetDex'} <span>→</span></a>
-          </div>
-        </div>
-      </section>
-
-      <nav class="next-note content-width" aria-label={isZh ? '继续浏览' : 'Continue browsing'}>
-        <p>{isZh ? '教育背景和现在关心的问题放在 About。' : 'Education and the questions I care about now live in About.'}</p>
-        <a class="quiet-link" href={isZh ? '/zh/about/' : '/about/'}>{isZh ? '去 About' : 'Go to About'} <span>→</span></a>
-      </nav>
-    </main>
-    <footer class="site-footer content-width"><p>© {new Date().getFullYear()} Kylian</p><p>Hobbies</p><a href="#content">{isZh ? '回到顶部' : 'Back to top'} ↑</a></footer>
+      </article>
+    </section>
   </div>
+  <NextPage {lang} path="/terrain/" label={zh?'关于本站':'Behind the site'} title={zh?'山水与高程':'Terrain prints'} back="/about/" backText={zh?'关于我':'About me'} />
 </BaseLayout>
+<style>
+  .feature-race { display:grid; grid-template-columns:1.14fr 1fr; gap:6vw; align-items:center; padding-block:36px var(--block); border-top:1px solid var(--ink); }
+  .feature-race .photo { display:block; aspect-ratio:1.42; overflow:hidden; }
+  figcaption { color:var(--muted); margin-top:10px; }
+  .eyeline { color:var(--muted); margin-bottom:13px; }
+  h2 { margin-bottom:14px; }
+  p { max-width:52ch; color:var(--text); }
+  ul { margin-block:24px 15px; }
+  li { border-block-start:1px solid var(--line); }
+  li:last-child { border-bottom:1px solid var(--line); }
+  li a { display:grid; grid-template-columns:minmax(92px,23%) 1fr auto; align-items:center; padding-block:15px; gap:12px; font-weight:560; line-height:1.42; }
+  li a:lang(zh) { grid-template-columns:minmax(44px,15%) 1fr auto; }
+  li a:hover { color:var(--jade); }
+  li .micro { color:var(--muted); font-size:11px; }
+  .off-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4vw; padding-block:clamp(44px,5.5vw,97px) var(--block); }
+  article { display:flex; flex-direction:column; align-items:start; }
+  article .photo { width:100%; aspect-ratio:16/9; position:relative; overflow:hidden; margin-bottom:26px; }
+  .time-code { position:absolute; bottom:14px; right:14px; border:1px solid #fff6; color:white; background:#0e1516e3; font-size:12px; padding:4px 10px; }
+  .pet-link {
+    --pet:clamp(172px,19vw,320px);
+    background:#143532; display:grid; place-items:center; isolation:isolate;
+  }
+  .pet-link::before { content:""; position:absolute; inset:0; background:url(/field/wuling-contours.svg) 40%/cover; opacity:.64; z-index:-1; mix-blend-mode:screen; mask:radial-gradient(ellipse 50% 64%,transparent,#000); }
+  .pet-link i { position:absolute; z-index:-1; top:50%; left:50%; width:37%; transform:translate(-50%,-50%); aspect-ratio:1; border-radius:50%; background:#c4df84; }
+  .off-grid p { margin-bottom:18px; }
+  .actions { margin-top:auto; gap:10px 24px; }
+  @media(max-width:980px) {
+    .feature-race { grid-template-columns:1fr 1fr; gap:4vw; align-items:start; }
+    .feature-race .photo { aspect-ratio:1.07; }
+    li a { grid-template-columns:1fr auto; row-gap:5px; }
+    li .micro { grid-column:1/-1; }
+    li a:lang(zh) { grid-template-columns:1fr auto; }
+  }
+  @media(max-width:750px) {
+    .feature-race,.off-grid { grid-template-columns:1fr; gap:27px; padding-top:22px; }
+    .feature-race .photo { aspect-ratio:1.5; }
+    .off-grid { gap:52px; padding-top:48px; }
+    .pet-link { --pet:clamp(154px,38vw,250px); }
+    .off-grid .photo { margin-bottom:20px; }
+    .off-grid p { margin-bottom:12px; }
+  }
+</style>

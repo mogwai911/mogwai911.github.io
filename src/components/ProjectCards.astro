@@ -1,0 +1,30 @@
+---
+import type { Lang } from '../data/content';
+import { cases, localize, plateOf, num, projectUrl } from '../data/atlas';
+import Icon from './Icon.astro';
+import CaseImage from './CaseImage.astro';
+interface Props { lang: Lang; detailed?: boolean }
+const { lang, detailed=false } = Astro.props;
+const zh = lang === 'zh';
+const Heading = detailed ? 'h2' : 'h3';
+---
+<div class:list={['cards', { detailed }]} id="project-list">
+  {cases.map((project, i) => (
+    <a class="work-card" href={localize(lang,projectUrl(project))}>
+      <div class="card-cover">
+        <CaseImage {lang} {project} eager={detailed && i===0}/>
+        <span class="serial mono" aria-hidden="true"><i></i>{num(i)}</span>
+      </div>
+      <div class="card-type">
+        <div class="project-info micro"><span>{plateOf(project).category[lang]}</span><time>{project.year}</time></div>
+        <div class="card-action">
+          <Heading lang="en">{project.title}</Heading>
+          <span class="card-arrow"><Icon name="right" size={25}/></span>
+        </div>
+        <p>{detailed ? plateOf(project).summary[lang] : project.displayTitle[lang]}</p>
+        {detailed && <div class="work-fact"><b>{plateOf(project).fact}</b><span>{plateOf(project).meaning[lang]}</span></div>}
+      </div>
+      <span class="sr-only">{zh ? '查看案例' : 'Read case study'}</span>
+    </a>
+  ))}
+</div>

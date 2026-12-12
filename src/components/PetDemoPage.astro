@@ -1,124 +1,107 @@
 ---
 import type { Lang } from '../data/content';
+import { companion, localize } from '../data/atlas';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import SiteHeader from './SiteHeader.astro';
-
+import NextPage from './NextPage.astro';
+import Icon from './Icon.astro';
+import PetAvatar from './PetAvatar.astro';
 interface Props { lang: Lang }
-const { lang } = Astro.props;
-const isZh = lang === 'zh';
-const canonicalPath = isZh ? '/zh/pet/' : '/pet/';
-const alternatePath = isZh ? '/pet/' : '/zh/pet/';
-const hobbiesPath = isZh ? '/zh/hobbies/' : '/hobbies/';
-const description = isZh
-  ? '不用安装，直接在浏览器里体验 Kylian 制作的 Codex 桌宠陈千语。'
-  : 'Meet Chen Qianyu, Kylian’s Codex desktop pet, directly in the browser with no installation.';
+const { lang }=Astro.props;
+const zh=lang==='zh';
+const title=zh?'陈千语桌宠':'Chen Qianyu';
+const description=zh?'陈千语是我为 Codex 做的一只桌宠。打个招呼，或让她陪你专心做一件事。':'I made Chen Qianyu as a desktop pet for Codex. Say hello or settle into one task together.';
 ---
-
-<BaseLayout lang={lang} title={`${isZh ? '陈千语 · 在线桌宠' : 'Chen Qianyu · Web pet'} — Kylian`} description={description} canonicalPath={canonicalPath} alternatePath={alternatePath}>
-  <div class="site-shell pet-demo-shell">
-    <SiteHeader lang={lang} alternatePath={alternatePath} compact />
-    <main id="content" class="pet-demo">
-      <header class="pet-demo__intro content-width" data-reveal>
-        <p class="section-label">Open in browser · No install</p>
-        <h1>{isZh ? <>不用安装。<br /><em>现在就让她陪你一会儿。</em></> : <>Nothing to install.<br /><em>Let her stay for a while.</em></>}</h1>
-        <p>{isZh ? '这是陈千语的网页版体验。点击下面的状态，她会回应、等待，或者陪你开始一段专注时间。关闭页面后不会留下账号或数据。' : 'This is Chen Qianyu’s browser demo. Ask her to respond, wait with you, or begin a focus session. Closing the page leaves no account or personal data behind.'}</p>
+<BaseLayout {lang} title={title+' — Kylian'} {description} path="/pet/">
+  <section class="frame pet-page">
+    <a class="return" href={localize(lang,'/hobbies/')}><Icon name="left" size={17}/>{zh?'全部兴趣':'All interests'}</a>
+    <div class="pet-layout">
+      <header>
+        <p class="eyeline"><span class="signal"></span>{zh?'桌面伙伴':'Desktop companion'}</p>
+        <h1>{title}</h1>
+        <p class="pet-description">{description}</p>
+        <div class="actions">
+          <a class="inline" href={companion.page} target="_blank" rel="noreferrer">PetDex<Icon name="external" size={16}/></a>
+          <a class="inline" href={companion.repo} target="_blank" rel="noreferrer">GitHub<Icon name="external" size={16}/></a>
+        </div>
       </header>
-
-      <section class="pet-demo__playground content-width" aria-labelledby="pet-playground-title" data-reveal>
-        <div class="pet-demo__screen" data-pet-stage data-lang={lang} data-state="idle">
-          <div class="pet-demo__topline"><span>CHEN QIANYU</span><span>WEB COMPANION · ONLINE</span></div>
-          <div class="pet-demo__bubble" aria-live="polite" data-pet-message>{isZh ? '我在。你可以慢慢来。' : 'I’m here. Take your time.'}</div>
-          <div class="pet-demo__character">
-            <div class="pet-avatar pet-demo__avatar" role="img" aria-label={isZh ? '陈千语桌宠待机动画' : 'Chen Qianyu desktop pet idle animation'}></div>
+      <div data-pet class="pet-console">
+        <div class="pet-stage" data-still>
+          <div class="stage-top">
+            <span class="micro"><i></i><span data-status>{zh?'待机':'Idle'}</span></span>
+            <button hidden type="button" class="motion" data-motion aria-label={zh?'暂停动画':'Pause animation'}>
+              <Icon name="pause" size={18}/><Icon name="play" size={18}/>
+            </button>
           </div>
-          <time class="pet-demo__timer" datetime="PT25M" data-pet-timer>25:00</time>
-          <p class="pet-demo__state"><span></span><b data-pet-state>{isZh ? '待机中' : 'Idle'}</b></p>
+          <div class="pet-message" role="status" data-message>{zh?'我在。你可以慢慢来。':'I’m here. Take your time.'}</div>
+          <PetAvatar {lang}/>
+          <div class="timer mono" role="timer" aria-live="off" data-time>25:00</div>
+          <div class="duration"><i data-elapsed></i></div>
         </div>
-
-        <div class="pet-demo__controls">
-          <div>
-            <p class="section-label" id="pet-playground-title">Try a moment</p>
-            <h2>{isZh ? '不需要先理解它，点一下就好。' : 'No setup to understand. Just click once.'}</h2>
-          </div>
-          <div class="pet-demo__buttons" role="group" aria-label={isZh ? '桌宠互动' : 'Pet interactions'}>
-            <button type="button" data-pet-action="hello"><span>01</span>{isZh ? '和她打招呼' : 'Say hello'}</button>
-            <button type="button" data-pet-action="wait"><span>02</span>{isZh ? '陪我等一会儿' : 'Wait with me'}</button>
-            <button type="button" data-pet-action="focus"><span>03</span>{isZh ? '开始 25 分钟专注' : 'Start a 25-minute focus'}</button>
-            <button type="button" data-pet-action="reset"><span>00</span>{isZh ? '回到待机' : 'Return to idle'}</button>
-          </div>
+        <div class="pet-tools" hidden>
+          <button type="button" data-action="hello">{zh?'打招呼':'Say hello'}</button>
+          <button type="button" data-action="wait">{zh?'陪我等一会':'Wait with me'}</button>
+          <button type="button" data-action="reset"><Icon name="reset" size={16}/>{zh?'重置':'Reset'}</button>
+          <button type="button" data-action="focus" class="button"><span>{zh?'开始 25 分钟专注':'Start 25-minute focus'}</span><Icon name="play" size={17}/><Icon name="pause" size={17}/></button>
         </div>
-      </section>
-
-      <section class="pet-demo__note content-width" data-reveal>
-        <div>
-          <p class="section-label">A quiet companion</p>
-          <h2>{isZh ? '等待，不一定只能盯着进度条。' : 'Waiting does not have to mean staring at a progress bar.'}</h2>
-        </div>
-        <div>
-          <p>{isZh ? '陈千语把任务运行、等待与完成之间的空档，变成一种轻量的陪伴。她不会占据注意力，只会在你需要时给出一点回应。' : 'Chen Qianyu turns the space between running, waiting, and finishing into a small form of companionship. She does not demand attention; she simply responds when you need her.'}</p>
-          <div class="side-feature__actions">
-            <a class="quiet-link" href="https://petdex.dev/pets/chen-qianyu-3" target="_blank" rel="noreferrer">PetDex <span>↗</span></a>
-            <a class="quiet-link" href="https://github.com/mogwai911/chen-qianyu-codex-pet" target="_blank" rel="noreferrer">GitHub <span>↗</span></a>
-          </div>
-        </div>
-      </section>
-
-      <nav class="next-note content-width" aria-label={isZh ? '继续浏览' : 'Continue browsing'}>
-        <p>{isZh ? '这个在线体验属于工作之外的兴趣，不放进 Work。' : 'This browser experience belongs to Hobbies, not Work.'}</p>
-        <a class="quiet-link" href={hobbiesPath}>{isZh ? '返回 Hobbies' : 'Back to Hobbies'} <span>→</span></a>
-      </nav>
-    </main>
-    <footer class="site-footer content-width"><p>© {new Date().getFullYear()} Kylian</p><p>Chen Qianyu · Web companion</p><a href="#content">{isZh ? '回到顶部' : 'Back to top'} ↑</a></footer>
-  </div>
-
-  <script is:inline>
-    (() => {
-      const stage = document.querySelector('[data-pet-stage]');
-      if (!stage) return;
-      const lang = stage.dataset.lang === 'zh' ? 'zh' : 'en';
-      const message = stage.querySelector('[data-pet-message]');
-      const state = stage.querySelector('[data-pet-state]');
-      const timer = stage.querySelector('[data-pet-timer]');
-      const copy = {
-        zh: {
-          idle: ['我在。你可以慢慢来。', '待机中'],
-          hello: ['你好，Kylian 的朋友。今天也辛苦了。', '回应中'],
-          wait: ['没关系，我们一起等。', '陪伴中'],
-          focus: ['先专心做一件事。时间到了我会告诉你。', '专注中'],
-        },
-        en: {
-          idle: ['I’m here. Take your time.', 'Idle'],
-          hello: ['Hello, friend of Kylian. You did enough to get here.', 'Responding'],
-          wait: ['It’s okay. We can wait together.', 'Waiting with you'],
-          focus: ['One thing at a time. I’ll keep the clock.', 'Focusing'],
-        },
-      };
-      let timerId;
-      const setState = (next) => {
-        window.clearInterval(timerId);
-        stage.dataset.state = next;
-        message.textContent = copy[lang][next][0];
-        state.textContent = copy[lang][next][1];
-        if (next !== 'focus') timer.textContent = '25:00';
-        if (next === 'focus') {
-          let remaining = 25 * 60;
-          timerId = window.setInterval(() => {
-            remaining -= 1;
-            const minutes = String(Math.floor(remaining / 60)).padStart(2, '0');
-            const seconds = String(remaining % 60).padStart(2, '0');
-            timer.textContent = `${minutes}:${seconds}`;
-            if (remaining <= 0) {
-              window.clearInterval(timerId);
-              message.textContent = lang === 'zh' ? '这一段完成了。休息一下吧。' : 'That session is complete. Take a break.';
-              state.textContent = lang === 'zh' ? '完成' : 'Complete';
-              stage.dataset.state = 'hello';
-            }
-          }, 1000);
-        }
-      };
-      document.querySelectorAll('[data-pet-action]').forEach((button) => {
-        button.addEventListener('click', () => setState(button.dataset.petAction === 'reset' ? 'idle' : button.dataset.petAction));
-      });
-    })();
-  </script>
+        <noscript><p>{zh?'开启 JavaScript 后就能和她打招呼，使用专注计时器。':'Enable JavaScript to say hello and use the focus timer.'}</p></noscript>
+        <p class="session-hint">{zh?'进度只保存在当前标签页，关闭后即清除。':'Progress stays in this tab and is cleared when you close it.'}</p>
+      </div>
+    </div>
+  </section>
+  <NextPage {lang} back="/hobbies/" backText={zh?'全部兴趣':'All interests'} path="/f1/" title={zh?'F1 短札':'F1 notes'} />
 </BaseLayout>
+<script>
+  import '../scripts/pet';
+</script>
+<style>
+  .pet-page { padding-block:clamp(16px,2.4vw,42px) var(--block); }
+  .pet-layout { display:grid; grid-template-columns: .88fr 1fr; align-items:center; gap:7vw; padding-top:clamp(34px,4.5vw,80px); }
+  .pet-layout h1 { margin:20px 0; font-size:clamp(55px,6vw,103px); }
+  .pet-layout h1:lang(zh) { font-size:clamp(46px,5vw,93px); }
+  .pet-description { font-size:clamp(17px,1.38vw,24px); color:var(--text); max-width:34ch; }
+  .pet-layout .actions { margin-top:24px; }
+  .pet-console { max-width:680px; }
+  .pet-stage {
+    --pet:clamp(208px,15vw,260px);
+    color:white; background:radial-gradient(ellipse 70% 66% at 48% 62%, #17575a,#112927);
+    display:flex; position:relative; flex-direction:column; align-items:center; isolation:isolate;
+    padding: 20px clamp(16px,1.85vw,36px) 0; overflow:hidden;
+  }
+  .pet-stage::before { content:""; position:absolute; inset:0; background:url(/field/wuling-contours.svg) center/cover; opacity:.6; mix-blend-mode:screen; z-index:-1; mask-image: radial-gradient(ellipse 55% 55%,transparent 38%,black); }
+  .stage-top { display:flex; align-items:center; justify-content:space-between; width:100%; min-height:44px; }
+  .stage-top .micro { display:flex; align-items:center; gap:12px; color:#d5ebdc; }
+  .stage-top i { background:#b7edcf; width:7px; height:7px; }
+  .motion { display:grid; place-items:center; width:44px; height:44px; border:1px solid #ffffff80; }
+  .motion:hover { background:var(--paper); color:var(--ink); }
+  .motion:focus-visible { outline-color:white; }
+  .pet-message { background:var(--paper); color:var(--ink); margin-block:20px 24px; padding:11px 20px; font-size:15px; line-height:1.42; text-align:center; position:relative; }
+  .pet-message::before { content:""; position:absolute; top:99%; left:50%; transform:translateX(-50%); border:8px solid transparent; border-top-color:var(--paper); }
+  .timer { font-size:clamp(46px,4.5vw,78px); line-height:1.14; letter-spacing:-.05em; padding-block:12px 30px; }
+  .duration { position:absolute; inset:auto 0 0; height:4px; background:#345555; }
+  .duration i { display:block; width:100%; height:100%; background:#acedcf; transform:scaleX(0); transform-origin:left; }
+  .pet-tools { display:grid; grid-template-columns:1fr 1.15fr 1fr; gap:8px; margin-top:12px; }
+  .pet-tools button { min-height:50px; font-size:14px; display:flex; align-items:center; justify-content:center; gap:8px; font-weight:560; }
+  .pet-tools button:not(.button) { border:1px solid var(--rule); }
+  .pet-tools button:not(.button):hover { color:var(--jade); border-color:var(--jade); }
+  .pet-tools .button { grid-column:1/-1; gap:24px; }
+  [data-still] .motion :global(.icon:first-child), .pet-stage:not([data-still]) .motion :global(.icon:last-child),
+  [data-running] .button :global(.icon:first-of-type), .pet-console:not([data-running]) .button :global(.icon:last-of-type) { display:none; }
+  .session-hint { font-size:13px; color:var(--muted); margin-top:14px; letter-spacing:.005em; }
+  @media(max-width:930px) {
+    .pet-layout { gap:4vw; grid-template-columns:.82fr 1fr; }
+    .pet-tools button { font-size:13px; }
+  }
+  @media(max-width:760px) {
+    .pet-layout { grid-template-columns:1fr; padding-top:12px; gap:22px; }
+    .pet-layout .eyeline { display:none; }
+    .pet-layout h1,.pet-layout h1:lang(zh) { margin:0 0 10px; font-size:clamp(39px,10.6vw,63px); }
+    .pet-description { font-size:16px; max-width:45ch; }
+    .pet-layout .actions { margin-top:6px; }
+    .pet-stage { --pet:172px; padding-top:10px; }
+    .timer { font-size:43px; padding-block:0 16px; }
+    .pet-message { margin:6px 0 14px; padding:9px 14px; font-size:14px; }
+    .pet-tools button:not(.button) { padding:6px 4px; min-height:46px; line-height:1.25; }
+    .pet-tools { gap:6px; }
+    .pet-tools button { gap:5px; }
+  }
+</style>

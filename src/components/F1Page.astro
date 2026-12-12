@@ -1,47 +1,99 @@
 ---
-import type { Lang } from '../data/content';
-import { f1Notes } from '../data/content';
+import { f1Notes,type Lang } from '../data/content';
+import { articleUrl, localize, num } from '../data/atlas';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import SiteHeader from './SiteHeader.astro';
-
+import NextPage from './NextPage.astro';
+import RacePhoto from './RacePhoto.astro';
+import Icon from './Icon.astro';
 interface Props { lang: Lang }
-const { lang } = Astro.props;
-const isZh = lang === 'zh';
-const canonicalPath = isZh ? '/zh/f1/' : '/f1/';
-const alternatePath = isZh ? '/f1/' : '/zh/f1/';
-const description = isZh ? 'Kylian 关于 F1 赛事、产业与技术的长期观点短札。' : 'Kylian’s durable notes on F1 as sport, business, and technology.';
+const { lang }=Astro.props;
+const zh=lang==='zh';
+const title=zh?'F1 短札':'F1 notes';
+const description=zh?'我喜欢 F1，因为同一条赛道，装得下车手的天赋、车队的工程判断、商业利益和规则之争。':'I follow Formula 1 because it brings driver talent, engineering, commercial interests and arguments over rules onto a single track.';
 ---
-
-<BaseLayout lang={lang} title="F1 Notes — Kylian" description={description} canonicalPath={canonicalPath} alternatePath={alternatePath}>
-  <div class="site-shell f1-shell">
-    <SiteHeader lang={lang} alternatePath={alternatePath} compact />
-    <main id="content" class="f1-notebook">
-      <header class="f1-intro content-width" data-reveal>
-        <div><p class="section-label">Hobbies / F1 Notes</p><h1>F1 Notes</h1></div>
-        <div><p>{isZh ? '我关注 F1，不只是因为速度，也因为它把车手天赋、车队工程、商业利益与规则政治压缩在同一条赛道上。' : 'I follow F1 not only for speed, but because it compresses driver talent, team engineering, commercial interests, and regulatory politics onto the same track.'}</p><small>{isZh ? '不做实时积分榜，也不追逐赛后热搜。这里只留下经得起一段时间的观察。' : 'No live standings or reactive race recaps—only observations meant to last a little longer.'}</small></div>
-      </header>
-
-      <figure class="f1-cover" data-reveal>
-        <picture><source media="(max-width: 720px)" srcset="/images/f1-notes-960.webp" /><img src="/images/f1-notes-1800.webp" alt={isZh ? 'Kylian 拍摄的一辆经典方程式赛车' : 'A classic formula racing car photographed by Kylian'} width="1800" height="1200" /></picture>
-        <figcaption>{isZh ? '个人摄影 · 德国 · 车型暂不标注' : 'Personal photograph · Germany · model intentionally unlabeled'}</figcaption>
-      </figure>
-
-      <nav class="f1-index content-width" aria-label={isZh ? '文章目录' : 'Article index'} data-reveal>
-        {f1Notes.map((note) => <a href={`#${note.id}`}><span>{note.category[lang]}</span>{note.title[lang]}</a>)}
-      </nav>
-
-      <div class="f1-articles content-width">
-        {f1Notes.map((note) => (
-          <article id={note.id} class="f1-article" data-reveal>
-            <header><p class="section-label">{note.category[lang]}</p><h2>{note.title[lang]}</h2><p>{note.summary[lang]}</p></header>
-            <div>{note.body[lang].map((paragraph) => <p>{paragraph}</p>)}</div>
-            {note.sources && <footer><span>{isZh ? '一手资料' : 'Primary sources'}</span>{note.sources.map((source) => <a href={source.url} target="_blank" rel="noreferrer">{source.label} ↗</a>)}</footer>}
-          </article>
-        ))}
+<BaseLayout path="/f1/" {lang} title={title+' — Kylian'} {description}>
+  <div class="frame">
+    <header class="notebook">
+      <a class="return" href={localize(lang,'/hobbies/')}><Icon name="left" size={17}/>{zh?'全部兴趣':'All interests'}</a>
+      <div class="notebook-title">
+        <div>
+          <span class="flag micro">{zh?'随笔集':'Notebook'}</span>
+          <h1 class="marked">{title}</h1>
+          <p>{description}</p>
+          <a href="#notes" class="inline">{zh?'浏览短札':'Browse notes'}<Icon name="down" size={17}/></a>
+        </div>
+        <figure>
+          <RacePhoto {lang} eager />
+          <figcaption class="micro">{zh?'摄于德国':'Photographed in Germany'} &nbsp; / &nbsp; Kylian</figcaption>
+        </figure>
       </div>
-
-      <nav class="next-note content-width"><p>{isZh ? 'F1 Notes 属于工作之外的长期兴趣。' : 'F1 Notes belongs to the interests I keep beyond work.'}</p><a class="quiet-link" href={isZh ? '/zh/hobbies/' : '/hobbies/'}>← {isZh ? '返回 Hobbies' : 'Back to Hobbies'}</a></nav>
-    </main>
-    <footer class="site-footer content-width"><p>© {new Date().getFullYear()} Kylian</p><p>F1 Notes</p><a href="#content">{isZh ? '回到顶部' : 'Back to top'} ↑</a></footer>
+    </header>
+    <nav id="notes" aria-label={zh?'短札目录':'Note index'} data-chapter>
+      <div class="eyeline"><i class="signal"></i>{zh?'文章目录':'Contents'} ({num(f1Notes.length-1)})</div>
+      <ol>
+        {f1Notes.map((note,i)=><li id={note.id}>
+          <a href={localize(lang,articleUrl(note.id))}>
+            <div class="track-side">
+              <span class="mono">{num(i)}</span>
+              <strong class="micro">{note.category[lang]}</strong>
+            </div>
+            <div class="note-title">
+              <h2>{note.title[lang]}</h2>
+              <p>{note.summary[lang]}</p>
+            </div>
+            <Icon name="right" size={34} weight={1.5}/>
+          </a>
+        </li>)}
+      </ol>
+    </nav>
   </div>
+  <NextPage {lang} back="/hobbies/" backText={zh?'全部兴趣':'All interests'} path="/projects/aigc-pov/" title={zh?'第一人称短片':'AIGC POV'} label={zh?'影像实验':'Film experiment'}/>
 </BaseLayout>
+<script>
+  // Keep deep links shared before individual articles had their own URLs.
+  const target = document.querySelector<HTMLAnchorElement>('#notes li:target > a');
+  if (target && location.hash) location.replace(target.href);
+</script>
+<style>
+  .notebook { padding-block:clamp(16px,2.4vw,46px) clamp(40px,4.6vw,92px); }
+  .notebook-title { display:grid; grid-template-columns: .75fr 1.35fr; gap:6vw; align-items:center; padding-top:24px; }
+  .notebook-title h1 { margin-block:20px; font-size:clamp(58px,6.25vw,120px); }
+  .notebook-title p { max-width:35ch; font-size:clamp(17px,1.32vw,22px); margin-bottom:22px; color:var(--text); }
+  figure { position:relative; }
+  figure::before { content:""; position:absolute; left:-10px; bottom:0; height:50%; width:5px; background:linear-gradient(180deg,transparent,var(--red)); }
+  figcaption { position:absolute; left:2.7%; bottom:4%; background:var(--ink); padding:7px 9px; color:white; font-size:11px; }
+  #notes { padding-bottom:var(--block); }
+  #notes .eyeline { margin-bottom:20px; }
+  ol { border-bottom:1px solid var(--line); }
+  li { border-top:1px solid var(--line); }
+  li:first-child { border-color:var(--ink); }
+  li a { display:grid; grid-template-columns: 20% 1fr 62px; gap:5vw; padding-block:clamp(30px,3.65vw,74px); align-items:start; }
+  .track-side { display:flex; align-items:center; gap:24px; }
+  .track-side .mono { font-size:clamp(22px,2.45vw,40px); line-height:1.1; letter-spacing:-.065em; }
+  .track-side strong { color:var(--muted); }
+  h2 { font:585 clamp(25px,2.24vw,40px)/1.3 var(--sans); letter-spacing:-.028em; }
+  h2:lang(zh) { font-weight:570; line-height:1.44; letter-spacing:-.02em; }
+  li p { color:var(--muted); max-width:70ch; margin-top:16px; }
+  li a :global(.icon) { transition:transform .32s var(--ease); justify-self:end; }
+  li a:hover { color:var(--jade); }
+  li a:hover :global(.icon) { transform:translateX(4px); }
+  @media(max-width:900px) {
+    .notebook-title { grid-template-columns:.95fr 1.18fr; gap:4vw; }
+    .notebook-title h1 { font-size:clamp(44px,6vw,65px); }
+    .track-side { flex-direction:column; align-items:start; gap:12px; }
+    li a { grid-template-columns:17% 1fr 34px; gap:3vw; }
+  }
+  @media(max-width:750px) {
+    .notebook-title { display:block; padding-top:16px; }
+    .notebook-title h1 { font-size:clamp(52px,12vw,70px); margin:14px 0; }
+    .notebook-title p { margin-bottom:10px; font-size:16px; }
+    figure { margin-top:24px; }
+    figcaption { font-size:10px; }
+    li a { grid-template-columns:1fr 32px; gap:14px; padding-block:24px; }
+    .track-side { grid-column:1; flex-direction:row; align-items:center; }
+    .note-title { grid-row:2; grid-column:1/-1; }
+    h2 { font-size:22px; }
+    li p { margin-top:12px; font-size:15px; }
+    li a :global(.icon) { width:22px; height:22px; }
+  }
+</style>

@@ -1,0 +1,10 @@
+---
+import ArticlePage from '../../../components/ArticlePage.astro';
+import { f1Notes } from '../../../data/content';
+
+export function getStaticPaths() {
+  return f1Notes.map((note) => ({ params: { id: note.id }, props: { note } }));
+}
+const { note } = Astro.props;
+---
+<ArticlePage lang="zh" note={note}/>

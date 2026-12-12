@@ -1,30 +1,23 @@
 ---
+import { num } from '../data/atlas';
 import type { Lang } from '../data/content';
-
-interface Props {
-  active: 'overview' | 'walkthrough';
-  lang: Lang;
-}
-
-const { active, lang } = Astro.props;
-const isZh = lang === 'zh';
-const overviewUrl = isZh ? '/zh/projects/tb2-diagnostics/' : '/projects/tb2-diagnostics/';
-const workUrl = isZh ? '/zh/work/' : '/work/';
-const walkthroughUrl = `https://mogwai911.github.io/agent-failure-diagnosis-case-study/${isZh ? 'zh/' : ''}`;
-const repositoryUrl = 'https://github.com/mogwai911/agent-failure-diagnosis-case-study';
+import Icon from './Icon.astro';
+interface Props { lang: Lang; sections: { id: string, title: string }[]; title: string }
+const { lang, sections, title } = Astro.props;
+const toc = lang==='zh' ? '本页目录' : 'On this page';
 ---
-
-<nav class="project-subnav content-width" aria-label="TB2 project views">
-  <a class="project-subnav__back" href={workUrl}>← {isZh ? '全部作品' : 'All work'}</a>
-  <div class="project-subnav__bar">
-    <div class="project-subnav__identity">
-      <strong>TB2 DIAGNOSTICS</strong>
-      <span>Agent Failure Diagnosis System</span>
-    </div>
-    <div class="project-subnav__links">
-      <a href={overviewUrl} aria-current={active === 'overview' ? 'page' : undefined}>Overview</a>
-      <a href={walkthroughUrl} aria-current={active === 'walkthrough' ? 'page' : undefined}>Diagnosis Walkthrough</a>
-      <a class="project-subnav__external" href={repositoryUrl} target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-    </div>
-  </div>
-</nav>
+<aside class="case-guide">
+  <nav class="chapter-nav" aria-label={toc} data-index>
+    <span class="micro">{toc}</span>
+    <ol>
+      {sections.map((entry,i)=><li><a href={'#'+entry.id}><span class="mono">{num(i)}</span>{entry.title}</a></li>)}
+    </ol>
+    <a class="text-link" href="#top"><Icon name="up" size={14}/>{lang==='zh'?'回到顶部':'Back to top'}</a>
+  </nav>
+  <details class="chapter-picker" data-picker>
+    <summary><span class="micro">{toc}</span><span data-current-title>{title}</span><Icon name="chevron-down" size={16}/></summary>
+    <nav aria-label={toc} data-index>
+      {sections.map((entry,i)=><a href={'#'+entry.id}><span class="mono">{num(i)}</span><span>{entry.title}</span></a>)}
+    </nav>
+  </details>
+</aside>

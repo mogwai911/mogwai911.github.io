@@ -1,60 +1,105 @@
 ---
-import type { Lang, ProjectCase } from '../data/content';
-
-interface Props {
-  lang: Lang;
-  flow: ProjectCase['workflow'][Lang];
-}
-
-const { lang, flow } = Astro.props;
-const isZh = lang === 'zh';
+import type { ProjectCase, Lang } from '../data/content';
+import { num } from '../data/atlas';
+import Icon from './Icon.astro';
+interface Props { project: ProjectCase; lang: Lang }
+const { project, lang } = Astro.props;
+const zh=lang==='zh';
+const flow=project.workflow[lang];
 ---
-
-<div class="business-flow" aria-label={flow.heading}>
-  <div class="flow-legend" aria-label={isZh ? '流程图图例' : 'Flowchart legend'}>
-    <span><i class="flow-legend-start"></i>{isZh ? '开始 / 输入' : 'Start / input'}</span>
-    <span><i class="flow-legend-process"></i>{isZh ? '处理' : 'Process'}</span>
-    <span><i class="flow-legend-decision"></i>{isZh ? '判断' : 'Decision'}</span>
-    <span><i class="flow-legend-result"></i>{isZh ? '结果' : 'Outcome'}</span>
-  </div>
-
-  <ol class="flow-main">
-    {flow.stages.map((stage, index) => (
-      <li class:list={{ 'flow-node': true, 'flow-node--start': index === 0 }}>
-        <span class="flow-actor">{stage.actor}</span>
-        <h3>{stage.title}</h3>
-        <p>{stage.text}</p>
-      </li>
-    ))}
+<div class="flow">
+  <h3>{flow.heading}</h3>
+  <ol class="stages">
+    {flow.stages.map((stage,i)=><li>
+      <div class="stage-id micro"><span>{num(i)}</span> {stage.actor}</div>
+      <strong>{stage.title}</strong>
+      <p>{stage.text}</p>
+      {i!==flow.stages.length-1 && <Icon name="right" size={18}/>}
+    </li>)}
   </ol>
-
-  <div class="flow-decision">
-    <span class="flow-decision-mark" aria-hidden="true"><i>?</i></span>
-    <article>
-      <span class="flow-actor">{flow.decision.actor}</span>
-      <h3>{flow.decision.title}</h3>
-      <p>{flow.decision.text}</p>
-    </article>
+  <div class="fork">
+    <span class="micro">{flow.decision.actor}</span>
+    <h4>{flow.decision.title}</h4>
+    <p>{flow.decision.text}</p>
   </div>
-
-  <div class="flow-branches">
-    {flow.branches.map((branch, index) => (
-      <article class:list={{ 'flow-branch': true, 'flow-branch--primary': index === 0 }}>
-        <span class="flow-condition">{branch.condition}</span>
-        <h3>{branch.title}</h3>
-        <p>{branch.text}</p>
-      </article>
-    ))}
-  </div>
-
-  <article class="flow-feedback">
-    <span class="flow-loop" aria-hidden="true">↻</span>
-    <div>
-      <span class="flow-actor">{flow.feedback.actor}</span>
-      <h3>{flow.feedback.title}</h3>
-      <p>{flow.feedback.text}</p>
+  <fieldset class="paths">
+    <legend>{zh?'选择一种情况，查看下一步':'Choose a scenario to see what happens next'}</legend>
+    {flow.branches.map((branch,i)=>
+      <label class="outcome">
+        <input type="radio" name="scenario" value={i} checked={i===0} aria-controls={'result-'+i}/>
+        <span>{branch.condition}</span>
+      </label>
+    )}
+    <div class="branch-result" aria-live="polite" aria-atomic="true">
+      {flow.branches.map((branch,i)=>
+        <div id={'result-'+i} class="branch">
+          <strong>{branch.title}</strong>
+          <p>{branch.text}</p>
+        </div>
+      )}
     </div>
-  </article>
-
-  <p class="flow-caption"><span>{isZh ? '业务含义' : 'Business meaning'}</span>{flow.summary}</p>
+  </fieldset>
+  <div class="cycle">
+    <Icon name="loop" size={18}/>
+    <div><strong>{flow.feedback.title}</strong><p>{flow.feedback.text}</p></div>
+  </div>
 </div>
+<style>
+  .flow h3 { font-size:clamp(21px,1.9vw,32px); margin-bottom:28px; }
+  .flow p { line-height:1.54; font-size:15px; margin-top:6px; }
+  .flow p:lang(zh) { line-height:1.74; }
+  .flow strong { font-weight:620; display:block; line-height:1.33; }
+  .stages { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4.4%; }
+  .stages li { position:relative; border-top:2px solid var(--ink); padding-top:14px; }
+  .stage-id { display:flex; gap:9px; flex-wrap:wrap; margin-bottom:14px; color:var(--muted); }
+  .stage-id span { color:var(--jade); }
+  .stages p, .cycle p { color:var(--muted); }
+  .stages :global(.icon) { position:absolute; top:-10px; left:calc(107% - 9px); color:var(--jade); }
+  .fork { padding:24px 30px 28px; color:var(--paper); background:var(--ink); position:relative; margin:38px 0 18px; }
+  .fork::before { content:""; position:absolute; bottom:100%; left:50%; height:25px; border-left:1px solid var(--ink); }
+  .fork::after { content:""; position:absolute; left:50%; width:14px; height:14px; background:inherit; bottom:-6px; transform:translateX(-50%) rotate(45deg); }
+  .fork .micro { color:#9bdfcd; }
+  .fork h4 { margin:5px 0 0; line-height:1.4; font-size:clamp(20px,1.62vw,28px); font-weight:560; letter-spacing:-.015em; }
+  .fork p { color:#d2d8d4; }
+  .paths { display:grid; grid-template-columns:repeat(3,1fr); padding:0; border:0; margin:0; min-width:0; }
+  .paths legend { padding:10px 0 14px; color:var(--muted); font-size:14px; line-height:1.4; }
+  .outcome { display:flex; align-items:center; justify-content:start; gap:10px; border:1px solid var(--rule); padding:14px; min-height:54px; font-size:14px; line-height:1.32; font-weight:560; cursor:pointer; transition:background .25s; }
+  .outcome + .outcome { border-left:none; }
+  .outcome:hover { background:#dce8e3; }
+  .outcome:has(:checked) { color:white; background:var(--jade); border-color:var(--jade); }
+  .outcome:has(:focus-visible) { outline:3px solid var(--red); outline-offset:3px; position:relative; z-index:1; }
+  .outcome input { flex:none; width:16px; height:16px; margin:0; accent-color:#5cc4a6; }
+  .branch-result { grid-column:1/-1; display:grid; background:#dfebe5; padding:24px; color:#0c3430; }
+  .branch { grid-area:1/1; visibility:hidden; }
+  .paths:has([value="0"]:checked) #result-0,
+  .paths:has([value="1"]:checked) #result-1,
+  .paths:has([value="2"]:checked) #result-2 { visibility:visible; animation:result-in .32s var(--ease); }
+  @keyframes result-in { from { opacity:.25; transform:translateY(5px); } }
+  .cycle { display:flex; gap:14px; padding:24px 0; align-items:start; border-bottom:1px solid var(--line); }
+  .cycle :global(.icon) { color:var(--jade); margin-top:4px; }
+  @supports not selector(:has(*)) {
+    .branch { grid-area:auto; visibility:visible; padding-bottom:12px; }
+    .outcome { display:none; }
+  }
+  @media (max-width:960px) {
+    .outcome { font-size:13px; padding:10px; }
+  }
+  @media(max-width:680px) {
+    .flow h3 { margin-bottom:18px; }
+    .stages { display:block; }
+    .stages li { padding:4px 0 20px 24px; border-top:none; border-left:1px solid var(--rule); margin-left:5px; }
+    .stages li::before { content:""; position:absolute; width:10px; height:10px; left:-5.5px; top:8px; background:var(--jade); outline:4px solid var(--paper); }
+    .stages :global(.icon) { display:none; }
+    .stage-id { margin-bottom:6px; }
+    .fork { padding:16px 18px 20px; margin-top:0; }
+    .fork::before { display:none; }
+    .paths { grid-template-columns:1fr; }
+    .outcome { padding:12px 14px; min-height:48px; font-size:15px; }
+    .outcome + .outcome { border-left:1px solid var(--rule); border-top:0; }
+    .branch-result { padding:20px; }
+  }
+  @media print {
+    .branch { grid-area:auto; visibility:visible; margin-block:12px; }
+    .outcome input { display:none; }
+  }
+</style>

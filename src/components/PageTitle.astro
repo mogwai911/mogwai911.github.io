@@ -1,0 +1,15 @@
+---
+/** A short, printed running head and a single, descriptive title. */
+interface Props { title: string; label: string; summary?: string; mark?: boolean }
+const { title, label, summary, mark=true } = Astro.props;
+---
+<header class="page-title">
+  <div class="frame">
+    <div class="flag micro">{label}</div>
+    <div class="title-stack">
+      <h1 class:list={{ marked:mark }}>{title}</h1>
+      {summary && <p>{summary}</p>}
+      <slot/>
+    </div>
+  </div>
+</header>

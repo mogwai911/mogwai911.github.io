@@ -1,216 +1,44 @@
 ---
 import type { Lang } from '../data/content';
-import { profile, projects } from '../data/content';
+import { profile } from '../data/content';
+import { localize, film, projectUrl } from '../data/atlas';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import SiteHeader from './SiteHeader.astro';
-
+import Heading from './Heading.astro';
+import Icon from './Icon.astro';
+import ProjectCards from './ProjectCards.astro';
+import AtlasHero from './AtlasHero.astro';
+import '../styles/home.css';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const isZh = lang === 'zh';
-const home = isZh ? '/zh/' : '/';
-const workPath = isZh ? '/zh/work/' : '/work/';
-const aboutPath = isZh ? '/zh/about/' : '/about/';
-const sidePath = isZh ? '/zh/hobbies/' : '/hobbies/';
-const projectBase = isZh ? '/zh/projects' : '/projects';
-const alternate = isZh ? '/' : '/zh/';
-const title = isZh ? 'Kylian — AI 应用、Agent 评测与 GIS' : 'Kylian — AI applications, agent evaluation, and GIS';
-const description = profile.intro[lang];
-const routeClipId = `atlas-route-progress-${lang}`;
-const workOrder = ['tb2-diagnostics', 'fomo-firewall', 'geoagent'];
-const selected = workOrder.map((slug) => projects.find((project) => project.slug === slug)).filter(Boolean);
-const posterLabels = {
-  'tb2-diagnostics': ['TRACE', 'CAUSE', 'FIX'],
-  'fomo-firewall': ['LEARN', 'LATER', 'IGNORE'],
-  'geoagent': ['SEARCH', 'RUN', 'VERIFY'],
-};
-const stationMeta = {
-  zh: [
-    '站点 01 · Agent 诊断 · 评估系统 · 2025–26',
-    '站点 02 · 信息分诊 · 产品判断 · 2026',
-    '站点 03 · GIS · RAG · Multi-Agent · 2025',
-  ],
-  en: [
-    'Station 01 · Agent diagnostics · Evaluation · 2025–26',
-    'Station 02 · Information triage · Product judgment · 2026',
-    'Station 03 · GIS · RAG · Multi-Agent · 2025',
-  ],
-};
+const zh = lang === 'zh';
+const title = zh ? 'Kylian — AI 应用、Agent 评测与 GIS' : 'Kylian — AI applications, agent evaluation & GIS';
+const interests = [
+  { title: zh?'F1 短札':'F1 notes', kind: zh?'随笔':'Writing', path:'/f1/' },
+  { title: zh?'多镜头影像实验':'AIGC POV', kind: zh?'影像':'Film', path:projectUrl(film) },
+  { title: zh?'陈千语桌宠':'Chen Qianyu', kind: zh?'桌宠':'Desktop pet', path:'/pet/' },
+];
 ---
-
-<BaseLayout lang={lang} title={title} description={description} canonicalPath={home} alternatePath={alternate}>
-  <div class="site-shell home-shell">
-    <SiteHeader lang={lang} alternatePath={alternate} />
-    <main id="content">
-      <section class={`home-hero home-hero--atlas${isZh ? ' hero-intro' : ''}`} aria-labelledby="hero-title" data-reveal-group>
-        <figure class="home-hero__photo" data-photo-drift>
-          <picture>
-            <source media="(max-width: 720px)" srcset="/images/vienna-hero-960.webp" />
-            <img src="/images/vienna-hero-1800.webp" alt={isZh ? 'Kylian 在金色大厅中侧身看向右方' : 'Kylian looking to the right inside a golden hall'} width="1800" height="1200" fetchpriority="high" />
-          </picture>
-          <figcaption>
-            <strong>WIEN · FIELD NOTE 01</strong>
-            <span>{isZh ? '维也纳，一次没有预设答案的停留' : 'Vienna, a pause without a predetermined answer'}</span>
-          </figcaption>
-        </figure>
-
-        <div class="home-hero__shade" aria-hidden="true"></div>
-        <div class="home-hero__atlas-grid" aria-hidden="true"></div>
-        <div class="home-hero__copy" data-reveal>
-          <p class="eyebrow">{isZh ? '图幅 01 · 总览 OVERVIEW' : 'Plate 01 · Overview'}</p>
-          <h1 id="hero-title" class="atlas-title" data-reveal="line">{isZh ? <>堆叠可能性，<br /><em>而非追寻确定性。</em></> : <>Stack possibilities.<br /><em>Do not chase certainty.</em></>}</h1>
-          <p class="home-hero__role">AI {isZh ? '应用落地' : 'applications'} · Agent {isZh ? '评测' : 'evaluation'} · GIS</p>
-          <p class="home-hero__intro">{isZh ? '我从空间数据出发，现在关注 AI 如何进入真实工作：哪里值得介入、系统为什么失效，以及怎样用一次可验证的改动让它变好。' : 'I started with spatial data and now focus on how AI enters real work: where intervention matters, why a system fails, and how one verifiable change can make it better.'}</p>
-          <div class="hero-links">
-            <a class="button-link button-link--light" href={workPath}>{isZh ? '看看我做过什么' : 'See what I have made'} <span>↗</span></a>
-            <a class="quiet-link quiet-link--light" href={aboutPath}>{isZh ? '先认识我' : 'Meet Kylian'} <span>→</span></a>
-          </div>
-        </div>
-
-        <p class="home-hero__note" aria-hidden="true">observe · unfold · make</p>
-        <i class="home-hero__origin" aria-hidden="true"></i>
-      </section>
-
-      <section class="home-work content-width atlas-route-section" aria-labelledby="home-work-title">
-        <header class="editorial-heading" data-reveal>
-          <p class="section-label">Route · 03 stops</p>
-          <h2 id="home-work-title" class="atlas-title">{isZh ? '最近，我在这些问题里停留得比较久。' : 'These are the problems I have stayed with lately.'}</h2>
-          <a class="quiet-link" href={workPath}>{isZh ? '查看全部作品' : 'View all work'} <span>→</span></a>
-        </header>
-
-        <div class="atlas-route">
-          <svg class="atlas-route__line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-            <defs>
-              <clipPath id={routeClipId} clipPathUnits="userSpaceOnUse">
-                <rect x="0" y="0" width="100" height="0" data-route-progress-clip></rect>
-              </clipPath>
-            </defs>
-            <path class="atlas-route__path atlas-route__path--base atlas-route__path--desktop" d="M50 0 C61 7 62 12 50 16 C36 27 36 39 50 50 C64 61 64 73 50 84 C38 91 39 97 48 100" />
-            <path class="atlas-route__path atlas-route__path--dash atlas-route__path--desktop" d="M50 0 C61 7 62 12 50 16 C36 27 36 39 50 50 C64 61 64 73 50 84 C38 91 39 97 48 100" />
-            <path class="atlas-route__path atlas-route__path--progress atlas-route__path--desktop" d="M50 0 C61 7 62 12 50 16 C36 27 36 39 50 50 C64 61 64 73 50 84 C38 91 39 97 48 100" clip-path={`url(#${routeClipId})`} data-route-progress />
-            <path class="atlas-route__path atlas-route__path--base atlas-route__path--mobile" d="M50 0 L50 100" />
-            <path class="atlas-route__path atlas-route__path--dash atlas-route__path--mobile" d="M50 0 L50 100" />
-            <path class="atlas-route__path atlas-route__path--progress atlas-route__path--mobile" d="M50 0 L50 100" clip-path={`url(#${routeClipId})`} data-route-progress />
-          </svg>
-          <div class="atlas-route__stations">
-            {selected.map((project, index) => project && (
-              <a class={`atlas-station atlas-station--${index + 1} atlas-station--${project.slug}`} href={`${projectBase}/${project.slug}/`} data-reveal>
-                <i class="atlas-station__marker" aria-hidden="true"></i>
-                <div class="atlas-station__body">
-                  <div class="project-poster" aria-hidden="true">
-                    <div class="poster-grain"></div>
-                    <span class="poster-code">{project.title}</span>
-                    <div class="poster-orbit"><i></i><i></i><i></i></div>
-                    {project.slug === 'geoagent' && <i class="geoagent-traverse"></i>}
-                    <div class="poster-words">
-                      {(posterLabels[project.slug as keyof typeof posterLabels] ?? []).map((word) => <span>{word}</span>)}
-                    </div>
-                  </div>
-                  <div class="atlas-station__copy">
-                    <p>{stationMeta[lang][index]}</p>
-                    <h3>{project.displayTitle[lang]}</h3>
-                    <p>{project.summary[lang]}</p>
-                    <span>{isZh ? '进入这个故事' : 'Open the story'} ↗</span>
-                  </div>
-                </div>
-              </a>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section class="home-side content-width home-side--atlas">
-        <div class="home-side__image" data-reveal>
-          <img src="/images/aigc-pov.webp" alt={isZh ? 'AIGC 多镜头 POV 创作画面' : 'A frame from a multi-shot AIGC POV experiment'} width="1600" height="900" loading="lazy" />
-          <span>{isZh ? '制作中的一帧' : 'A frame in the making'}</span>
-        </div>
-        <div class="home-side__copy" data-reveal>
-          <p class="section-label">{isZh ? '图外注记 MARGINALIA' : 'Marginalia · Beyond work'}</p>
-          <h2 class="atlas-title">{isZh ? '不是所有东西，都要先证明它有用。' : 'Not everything needs to prove its utility first.'}</h2>
-          <p>{isZh ? '我也会做 AIGC 影像和一只会孵化的 Codex 桌宠。作品之外，我还会拍照片、看 F1，在陌生城市里慢慢走。' : 'I also make AIGC film experiments and a hatchable Codex pet. Outside work, I take photographs, follow F1, and wander through unfamiliar cities.'}</p>
-          <div class="side-feature__actions">
-            <a class="button-link" href={sidePath}>{isZh ? '去看兴趣' : 'Explore hobbies'} <span>↗</span></a>
-            <a class="quiet-link" href={aboutPath}>{isZh ? '认识项目之外的我' : 'Meet the person behind the work'} <span>→</span></a>
-          </div>
-        </div>
-      </section>
-
-      <section class="contact-note content-width contact-note--cartouche">
-        <div class="contact-note__copy">
-          <p class="section-label">{isZh ? '图签 · Cartouche — Open to work' : 'Cartouche · Open to work'}</p>
-          <h2 class="atlas-title">{isZh ? <>我在寻找新的<span class="nowrap">工作机会</span>，也愿意随便聊聊。</> : 'I’m open to new roles—and always happy to have a real conversation.'}</h2>
-          <p>{isZh ? '合适的岗位、一段合作、一个还没想清楚的点子，或者 F1，都可以来找我。' : 'A role, a collaboration, an unfinished idea, or F1—feel free to reach out.'}</p>
-        </div>
-        <div class="contact-note__actions" data-reveal>
-          <a class="contact-link" href={`mailto:${profile.email}`}>
-            <span>Email</span><strong>{profile.email}</strong><i aria-hidden="true">↗</i>
-          </a>
-          <a class="contact-link" href={profile.x.url} target="_blank" rel="noreferrer">
-            <span>X</span><strong>{profile.x.label}</strong><i aria-hidden="true">↗</i>
-          </a>
-        </div>
-        <p class="cartouche-stamp">Kylian · {new Date().getFullYear()}</p>
-      </section>
-    </main>
-
-    <footer class="site-footer content-width">
-      <p>© {new Date().getFullYear()} Kylian</p>
-      <p>{isZh ? '观察 · 拆开 · 做出来' : 'Observe · Unfold · Make'}</p>
-      <a href="#content">{isZh ? '回到顶部' : 'Back to top'} ↑</a>
-    </footer>
-  </div>
+<BaseLayout {lang} {title} path="/" description={profile.intro[lang]}>
+  <AtlasHero {lang} />
+  <section class="frame home-selected" id="selected" data-chapter aria-labelledby="work-title">
+    <Heading title={zh?'作品精选':'Selected work'} id="work-title">
+      <a href={localize(lang,'/work/')} class="inline">{zh?'全部作品':'All work'}<Icon name="right" size={18}/></a>
+    </Heading>
+    <ProjectCards {lang} />
+  </section>
+  <section class="frame home-off rule" id="interests" data-chapter aria-labelledby="hobbies-title">
+    <a href={localize(lang,'/f1/')} class="photo photo-link">
+      <img src="/images/f1-notes-1800.webp" srcset="/images/f1-notes-960.webp 960w, /images/f1-notes-1800.webp 1800w" sizes="(max-width: 750px) 90vw, 49vw" alt={zh ? '我在德国拍摄的方程式赛车，进入 F1 短札' : 'A formula car I photographed in Germany. Read F1 notes.'} width="1800" height="1200" loading="lazy"/>
+      <span class="micro">DE &nbsp; / &nbsp; {zh?'个人摄影':'Personal photograph'}</span>
+    </a>
+    <div>
+      <Heading title={zh?'工作之外':'Beyond work'} id="hobbies-title" />
+      <ul>
+        {interests.map(item => <li><a href={localize(lang,item.path)}>
+          <span class="micro">{item.kind}</span><strong>{item.title}</strong><Icon name="right"/>
+        </a></li>)}
+      </ul>
+      <a href={localize(lang,'/hobbies/')} class="inline">{zh?'全部兴趣':'All interests'}<Icon name="right" size={17}/></a>
+    </div>
+  </section>
 </BaseLayout>
-
-<script>
-  const route = document.querySelector<HTMLElement>('.atlas-route');
-  const progressPaths = route ? Array.from(route.querySelectorAll<SVGPathElement>('[data-route-progress]')) : [];
-  const progressClip = route?.querySelector<SVGRectElement>('[data-route-progress-clip]');
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  if (route && progressPaths.length && progressClip && !reducedMotion) {
-    let start = 0;
-    let end = 1;
-    let scrollTicking = false;
-    let measureTicking = false;
-
-    const updateProgress = () => {
-      const raw = (window.scrollY - start) / Math.max(end - start, 1);
-      const progress = Math.min(1, Math.max(0, raw));
-
-      progressClip.setAttribute('height', String(progress * 100));
-
-      scrollTicking = false;
-    };
-
-    const measureRoute = () => {
-      const rect = route.getBoundingClientRect();
-      const pageTop = rect.top + window.scrollY;
-      const pageBottom = pageTop + rect.height;
-      const viewportHeight = window.innerHeight;
-
-      start = pageTop - viewportHeight * 0.72;
-      end = pageBottom - viewportHeight * 0.45;
-      updateProgress();
-      route.classList.add('route-motion-ready');
-      measureTicking = false;
-    };
-
-    const scheduleMeasure = () => {
-      if (measureTicking) return;
-      measureTicking = true;
-      requestAnimationFrame(measureRoute);
-    };
-
-    const onScroll = () => {
-      if (scrollTicking) return;
-      scrollTicking = true;
-      requestAnimationFrame(updateProgress);
-    };
-
-    measureRoute();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', scheduleMeasure);
-    window.addEventListener('orientationchange', scheduleMeasure);
-    window.addEventListener('pageshow', scheduleMeasure);
-    document.fonts?.ready.then(scheduleMeasure);
-  }
-</script>

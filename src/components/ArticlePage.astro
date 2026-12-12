@@ -1,0 +1,88 @@
+---
+import { f1Notes, type F1Note, type Lang } from '../data/content';
+import { articleUrl, localize, num } from '../data/atlas';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import NextPage from './NextPage.astro';
+import F1Drawing from './F1Drawing.astro';
+import Icon from './Icon.astro';
+interface Props { lang:Lang; note:F1Note }
+const {lang,note}=Astro.props;
+const zh=lang==='zh';
+const title=note.title[lang];
+const book=zh?'F1 短札':'F1 notes';
+const idx=f1Notes.findIndex(n=>n.id===note.id);
+const next=f1Notes[(idx+1)%f1Notes.length];
+const length=note.body[lang].join(' ');
+const minutes=Math.max(1,Math.round(zh?length.length/330:length.split(/\s+/).length/220));
+---
+<BaseLayout {lang} title={title+' — '+book+' · Kylian'} path={articleUrl(note.id)} description={note.summary[lang]} article>
+  <article class="frame notebook-article">
+    <a class="return" href={localize(lang,'/f1/')}><Icon name="left" size={17}/>{book}</a>
+    <header class="story-title">
+      <div>
+        <div class="eyeline"><span class="flag">{note.category[lang]}</span>{book} / {num(idx)}</div>
+        <h1>{title}</h1>
+        <div class="byline"><strong>Kylian</strong><span class="mono">/</span><span>{zh?'约 '+minutes+' 分钟':minutes+' min read'}</span></div>
+      </div>
+      <div class="engraving"><F1Drawing variant={note.id}/></div>
+    </header>
+    <section aria-label={zh?'正文':'Article text'} class="paper-column" id="text" data-chapter>
+      <div class="rubric">
+        <span class="glyph" aria-hidden="true"><i></i></span>
+        <span class="mono">{num(idx)} / {num(f1Notes.length-1)}</span>
+      </div>
+      <div>
+        <div class="prose">
+          <p class="deck">{note.summary[lang]}</p>
+          {note.body[lang].map(p=><p>{p}</p>)}
+        </div>
+        {note.sources && <div class="bibliography" id="sources" data-chapter>
+          <h2>{zh?'一手资料':'Primary sources'}</h2>
+          {note.sources.map(source=><a href={source.url} target="_blank" rel="noreferrer"><span lang="en">{source.label}</span><Icon name="external" size={16}/></a>)}
+        </div>}
+        <div class="story-actions">
+          <a class="inline" href={localize(lang,'/f1/#notes')}>{zh?'短札目录':'All notes'}<Icon name="right" size={16}/></a>
+          <button type="button" data-copy="link" class="text-link" hidden>{zh?'复制文章链接':'Copy article link'}<Icon name="copy" size={17}/></button>
+          <span class="story-message" role="status"></span>
+        </div>
+      </div>
+    </section>
+  </article>
+  <NextPage {lang} back="/f1/" backText={book} path={articleUrl(next.id)} title={next.title[lang]} label={zh?'下一篇':'Read next'}/>
+</BaseLayout>
+<style>
+  .notebook-article { padding-block:clamp(16px,2.4vw,46px) var(--block); }
+  .story-title { display:grid; grid-template-columns:1.6fr 1fr; gap:6vw; align-items:center; padding-block:clamp(28px,3.7vw,70px) clamp(50px,5vw,96px); border-bottom:1px solid var(--ink); }
+  h1 { font-size:clamp(44px,4.1vw,78px); margin-block:30px; line-height:1.17; text-wrap:pretty; letter-spacing:-.034em; }
+  h1:lang(zh) { line-height:1.39; letter-spacing:-.016em; font-size:clamp(40px,3.65vw,67px); }
+  .byline { display:flex; gap:14px; align-items:center; color:var(--muted); font-size:14px; }
+  .byline strong { color:var(--ink); }
+  .engraving { mask-image:url(/field/fibre.png); mask-size:325px; }
+  .paper-column { margin: clamp(44px,5vw,86px) auto 0; display:grid; grid-template-columns:135px minmax(0,1fr); gap:40px; width:min(100%,1010px); padding-right:4%; }
+  .rubric { display:flex; gap:14px; align-items:center; height:42px; font-size:12px; }
+  .rubric .mono { white-space:nowrap; }
+  .prose { font-size:clamp(18px,1.38vw,22px); line-height:1.84; letter-spacing:-.009em; color:var(--text); max-width:66ch; }
+  .prose:lang(zh) { letter-spacing:.012em; max-width:38em; line-height:2; }
+  .prose p+p { margin-top:1.38em; }
+  .prose .deck { font-size:1.24em; font-weight:580; line-height:1.58; letter-spacing:-.027em; color:var(--ink); }
+  .prose .deck:lang(zh) { letter-spacing:0; line-height:1.67; }
+  .bibliography { border-top:1px solid var(--line); margin-top:48px; padding-top:27px; }
+  .bibliography h2 { font-size:28px; margin-bottom:12px; }
+  .bibliography a { display:flex; align-items:center; gap:12px; width:fit-content; color:var(--jade); text-decoration:underline; text-underline-offset:.2em; font-size:15px; line-height:1.48; padding-block:9px; min-height:44px; }
+  .bibliography a:hover { color:var(--red); }
+  .story-actions { margin-top:38px; display:flex; justify-content:space-between; gap:12px; position:relative; }
+  .story-message { position:absolute; right:0; top:100%; font-size:14px; color:var(--jade); overflow-wrap:anywhere; }
+  @media(max-width:930px) {
+    .paper-column { display:block; padding:0; max-width:690px; }
+    .rubric { display:none; }
+    h1,h1:lang(zh) { font-size:37px; }
+  }
+  @media(max-width:710px) {
+    .story-title { display:flex; align-items:stretch; flex-direction:column; padding-block:22px 30px; gap:20px; }
+    .engraving { width:min(65%,285px); margin-inline:auto; }
+    h1,h1:lang(zh) { font-size:clamp(29px,7.7vw,40px); margin-block:20px; }
+    .prose { font-size:17px; }
+    .story-actions .text-link, .story-actions .inline { font-size:13px; gap:6px; }
+    .paper-column { margin-top:30px; }
+  }
+</style>

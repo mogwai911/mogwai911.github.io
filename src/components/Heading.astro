@@ -1,0 +1,11 @@
+---
+interface Props { title: string; count?: string; id?: string }
+const { title, count, id } = Astro.props;
+---
+<div class="section-head">
+  <div class="landmark">
+    <span class="glyph" aria-hidden="true"><i></i></span>
+    <h2 id={id}>{title}{count && <sup class="count">({count})</sup>}</h2>
+  </div>
+  <slot />
+</div>

@@ -1,0 +1,89 @@
+.atlas-page { padding-block:clamp(16px,2.4vw,46px) var(--block); }
+.print-intro { padding-block:clamp(24px,3vw,55px) clamp(52px,5vw,90px); display:grid; align-items:center; grid-template-columns:.8fr 1.5fr; gap:6vw; }
+.print-intro h1 { font-size:clamp(58px,6vw,106px); margin-block:20px; }
+.print-intro h1:lang(zh) { letter-spacing:-.02em; font-size:clamp(48px,4.9vw,86px); }
+.print-preface p { max-width:36ch; text-wrap:pretty; margin-bottom:18px; }
+.print-film video { width:100%; height:auto; aspect-ratio:16/9; display:block; background:#122323; outline-offset:4px; }
+.print-film video:focus-visible { outline:3px solid var(--jade); }
+.atlas-page figcaption { display:flex; justify-content:space-between; align-items:baseline; gap:8px; flex-wrap:wrap; padding-top:12px; font-size:14px; line-height:1.46; color:var(--muted); }
+.atlas-page figcaption .mono { font-size:12px; }
+.film-text { margin-top:4px; color:var(--muted); font-size:14px; }
+.film-text summary { display:flex; align-items:center; width:fit-content; min-height:35px; gap:10px; }
+.film-text summary::before { content:"+"; font:500 18px/.9 var(--mono); }
+.film-text[open] summary::before { content:"−"; }
+.film-text p { line-height:1.64; width:min(100%,64ch); margin-block:6px; }
+.plate-nav { display:flex; border-block:1px solid var(--ink); gap:clamp(18px,4vw,74px); align-items:center; }
+.plate-nav a { font-size:15px; font-weight:540; display:inline-flex; align-items:center; gap:10px; min-height:64px; }
+.plate-nav a:last-child { margin-left:auto; }
+.plate-nav a:hover,.plate-nav [aria-current] { color:var(--jade); }
+.plate-nav .mono { font-size:12px; color:var(--red); }
+.print-entry,.method { display:grid; align-items:center; grid-template-columns:.68fr 2fr; gap:6vw; padding-block:clamp(58px,6.25vw,115px); }
+.print-entry + .print-entry { border-top:1px solid var(--line); }
+.plate-text h2 { margin:14px 0 20px; font-size:clamp(36px,3.55vw,68px); }
+.plate-coords { font-size:13px; letter-spacing:.025em; color:var(--jade); white-space:pre; }
+.plate-text p { margin-block:24px; color:var(--text); font-size:clamp(16px,1.17vw,20px); max-width:32ch; }
+.comparator { background:white; position:relative; }
+.proof-image { position:relative; width:100%; aspect-ratio:1.736; }
+.proof-image img { width:100%; height:100%; }
+.art-label { position:absolute; left:14px; bottom:14px; font-size:13px; line-height:1.45; padding:5px 10px; font-weight:540; color:white; background:#131918e0; }
+.pigment .art-label { left:auto; right:14px; color:var(--ink); background:#f8f8f4ee; }
+.comparator.ready { touch-action:pan-y; cursor:ew-resize; isolation:isolate; }
+.comparator.ready .proof-image { pointer-events:none; user-select:none; }
+.ready .pigment { position:absolute; inset:0; clip-path:inset(0 0 0 var(--cut)); }
+.comparator input { cursor:ew-resize; position:absolute; inset:0; width:100%; height:100%; margin:0; z-index:3; opacity:0; appearance:none; touch-action:pan-y; }
+.comparator input::-webkit-slider-thumb { -webkit-appearance:none; width:1px; height:100%; }
+.comparator input::-moz-range-thumb { width:1px; height:100%; border:0; }
+.comparator:focus-within { outline:3px solid var(--jade); outline-offset:4px; }
+.divide { position:absolute; z-index:2; left:var(--cut); top:0; height:100%; width:2px; pointer-events:none; background:var(--red); }
+.divide span { position:absolute; width:48px; height:48px; display:flex; align-items:center; justify-content:center; gap:2px; top:50%; transform:translate(-50%,-50%); background:var(--ink); color:white; border:1px solid white; transition:background .18s; }
+.comparator:hover .divide span,.comparator:focus-within .divide span { background:var(--red); }
+.print-entry figcaption { align-items:center; padding-top:6px; }
+.print-entry figcaption button { display:inline-flex; justify-content:center; align-items:center; min-height:44px; gap:8px; color:var(--ink); }
+.print-entry figcaption button:hover { color:var(--jade); }
+.method { align-items:start; padding-bottom:0; }
+.method-label h2 { margin-top:20px; }
+.method-list { counter-reset:steps; }
+.method-list li { counter-increment:steps; padding-left:55px; position:relative; max-width:76ch; }
+.method-list li::before { content:"0"counter(steps); position:absolute; left:0; top:6px; font:500 16px/1.4 var(--mono); color:var(--red); }
+.method-list h3 { font-size:clamp(21px,1.68vw,30px); }
+.method-list p { margin-top:10px; color:var(--text); }
+.method-list li+li { margin-top:36px; }
+.attribution { border-top:1px solid var(--line); margin-top:42px; padding-top:26px; }
+.attribution p { color:var(--muted); max-width:80ch; font-size:14px; }
+.attribution a { margin-top:7px; }
+@media(max-width:1080px) {
+  .print-intro { gap:4vw; }
+  .print-intro h1 { font-size:clamp(52px,5.7vw,70px); }
+  .print-entry,.method { gap:4vw; grid-template-columns:.72fr 1.74fr; }
+}
+@media(max-width:850px) {
+  .print-intro,.print-entry,.method { grid-template-columns:1fr; gap:24px; }
+  .print-preface p,.plate-text p { max-width:51ch; margin-block:12px; }
+  .print-intro h1 { margin-block:15px; }
+  .print-entry { align-items:start; padding-block:44px; }
+  .plate-text h2 { margin-block:10px; }
+  .print-intro { padding-bottom:32px; }
+}
+@media(max-width:600px) {
+  .plate-nav { display:grid; grid-template-columns:1fr 1.4fr 1fr; gap:0; }
+  .plate-nav a { display:flex; flex-direction:column; gap:4px; align-items:flex-start; justify-content:center; font-size:14px; min-height:66px; line-height:1.2; }
+  .plate-nav a:last-child { display:none; }
+  .plate-nav a:nth-child(3) { margin-left:auto; }
+  .plate-nav a:nth-child(2) { margin-inline:auto; }
+  .plate-text { display:grid; grid-template-columns:1fr auto; align-items:center; }
+  .plate-text .eyeline,.plate-text p,.plate-text .plate-coords { grid-column:1/-1; }
+  .plate-text .inline { grid-column:2; grid-row:2; font-size:13px; }
+  .plate-text h2 { font-size:clamp(29px,7.4vw,42px); }
+  .plate-text p { margin-block:12px 0; }
+  .print-entry { gap:18px; }
+  .art-label { bottom:8px; left:8px; font-size:12px; padding:4px 8px; }
+  .pigment .art-label { right:8px; }
+  .divide span { width:42px; height:42px; }
+  .atlas-page figcaption { font-size:13px; }
+  .print-entry figcaption span { max-width:74%; }
+  .method-list li { padding-left:36px; }
+}
+@media(max-width:398px) {
+  .plate-text .inline { grid-row:auto; grid-column:1/-1; justify-self:start; margin-top:6px; }
+  .plate-text h2 { grid-column:1/-1; }
+}

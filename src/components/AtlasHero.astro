@@ -1,0 +1,127 @@
+---
+import { art, localize, num } from '../data/atlas';
+import type { Lang } from '../data/content';
+import Icon from './Icon.astro';
+import Seal from './Seal.astro';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const zh = lang === 'zh';
+const first = art[0];
+---
+<section class="hero" aria-labelledby="hero-name" data-hero>
+  <div class="frame hero-body">
+    <div class="lead">
+      <div class="eyeline mast-label"><i></i>{zh ? '个人作品集' : 'Personal portfolio'} <span>/</span> 2026</div>
+      <div class="lockup"><h1 id="hero-name" lang="en">Kylian</h1><Seal/></div>
+      <p class="specialisms">{zh ? 'AI 应用' : 'AI applications'} <span>/</span> {zh ? 'Agent 评测' : 'Agent evaluation'} <span>/</span> GIS</p>
+      <p class="intro">{zh ? <>我从空间数据出发，构建 AI 工具，<br class="zh-break"/>也研究智能体在<span>真实任务</span>中为何失败。</> : 'I build AI tools and study how agents fail in real tasks. My starting point was geospatial data.'}</p>
+      <div class="actions">
+        <a class="button" href="#selected">{zh ? '浏览作品' : 'Explore work'} <Icon name="down" size={18}/></a>
+        <a class="inline" href={localize(lang, '/about/')}>{zh ? '关于我' : 'About me'} <Icon name="right" size={17}/></a>
+      </div>
+    </div>
+  </div>
+  <figure class="terrain" data-terrain aria-label={zh ? '地形版画组图' : 'Terrain prints'}>
+    <div class="artwork" data-sheet>
+      <img class="mountains" src={`/field/${first.file}.webp`} srcset={`/field/${first.file}-sm.webp 1400w, /field/${first.file}.webp 2560w`} sizes="(max-width: 750px) 143vw, 80vw" alt={first.alt[lang]} width="2560" height="1474" fetchpriority="high" />
+      <svg class="flock" aria-hidden="true" viewBox="0 0 220 100">
+        <path d="M3 23q12 .9 17 7c1 3 4 5 8 6 7-7 17-10 27-8-9 1-18 4-24 12l-4 3-6-4C18 33 14 28 3 23Z"/>
+        <path d="M94 50q15-2 25 6c4-12 14-19 25-21-11 6-17 15-20 23l-5 6-2-2-2-2-6-5Z"/>
+        <path d="M54 76q7 3 10 8c3-2 7-3 14-1-8 0-9 2-15 4Z"/>
+      </svg>
+    </div>
+    <div class="survey" aria-hidden="true">
+      <img data-chart src={`/field/${first.file}-contours.svg`} alt="" width="800" height="560"/>
+      <i></i>
+    </div>
+    <div class="toponym" lang="zh-CN" aria-hidden="true">
+      <span data-place>{first.name.zh}</span><small data-province>{first.province.zh}</small>
+    </div>
+    <figcaption class="legend">
+      <div class="plate-credit">
+        <a href={localize(lang,'/terrain/#'+first.file)} data-place-link>
+          <span class="place-dot"></span>
+          <span data-caption>{first.name[lang]}</span><span class="joiner">/</span><span class="legend-action">{zh?'高程绘制':'Terrain study'}</span>
+          <Icon name="right" size={14}/>
+        </a>
+        <span class="coords mono" data-coords>{first.coords}</span>
+      </div>
+      <div class="stepper" role="group" aria-label={zh ? '切换地形画' : 'Change terrain print'} hidden>
+        <button type="button" data-delta="-1" aria-label={zh ? '上一幅' : 'Previous landscape'}><Icon name="chevron-left" size={19}/></button>
+        <span class="index mono" aria-hidden="true"><b data-current>{num(0)}</b><i></i>{num(art.length-1)}</span>
+        <button type="button" data-delta="1" aria-label={zh ? '下一幅' : 'Next landscape'}><Icon name="chevron-right" size={19}/></button>
+      </div>
+      <span class="sr-only" aria-live="polite" data-announce></span>
+    </figcaption>
+  </figure>
+  <div class="frame hero-foot">
+    <a class="micro explore" href={localize(lang,'/terrain/')}><Icon name="compass" size={17}/>{zh ? '山水与高程' : 'Making the prints'}<span class="hair"></span><span>USGS / SRTM</span></a>
+  </div>
+</section>
+
+<script>
+  import { art, num } from '../data/prints';
+  const lang = document.documentElement.lang === 'zh-CN' ? 'zh' : 'en';
+  const host = document.querySelector<HTMLElement>('[data-hero]')!;
+  const plate = host.querySelector<HTMLElement>('[data-sheet]')!;
+  const controls = host.querySelector<HTMLElement>('.stepper')!;
+  const announce = host.querySelector<HTMLElement>('[data-announce]')!;
+  let current = 0;
+  let wanted = 0;
+  controls.hidden = false;
+  async function change(delta: number) {
+    wanted = (wanted + delta + art.length) % art.length;
+    const target = wanted;
+    const next = art[target];
+    if (current === target) return;
+    const previous = plate.querySelector('img')!;
+    const image = new Image();
+    image.className = previous.className;
+    image.alt = next.alt[lang];
+    image.sizes = previous.sizes;
+    image.srcset = '/field/'+next.file+'-sm.webp 1400w, /field/'+next.file+'.webp 2560w';
+    image.src = '/field/'+next.file+'.webp';
+    try { await image.decode(); }
+    catch {
+      if (target === wanted) {
+        wanted = current;
+        announce.textContent = lang === 'zh' ? '无法加载，请重试' : 'Image unavailable. Try again.';
+      }
+      return;
+    }
+    if (target !== wanted || target === current) return;
+    previous.replaceWith(image);
+    current = target;
+    host.querySelector<HTMLImageElement>('[data-chart]')!.src = '/field/'+next.file+'-contours.svg';
+    host.querySelector('[data-place]')!.textContent = next.name.zh;
+    host.querySelector('[data-province]')!.textContent = next.province.zh;
+    host.querySelector('[data-caption]')!.textContent = next.name[lang];
+    host.querySelector('[data-coords]')!.textContent = next.coords;
+    host.querySelector('[data-current]')!.textContent = num(current);
+    host.querySelector('a[data-place-link]')!.setAttribute('href', (lang==='zh'?'/zh':'')+'/terrain/#'+next.file);
+    announce.textContent = (current+1) + ' / ' + art.length + ' · ' + next.name[lang] + '. ' + next.alt[lang];
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      image.animate([{ opacity: .35, transform: 'translateX(10px)' }, { opacity: 1, transform: 'none' }], {duration: 560, easing:'cubic-bezier(.2,.74,.24,1)'});
+    }
+  }
+  for (const button of controls.querySelectorAll<HTMLButtonElement>('button')) {
+    button.addEventListener('click', () => change(Number(button.dataset.delta)));
+  }
+  controls.addEventListener('keydown', event => {
+    if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+      event.preventDefault();
+      change(event.key === 'ArrowRight' ? 1 : -1);
+    }
+  });
+  let start: [number,number] | null = null;
+  plate.addEventListener('touchstart', e => {
+    start = e.touches.length === 1 ? [e.touches[0].clientX, e.touches[0].clientY] : null;
+  }, { passive: true });
+  plate.addEventListener('touchend', e => {
+    if (!start) return;
+    const dx = e.changedTouches[0].clientX - start[0];
+    const dy = e.changedTouches[0].clientY - start[1];
+    if (Math.abs(dx) > 54 && Math.abs(dy) < 35) change(dx < 0 ? 1 : -1);
+    start = null;
+  }, { passive: true });
+</script>

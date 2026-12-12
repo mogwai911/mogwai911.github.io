@@ -143,8 +143,8 @@ export const projects: ProjectCase[] = [
       en: 'Current evidence comes from personal use, not broad user validation. Override rate still needs a longer observation window.',
     },
     next: {
-      zh: '下一步不是增加更多摘要能力，而是比较不同分诊理由对用户信任和改判行为的影响。',
-      en: 'The next step is not more summarization, but testing how different rationales affect trust and overrides.',
+      zh: '比较不同的推荐理由，看看它们如何影响用户的信任和改判行为。',
+      en: 'I want to test how different explanations affect trust and how often people change a recommendation.',
     },
     tags: ['Product Design', 'Agent Workflow', 'Evaluation'],
     link: 'https://github.com/mogwai911/FOMO-Firewall',
@@ -256,8 +256,8 @@ export const projects: ProjectCase[] = [
       ],
     },
     evidence: {
-      zh: ['与人工判断一致率 92%', '标签覆盖率 91.7%', '平均置信度 0.89', '单轮诊断由 770 秒降至 354 秒'],
-      en: ['92% agreement with human review', '91.7% label coverage', '0.89 average confidence', 'Diagnosis time reduced from 770s to 354s'],
+      zh: ['标签覆盖率 91.7%', '平均置信度 0.89', '单轮诊断由 770 秒降至 354 秒'],
+      en: ['91.7% label coverage', '0.89 average confidence', 'Diagnosis time reduced from 770s to 354s'],
     },
     boundary: {
       zh: '结果来自特定 Agent 与任务集合；分类体系需要在新模型、新工具链和分布外失败上继续检验。',
@@ -375,8 +375,8 @@ export const projects: ProjectCase[] = [
       en: ['Built 6k+ GIS QA pairs and 320 Query-Code examples', '78.3% CodeBLEU improvement over baseline', '35 GIS tasks completed in about five minutes on average', '50% improvement in defensive coding patterns'],
     },
     boundary: {
-      zh: '代码相似度和小规模任务集不能代表真实生产可靠性；首版网站不链接含本机路径的研究仓库。',
-      en: 'Code similarity and a small task set do not establish production reliability. The first site release does not link the research repository because it contains local path traces.',
+      zh: '代码相似度和小规模任务集还不足以说明实际应用中的可靠性，空间分析结果仍需单独核验。',
+      en: 'Code similarity and a small task set do not establish production reliability. Spatial results still need independent validation.',
     },
     next: {
       zh: '增加空间结果级验证和失败用例覆盖，优先回答“结果是否可信”，而不只是“代码是否生成”。',

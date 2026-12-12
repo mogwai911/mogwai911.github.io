@@ -1,73 +1,93 @@
 ---
 import type { Lang } from '../data/content';
-import { projects, timeline } from '../data/content';
+import { cases } from '../data/atlas';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import SiteHeader from './SiteHeader.astro';
-
+import PageTitle from './PageTitle.astro';
+import ProjectCards from './ProjectCards.astro';
+import NextPage from './NextPage.astro';
+import Icon from './Icon.astro';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const isZh = lang === 'zh';
-const canonicalPath = isZh ? '/zh/work/' : '/work/';
-const alternatePath = isZh ? '/work/' : '/zh/work/';
-const projectBase = isZh ? '/zh/projects' : '/projects';
-const description = isZh ? 'Kylian 的 AI 应用、Agent 评测与 GIS 项目记录。' : 'Kylian’s project notes on AI applications, agent evaluation, and GIS.';
-const workOrder = ['tb2-diagnostics', 'fomo-firewall', 'geoagent'];
-const workProjects = workOrder.map((slug) => projects.find((project) => project.slug === slug)).filter(Boolean);
-const posterLabels = {
-  'tb2-diagnostics': ['TRACE', 'CAUSE', 'FIX'],
-  'fomo-firewall': ['LEARN', 'LATER', 'IGNORE'],
-  'geoagent': ['SEARCH', 'RUN', 'VERIFY'],
-};
+const zh = lang === 'zh';
+const title = zh ? '作品' : 'Work';
+const description = zh ? '我在三个项目里追问同一个问题。AI 做完一件事，我们怎么知道它做对了？' : 'One question runs through these projects. When an AI tool finishes a task, how do we know it worked?';
 ---
-
-<BaseLayout lang={lang} title={`${isZh ? '作品' : 'Work'} — Kylian`} description={description} canonicalPath={canonicalPath} alternatePath={alternatePath}>
-  <div class="site-shell work-shell">
-    <SiteHeader lang={lang} alternatePath={alternatePath} compact />
-    <main id="content">
-      <header class="simple-hero content-width" data-reveal>
-        <p class="section-label">Work / selected cases</p>
-        <h1>{isZh ? <>这些是我真正<br /><em>花时间做过的事。</em></> : <>These are the things<br /><em>I genuinely spent time making.</em></>}</h1>
-        <p>{isZh ? '面对 Agent 日志、信息过载或 GIS 代码，我会先找到真正阻塞结果的环节，再决定该做流程、评测还是工具。下面三个案例记录了这个过程。' : 'Across agent traces, information overload, and GIS code, I start by locating what actually blocks the outcome. Then I decide whether the answer is a workflow, an evaluation, or a tool. These three cases document that process.'}</p>
-      </header>
-
-      <section class="work-journal content-width" aria-label={isZh ? '项目案例' : 'Case studies'}>
-        {workProjects.map((project) => project && (
-          <article class={`work-entry work-entry--${project.slug}`}>
-            <a class="work-entry__poster project-poster" href={`${projectBase}/${project.slug}/`} aria-label={`${isZh ? '阅读案例' : 'Read case'}: ${project.displayTitle[lang]}`} data-reveal>
-              <div class="poster-grain"></div>
-              <span class="poster-code">{project.title}</span>
-              <div class="poster-orbit"><i></i><i></i><i></i></div>
-              {project.slug === 'geoagent' && <i class="geoagent-traverse"></i>}
-              <div class="poster-words">{(posterLabels[project.slug as keyof typeof posterLabels] ?? []).map((word) => <span>{word}</span>)}</div>
-            </a>
-            <div class="work-entry__copy" data-reveal>
-              <p class="entry-meta">{project.eyebrow[lang]} · {project.year}</p>
-              <h2><a href={`${projectBase}/${project.slug}/`}>{project.displayTitle[lang]}</a></h2>
-              <p class="entry-codename">{project.title}</p>
-              <p>{project.summary[lang]}</p>
-              <p class="entry-value"><span>{isZh ? '为什么值得做' : 'Why it matters'}</span>{project.value[lang]}</p>
-              <p class="entry-role"><span>{isZh ? '我在里面做了什么' : 'What I worked on'}</span>{project.role[lang]}</p>
-              <a class="button-link" href={`${projectBase}/${project.slug}/`}>{isZh ? '阅读完整案例' : 'Read the full case'} <span>↗</span></a>
-            </div>
-          </article>
-        ))}
-      </section>
-
-      <section class="experience-note content-width">
-        <p class="section-label">Field experience</p>
-        <div data-reveal>
-          <time>{timeline.experience[0].date}</time>
-          <h2>{timeline.experience[0].title[lang]}</h2>
-          <p class="entry-codename">{timeline.experience[0].place[lang]}</p>
-        </div>
-        <p data-reveal>{timeline.experience[0].detail[lang]}</p>
-      </section>
-
-      <nav class="next-note content-width" aria-label={isZh ? '继续浏览' : 'Continue browsing'}>
-        <p>{isZh ? '主线之外，还有一些只是因为好奇而做的东西。' : 'Outside this main line are things made simply from curiosity.'}</p>
-        <a class="quiet-link" href={isZh ? '/zh/hobbies/' : '/hobbies/'}>{isZh ? '去看兴趣' : 'Explore hobbies'} <span>→</span></a>
-      </nav>
-    </main>
-    <footer class="site-footer content-width"><p>© {new Date().getFullYear()} Kylian</p><p>Work</p><a href="#content">{isZh ? '回到顶部' : 'Back to top'} ↑</a></footer>
-  </div>
+<BaseLayout {lang} title={title+' — Kylian'} path="/work/" {description}>
+  <PageTitle {title} label={zh?'项目案例':'Case studies'} summary={description} />
+  <section aria-label={zh?'作品列表':'Projects'} class="frame work-shelf">
+    <div class="shelf-bar">
+      <div class="eyeline"><span class="signal"></span>{zh ? '全部项目' : 'All projects'} <span class="total">({String(cases.length).padStart(2,'0')})</span></div>
+      <div hidden class="view-toggle" role="group" aria-label={zh?'浏览方式':'Project view'} data-views>
+        <button type="button" data-view="grid" aria-pressed="true" aria-controls="project-list"><Icon name="grid" size={16}/>{zh?'图册':'Grid'}</button>
+        <button type="button" data-view="list" aria-pressed="false" aria-controls="project-list"><Icon name="list" size={17}/>{zh?'列表':'List'}</button>
+      </div>
+    </div>
+    <ProjectCards {lang} detailed />
+  </section>
+  <NextPage {lang} back="/" backText={zh?'首页':'Home'} path="/hobbies/" label={zh?'工作之外':'After hours'} title={zh?'兴趣与实验':'Interests & experiments'} />
 </BaseLayout>
+<script>
+  const toggles = document.querySelector<HTMLElement>('[data-views]')!;
+  const grid = document.getElementById('project-list')!;
+  const buttons = toggles.querySelectorAll<HTMLButtonElement>('button');
+  const key = 'kylian-work-layout';
+  function setView(view: string) {
+    grid.classList.toggle('list',view === 'list');
+    buttons.forEach(b => b.setAttribute('aria-pressed', String(view===b.dataset.view)));
+  }
+  try { if (sessionStorage.getItem(key)==='list') setView('list'); } catch { /* Storage is optional. */ }
+  toggles.hidden=false;
+  buttons.forEach(b => b.addEventListener('click', () => {
+    const value=b.dataset.view!;
+    setView(value);
+    try { sessionStorage.setItem(key,value); } catch { /* Private mode. */ }
+  }));
+</script>
+<style is:global>
+.work-shelf { padding-bottom:var(--block); }
+.shelf-bar, .view-toggle, .view-toggle button { display:flex; align-items:center; }
+.shelf-bar { border-top:1px solid var(--ink); padding-block:13px 17px; justify-content:space-between; min-height:74px; }
+.total { color:var(--muted); }
+.view-toggle { gap:3px; font-size:14px; }
+.view-toggle button { justify-content:center; min-height:44px; gap:8px; padding:0 14px; font-weight:540; }
+.view-toggle button[aria-pressed="true"] { background:var(--ink); color:white; }
+.view-toggle button:not([aria-pressed="true"]):hover { background:var(--wash); }
+.detailed .card-type p { margin-top:4px; line-height:1.65; }
+.detailed .work-fact { margin-top:auto; }
+.detailed .card-type p { padding-bottom:28px; }
+.cards.list { display:block; }
+.cards.list .work-card {
+  display:grid; grid-template-columns: minmax(150px,.72fr) 2.85fr;
+  gap:clamp(20px,3.2vw,64px); padding:30px 0; border-block-start:1px solid var(--line); align-items:center;
+}
+.cards.list .work-card:last-child { border-bottom:1px solid var(--line); }
+.list .card-type { display:grid; grid-template-columns:1.7fr 1fr; padding:0; column-gap:6vw; }
+.list .card-type p { padding-bottom:0; font-size:15px; max-width:58ch; }
+.list .work-fact { grid-column:2; grid-row:1/span 3; flex-direction:column; align-items:start; gap:11px; align-self:center; border:0; border-left:1px solid var(--line); padding:8px 25px 8px 3vw; margin-block:auto; }
+.list .work-fact b { font-size:clamp(36px,3.6vw,68px); }
+.list .project-info, .list .card-action { justify-content:start; gap:18px; }
+@media(max-width:940px){
+  .list .card-type { grid-template-columns:1.7fr .8fr; column-gap:3vw; }
+  .list .work-fact { padding-right:0; }
+  .detailed .work-fact { gap:10px; }
+  .detailed .card-type p { font-size:15px; }
+}
+@media(max-width:750px){
+  .view-toggle button { padding:0 10px; font-size:13px; gap:6px; }
+  .shelf-bar { padding-block:10px 14px; min-height:68px; }
+  .shelf-bar .eyeline { gap:7px; }
+  .cards.list .work-card { grid-template-columns:1fr; gap:0; padding-block:17px; }
+  .list .card-cover { display:none; }
+  .list .card-type { display:flex; }
+  .list .card-action { justify-content:space-between; }
+  .list .work-fact { flex-direction:row; padding:0; border:none; align-items:center; align-self:stretch; }
+  .list .work-fact b { font-size:28px; }
+  .list .work-fact span { max-width:36ch; }
+  .list .card-type p { display:none; }
+  .list .card-action { margin-bottom:17px; }
+  .detailed .card-type p { padding-bottom:18px; }
+}
+@media(max-width:365px) {
+  .shelf-bar .total { display:none; }
+}
+</style>

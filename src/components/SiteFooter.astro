@@ -1,0 +1,41 @@
+---
+import { profile, type Lang } from '../data/content';
+import { localize, github, navigation } from '../data/atlas';
+import Icon from './Icon.astro';
+import Mark from './Mark.astro';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const zh = lang === 'zh';
+const nav = navigation(lang);
+---
+<footer class="end" id="contact" tabindex="-1">
+  <div class="frame">
+    <div class="contact-row">
+      <div>
+        <p class="eyeline"><i class="signal"></i>{zh ? '欢迎工作与合作机会' : 'Open to work'}</p>
+        <h2>{zh ? '聊聊你的想法' : 'Get in touch'}<span class="stop" aria-hidden="true">.</span></h2>
+      </div>
+      <div class="addresses">
+        <div class="email-row">
+          <a href={`mailto:${profile.email}`}>{profile.email}<Icon name="external"/></a>
+          <button type="button" class="copy" data-copy={profile.email} aria-label={zh ? '复制邮箱地址' : 'Copy email address'} title={zh ? '复制邮箱地址' : 'Copy email address'} hidden>
+            <Icon name="copy" size={18} /><Icon name="check" size={18} />
+          </button>
+          <span class="feedback" role="status"></span>
+        </div>
+        <div class="social">
+          <a href={github} rel="noreferrer" target="_blank">GitHub <Icon name="external" size={15}/></a>
+          <a href={profile.x.url} rel="noreferrer" target="_blank">X / {profile.x.label} <Icon name="external" size={15}/></a>
+        </div>
+      </div>
+    </div>
+    <div class="basement">
+      <a class="signature" href={localize(lang)}><Mark /><span>© {new Date().getFullYear()} Kylian</span></a>
+      <nav aria-label={zh ? '页脚导航' : 'Footer navigation'}>
+        {nav.slice(1).map(item => <a href={localize(lang,item.path)}>{item.title}</a>)}
+        <a href={localize(lang,'/map/')}>{zh ? '网站地图' : 'Site map'}</a>
+      </nav>
+      <a class="back-top" href="#top">{zh ? '回到顶部' : 'Back to top'} <Icon name="up" size={16}/></a>
+    </div>
+  </div>
+</footer>

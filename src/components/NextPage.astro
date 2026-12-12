@@ -1,0 +1,20 @@
+---
+import type { Lang } from '../data/content';
+import { localize } from '../data/atlas';
+import Icon from './Icon.astro';
+interface Props { lang: Lang; back?: string; backText?: string; path: string; title: string; label?: string }
+const { lang, back, backText, path, title, label } = Astro.props;
+const zh = lang==='zh';
+---
+<nav class="next-page" aria-label={zh?'继续浏览':'Continue browsing'}>
+  <div class="frame">
+    {back && <a href={localize(lang,back)} class="text-link"><Icon name="left" size={18}/>{backText}</a>}
+    <a href={localize(lang,path)} class="continuation">
+      <div>
+        <span class="eyeline"><i class="signal"></i>{label ?? (zh ? '接下来' : 'Up next')}</span>
+        <strong>{title}</strong>
+      </div>
+      <Icon name="right" size={42} weight={1.45}/>
+    </a>
+  </div>
+</nav>

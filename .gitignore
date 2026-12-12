@@ -33,3 +33,9 @@ CLAUDE.md
 
 # jetbrains setting folder
 .idea/
+
+# Optional motion proof logs and test output
+art/motion/*.log
+test-results/
+playwright-report/
+__pycache__/

@@ -1,74 +1,114 @@
 ---
-import type { Lang } from '../data/content';
-import { profile, timeline } from '../data/content';
+import { profile, timeline, type Lang } from '../data/content';
+import { localize } from '../data/atlas';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import SiteHeader from './SiteHeader.astro';
-
+import Icon from './Icon.astro';
+import Heading from './Heading.astro';
+import Seal from './Seal.astro';
 interface Props { lang: Lang }
-const { lang } = Astro.props;
-const isZh = lang === 'zh';
-const canonicalPath = isZh ? '/zh/about/' : '/about/';
-const alternatePath = isZh ? '/about/' : '/zh/about/';
-const hobbiesPath = isZh ? '/zh/hobbies/' : '/hobbies/';
-const description = isZh ? '关于 Kylian：空间数据背景、正在做的事与教育经历。' : 'About Kylian: a spatial-data background, current work, and education.';
+const {lang}=Astro.props;
+const zh=lang==='zh';
+const title=zh?'关于我':'About me';
+const projects = localize(lang,'/work/');
 ---
-
-<BaseLayout lang={lang} title={`${isZh ? '关于' : 'About'} — Kylian`} description={description} canonicalPath={canonicalPath} alternatePath={alternatePath}>
-  <div class="site-shell about-shell">
-    <SiteHeader lang={lang} alternatePath={alternatePath} compact />
-    <main id="content">
-      <header class="about-portrait content-width">
-        <figure data-reveal>
-          <picture><source media="(max-width: 720px)" srcset="/images/vienna-hero-960.webp" /><img src="/images/vienna-hero-1800.webp" alt={isZh ? 'Kylian 在金色大厅中侧身看向右方' : 'Kylian looking to the right inside a golden hall'} width="1800" height="1200" /></picture>
-          <figcaption>{isZh ? '旅行时，我更喜欢先看一会儿。' : 'When travelling, I prefer to watch for a while.'}</figcaption>
-        </figure>
-        <div data-reveal>
-          <p class="section-label">About Kylian</p>
-          <h1>{isZh ? <>我对未知有耐心，<br /><em>对含糊没有。</em></> : <>I am patient with the unknown,<br /><em>but not with vagueness.</em></>}</h1>
-          <p>{isZh ? '我喜欢先观察一个系统怎么运转，再找到能让它变清楚、变可靠的那个切口。GIS 教会我尊重现实世界的复杂性；做 Agent 和 AI 应用，则让我更在意失败、证据与人的最终判断。' : 'I like to watch how a system behaves before finding the opening that can make it clearer and more reliable. GIS taught me to respect real-world complexity; building agents and AI applications made me care more about failure, evidence, and the final human judgment.'}</p>
-          <p>{isZh ? '工作之外，我会拍照、看 F1，也会把一个不太实用但很想看到的想法做出来。' : 'Outside work, I take photographs, follow F1, and sometimes build an idea simply because I want to see it exist.'}</p>
+<BaseLayout {lang} title={title+' — Kylian'} path="/about/" description={profile.intro[lang]}>
+  <div class="frame">
+    <header class="portrait">
+      <figure>
+        <img src="/images/vienna-hero-1800.webp" srcset="/images/vienna-hero-960.webp 960w, /images/vienna-hero-1800.webp 1800w" sizes="(max-width:750px) 90vw, 48vw" width="1800" height="1200" fetchpriority="high" alt={zh?'我在维也纳金色大厅里望向右侧':'Looking to the right inside the Golden Hall in Vienna'}/>
+        <figcaption>{zh?'旅行时，我喜欢先看一会儿。':'When I travel, I like to stop and watch for a while.'}</figcaption>
+      </figure>
+      <div class="bio">
+        <div class="flag micro">{title}</div>
+        <h1>{zh?'你好，我是':'Hi, I’m'} <span lang="en">Kylian</span><Seal/></h1>
+        <p class="opener">{zh?'我学的是地理信息科学，现在做 AI 应用和 Agent 评测。':'I studied geographic information science. Today I build AI tools and evaluate agents.'}</p>
+        <p>{zh?'做地图时，一条路画得再精确，也得去现场核对。现在读一段智能体的执行日志，我还是会问同一个问题，手里的证据够不够？':'When I worked on maps, tracing a road precisely was only half the job. We still had to check it against the street. Reading an agent’s logs brings me back to the same question. What evidence would convince me this is right?'}</p>
+        <p>{zh?'工作之外，我拍照、看 F1，也会把一些单纯想看到的东西做出来。':'Outside work I take photographs, follow Formula 1 and build things simply because I want to see them exist.'}</p>
+        <div class="actions">
+          <a href="#contact" class="button">{zh?'联系我':'Contact me'}<Icon name="down-right" size={16}/></a>
+          <a href={projects} class="inline">{zh?'浏览作品':'Explore work'}<Icon name="right" size={16}/></a>
         </div>
-      </header>
-
-      <section class="about-now content-width">
-        <p class="section-label">{isZh ? '我现在关心的事' : 'What I care about now'}</p>
-        <div data-reveal>
-          <h2>{isZh ? 'AI 不缺“能做”，更缺“为什么做”和“怎么知道做对了”。' : 'AI has plenty of “can do.” It needs more “why” and “how do we know it worked.”'}</h2>
-          <p>{isZh ? '所以我会把时间放在应用落地、Agent 评测与工作流产品上：让模型进入一个具体任务，让失败可以被定位，让改动能被真实行为或结果验证。' : 'That is why I spend time on AI applications, agent evaluation, and workflow products: putting models into concrete tasks, making failure diagnosable, and verifying change through real behavior or outcomes.'}</p>
+      </div>
+    </header>
+    <section class="cv block rule" id="background" data-chapter>
+      <Heading title={zh?'经历与教育':'Background'}/>
+      <div class="cv-grid">
+        <div class="roles">
+          <h3 class="eyeline"><i class="signal"></i>{zh?'工作经历':'Experience'}</h3>
+          {timeline.experience.map(job=><article>
+            <div class="mono">{job.date}</div>
+            <h4>{job.title[lang]}</h4>
+            <p class="place">{job.place[lang]}</p>
+            <p>{job.detail[lang]}</p>
+          </article>)}
+          <h3 class="eyeline"><i class="signal"></i>{zh?'教育背景':'Education'}</h3>
+          {timeline.education.map(study=><article>
+            <div class="mono">{study.date}</div>
+            <h4>{study.title[lang]}</h4>
+            <p class="place">{study.place[lang]}</p>
+          </article>)}
         </div>
-      </section>
-
-      <section class="education-lines content-width">
-        <div class="education-lines__intro" data-reveal>
-          <header><p class="section-label">Background</p><h2>{isZh ? '空间数据，是我理解复杂系统的起点。' : 'Spatial data was my starting point for understanding complex systems.'}</h2></header>
-          <figure class="education-evidence">
-            <picture><source media="(max-width: 720px)" srcset="/images/lund-presentation-960.webp" /><img src="/images/lund-presentation-1800.webp" alt={isZh ? 'Kylian 在课堂展示多 Agent 实验平台' : 'Kylian presenting a multi-agent experimental platform in class'} width="1800" height="1350" loading="lazy" /></picture>
-            <figcaption>{isZh ? '硕士项目展示 · 多 Agent 实验平台' : 'MSc project presentation · Multi-agent experimental platform'}</figcaption>
+        <div class="accompany">
+          <figure>
+            <img src="/images/lund-presentation-1800.webp" srcset="/images/lund-presentation-960.webp 960w, /images/lund-presentation-1800.webp 1800w" sizes="(max-width:750px) 90vw, 41vw" width="1800" height="1350" loading="lazy" alt={zh?'我在课堂上展示多 Agent 实验平台':'Presenting a multi-agent experimental platform in class'}/>
+            <figcaption>{zh?'隆德大学 · 硕士项目展示':'Master’s project presentation · Lund University'}</figcaption>
           </figure>
+          <h3 class="eyeline"><i class="signal"></i>{zh?'奖项与语言':'Awards & languages'}</h3>
+          <ul>{timeline.notes.filter(note=>!note.link).map(note=><li>{note[lang]}</li>)}</ul>
         </div>
-        <div class="education-lines__list" data-reveal>
-          {timeline.education.map((item) => (
-            <article><time>{item.date}</time><h3>{item.title[lang]}</h3><p>{item.place[lang]}</p></article>
-          ))}
-        </div>
-      </section>
-
-      <nav class="next-note content-width" aria-label={isZh ? '继续浏览' : 'Continue browsing'} data-reveal>
-        <a class="quiet-link" href={hobbiesPath}>{isZh ? '去看兴趣' : 'Explore hobbies'} <span>→</span></a>
-      </nav>
-
-      <section class="contact-note content-width">
-        <div class="contact-note__copy">
-          <p class="section-label">Open to work · Open to conversation</p>
-          <h2>{isZh ? <>我在寻找新的<span class="nowrap">工作机会</span>，也愿意随便聊聊。</> : 'I’m open to new roles—and always happy to have a real conversation.'}</h2>
-          <p>{isZh ? '工作、合作、一个还没想清楚的点子，或者只是想打个招呼，都欢迎来找我。' : 'Work, collaboration, an unfinished idea, or simply saying hello—you are welcome to reach out.'}</p>
-        </div>
-        <div class="contact-note__actions" data-reveal>
-          <a class="contact-link" href={`mailto:${profile.email}`}><span>Email</span><strong>{profile.email}</strong><i aria-hidden="true">↗</i></a>
-          <a class="contact-link" href={profile.x.url} target="_blank" rel="noreferrer"><span>X</span><strong>{profile.x.label}</strong><i aria-hidden="true">↗</i></a>
-        </div>
-      </section>
-    </main>
-    <footer class="site-footer content-width"><p>© {new Date().getFullYear()} Kylian</p><p>About</p><a href="#content">{isZh ? '回到顶部' : 'Back to top'} ↑</a></footer>
+      </div>
+    </section>
+    <nav class="related rule" aria-label={zh?'继续浏览':'Continue browsing'}>
+      <a href={localize(lang,'/terrain/')}>{zh?'山水与高程':'Terrain prints'} <Icon name="right" size={27}/></a>
+      <a href={localize(lang,'/hobbies/')}>{zh?'工作之外':'Interests'} <Icon name="right" size={27}/></a>
+    </nav>
   </div>
 </BaseLayout>
+<style>
+  .portrait, .cv-grid { display:grid; grid-template-columns:1.04fr 1fr; gap:7vw; }
+  .portrait { align-items:center; padding-top:clamp(44px,5.48vw,96px); padding-bottom:var(--block); }
+  .portrait img { width:100%; aspect-ratio:1.03; object-fit:cover; object-position:35% 64%; }
+  .portrait figure { position:relative; }
+  .portrait figure::before { content:""; position:absolute; right:-12px; width:6px; height:32%; top:0; background:linear-gradient(var(--red),var(--red-bright) 52%,transparent); }
+  figcaption { color:var(--muted); font-size:14px; margin-top:12px; }
+  h1 { font-size:clamp(49px,5.1vw,96px); line-height:1.15; margin:25px 0; text-wrap:balance; }
+  h1:lang(zh) { font-size:clamp(42px,4vw,77px); }
+  h1 span { display:inline-block; letter-spacing:-.05em; font-weight:665; }
+  h1 :global(.seal) { margin-left:.22em; width:.37em; height:auto; display:inline-block; color:var(--red); vertical-align:super; }
+  .bio p, .roles p { color:var(--text); }
+  .bio .opener { font-size:clamp(20px,1.58vw,30px); line-height:1.46; font-weight:550; letter-spacing:-.023em; color:var(--ink); }
+  .bio .opener:lang(zh) { line-height:1.63; letter-spacing:0; }
+  .bio p { max-width:52ch; }
+  .bio p+p { margin-top:18px; }
+  .actions { margin-top:32px; }
+  .cv-grid { padding-top:14px; }
+  .cv h3 { border-bottom:1px solid var(--ink); padding-bottom:16px; font-weight:550; letter-spacing:.06em; }
+  .cv h3:not(:first-child) { margin-top:48px; }
+  article { padding-top:22px; }
+  article+article { border-top:1px solid var(--line); margin-top:29px; }
+  .mono { font-size:13px; color:var(--jade); }
+  .place { margin-block:5px 10px; font-size:.97em; }
+  .roles p:not(.place) { margin-top:16px; font-size:16px; line-height:1.68; color:var(--muted); }
+  h4 { font-size:clamp(21px,1.7vw,32px); line-height:1.32; font-weight:610; margin:9px 0 0; letter-spacing:-.025em; }
+  li { padding-block:14px; border-bottom:1px solid var(--line); color:var(--text); font-size:15px; }
+  .related { display:grid; grid-template-columns:1fr 1fr; gap:7vw; padding-block:clamp(36px,4vw,72px); }
+  .related a { display:flex; align-items:center; justify-content:space-between; min-height:50px; gap:16px; font-size:clamp(22px,2vw,38px); font-weight:570; letter-spacing:-.04em; }
+  .related a:hover { color:var(--jade); }
+  @media(max-width:1050px) {
+    .portrait,.cv-grid { gap:5vw; }
+    .portrait img { aspect-ratio:.8; }
+  }
+  @media(max-width:750px) {
+    .portrait,.cv-grid { grid-template-columns:1fr; gap:38px; }
+    .portrait img { aspect-ratio:1.4; }
+    .portrait figure { grid-row:2; }
+    .portrait h1 { margin:14px 0 18px; font-size:clamp(36px,9.1vw,60px); }
+    .portrait h1:lang(en) { font-size:clamp(39px,10.85vw,76px); }
+    .portrait .opener { font-size:19px; }
+    .portrait p+p { margin-top:14px; }
+    .actions { margin-top:21px; }
+    .related { grid-template-columns:1fr; gap:12px; }
+    .cv-grid { padding-top:0; }
+    .cv h3:not(:first-child) { margin-top:36px; }
+  }
+</style>

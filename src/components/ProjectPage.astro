@@ -1,128 +1,102 @@
 ---
 import type { Lang, ProjectCase } from '../data/content';
-import { projects } from '../data/content';
+import { cases, plateOf, localize, projectUrl, num, externalCase, repository } from '../data/atlas';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import BusinessFlow from './BusinessFlow.astro';
+import Icon from './Icon.astro';
 import ProjectSubnav from './ProjectSubnav.astro';
-import SiteHeader from './SiteHeader.astro';
-
+import CaseImage from './CaseImage.astro';
+import Example from './Example.astro';
+import CaseResults from './CaseResults.astro';
+import BusinessFlow from './BusinessFlow.astro';
+import NextPage from './NextPage.astro';
+import '../styles/cases.css';
 interface Props { lang: Lang; project: ProjectCase }
-const { lang, project } = Astro.props;
-const isZh = lang === 'zh';
-const projectBase = isZh ? '/zh/projects' : '/projects';
-const workPath = isZh ? '/zh/work/' : '/work/';
-const sidePath = isZh ? '/zh/hobbies/' : '/hobbies/';
-const aboutPath = isZh ? '/zh/about/' : '/about/';
-const canonicalPath = `${projectBase}/${project.slug}/`;
-const alternatePath = `${isZh ? '/projects' : '/zh/projects'}/${project.slug}/`;
-const isSideProject = project.slug === 'aigc-pov';
-const hasTb2Walkthrough = project.slug === 'tb2-diagnostics';
-const tb2WalkthroughUrl = `https://mogwai911.github.io/agent-failure-diagnosis-case-study/${isZh ? 'zh/' : ''}`;
-const workOrder = ['tb2-diagnostics', 'fomo-firewall', 'geoagent'];
-const workProjects = workOrder.map((slug) => projects.find((item) => item.slug === slug)).filter((item): item is ProjectCase => Boolean(item));
-const projectIndex = workProjects.findIndex((item) => item.slug === project.slug);
-const nextProject = !isSideProject && projectIndex >= 0 && projectIndex < workProjects.length - 1 ? workProjects[projectIndex + 1] : undefined;
-const nextPath = isSideProject ? undefined : nextProject ? `${projectBase}/${nextProject.slug}/` : aboutPath;
-const nextTitle = nextProject ? nextProject.displayTitle[lang] : (isZh ? '关于 Kylian' : 'About Kylian');
-const parentPath = isSideProject ? sidePath : workPath;
+const { lang, project }=Astro.props;
+const zh=lang==='zh';
+const plate=plateOf(project);
+const tb2=project.slug==='tb2-diagnostics';
+const movie=!!project.video;
+const pos=cases.findIndex(p=>p.slug===project.slug);
+const next=cases[(pos+1)%cases.length];
+const parent=movie?'/hobbies/':'/work/';
+const back=movie?(zh?'全部兴趣':'All interests'):(zh?'全部作品':'All work');
+const source=tb2?repository:project.link;
+const view=tb2?externalCase+(zh?'zh/':''):project.video?.url;
+const viewTitle=tb2?(zh?'完整诊断演示':'Full walkthrough'):(zh?'在哔哩哔哩看成片':'Watch on Bilibili');
+const sample = {
+  'tb2-diagnostics': zh?'失败实例':'Failure case',
+  'fomo-firewall': zh?'界面与操作':'The interface',
+  geoagent: zh?'验证示例':'Validation example',
+  'aigc-pov': zh?'成片':'The film',
+}[project.slug]!;
+const sections = [
+  { id:'context', title:zh?'问题与角色':'Context & role' },
+  { id:'example', title:sample },
+  { id:'workflow', title:zh?'工作流程':'Workflow' },
+  { id:'decisions', title:zh?'关键取舍':'Key decisions' },
+  { id:'results', title:zh?'结果与边界':'Results & limits' },
+];
 ---
-
-<BaseLayout lang={lang} title={`${project.displayTitle[lang]} | ${project.title} — Kylian`} description={project.summary[lang]} canonicalPath={canonicalPath} alternatePath={alternatePath}>
-  <div class="site-shell case-shell">
-    <SiteHeader lang={lang} alternatePath={alternatePath} compact />
-    <main id="content" class="case-story">
-      {hasTb2Walkthrough && <ProjectSubnav active="overview" lang={lang} />}
-
-      <header class="case-story__hero content-width" data-reveal>
-        <p class="section-label">{isSideProject ? (isZh ? '兴趣' : 'Hobby') : (isZh ? '项目记录' : 'Project note')} · {project.year}</p>
-        <h1>{project.displayTitle[lang]}</h1>
-        <p class="case-story__codename">{project.title}</p>
-        <p class="case-story__deck">{project.summary[lang]}</p>
-        <ul class="tag-list">{project.tags.map((tag) => <li>{tag}</li>)}</ul>
-      </header>
-
-      <section class="case-opening content-width">
-        <div data-reveal>
-          <p class="section-label">{isZh ? '为什么会做这件事' : 'Why I started'}</p>
-          <h2>{project.why[lang]}</h2>
-        </div>
-        <aside data-reveal>
-          <span>{isZh ? '我负责的部分' : 'My part'}</span>
-          <p>{project.role[lang]}</p>
-          {(project.link || project.video) && <div class="case-external-links">
-            {project.video && <a class="button-link" href={project.video.url} target="_blank" rel="noreferrer" title={project.video.title[lang]}>{isZh ? '在 Bilibili 看成片' : 'Watch the finished film'} <span>↗</span></a>}
-            {project.link && <a class="quiet-link" href={project.link} target="_blank" rel="noreferrer">{isZh ? '查看公开仓库' : 'View public repository'} <span>↗</span></a>}
-          </div>}
-        </aside>
-      </section>
-
-      {project.images?.[0] && (
-        <figure class="case-image case-image--lead content-width" data-reveal>
-          <a href={project.images[0].src} target="_blank" rel="noreferrer" aria-label={`${isZh ? '打开原尺寸图片' : 'Open full-size image'}: ${project.images[0].alt[lang]}`}>
-            <img src={project.images[0].src} alt={project.images[0].alt[lang]} width="1600" height="900" />
-          </a>
-          <figcaption><span>{isZh ? '点击查看原图' : 'Open full size'}</span>{project.images[0].alt[lang]}</figcaption>
-        </figure>
-      )}
-
-      <section class="case-question content-width">
-        <p class="section-label">{isZh ? '真正的问题' : 'The real question'}</p>
-        <blockquote data-reveal>{project.question[lang]}</blockquote>
-      </section>
-
-      <section class="case-decisions content-width">
-        <header data-reveal><p class="section-label">{isZh ? '我做的关键选择' : 'Choices I made'}</p><h2>{isZh ? '每个动作，都应该能解释为什么。' : 'Every action should have a reason.'}</h2></header>
-        <ol data-reveal>
-          {project.decisions[lang].map((decision) => <li><h3>{decision.action}</h3><p>{decision.reason}</p></li>)}
-        </ol>
-      </section>
-
-      <section class="case-flow content-width">
-        <header data-reveal><p class="section-label">{isZh ? '系统怎样运转' : 'How the system moves'}</p><h2>{project.workflow[lang].heading}</h2></header>
-        <div class="case-flow__body" data-reveal>
-          <BusinessFlow lang={lang} flow={project.workflow[lang]} />
-          {hasTb2Walkthrough && <a class="case-flow__deep-link" href={tb2WalkthroughUrl}>View detailed walkthrough <span aria-hidden="true">→</span></a>}
-        </div>
-      </section>
-
-      <section class="case-making content-width">
-        <header data-reveal><p class="section-label">{isZh ? '亲手做的部分' : 'What I made'}</p><h2>{isZh ? '从判断到可运行的东西。' : 'From judgment to something that runs.'}</h2></header>
-        <div data-reveal>{project.process[lang].map((step) => <article><h3>{step.title}</h3><p>{step.text}</p></article>)}</div>
-      </section>
-
-      {project.images && project.images.length > 1 && (
-        <section class="case-gallery content-width" aria-label={isZh ? '项目界面' : 'Project interfaces'}>
-          {project.images.slice(1).map((image) => <figure data-reveal><a href={image.src} target="_blank" rel="noreferrer" aria-label={`${isZh ? '打开原尺寸图片' : 'Open full-size image'}: ${image.alt[lang]}`}><img src={image.src} alt={image.alt[lang]} width="1600" height="900" loading="lazy" /></a><figcaption><span>{isZh ? '点击查看原图' : 'Open full size'}</span>{image.alt[lang]}</figcaption></figure>)}
-        </section>
-      )}
-
-      <section class="case-ending content-width">
-        <div class="case-evidence" data-reveal>
-          <p class="section-label">{isZh ? '留下的证据' : 'What the work left behind'}</p>
-          <ul>{project.evidence[lang].map((item) => <li>{item}</li>)}</ul>
-        </div>
-        <div class="case-limits" data-reveal>
-          <article><span>{isZh ? '现在还不能证明' : 'What this does not prove yet'}</span><p>{project.boundary[lang]}</p></article>
-          <article><span>{isZh ? '下一次会验证' : 'What I would test next'}</span><p>{project.next[lang]}</p></article>
-        </div>
-      </section>
-
-      {hasTb2Walkthrough && (
-        <aside class="case-continuation content-width" data-reveal aria-labelledby="tb2-continuation-title">
-          <div>
-            <p class="section-label">{isZh ? '继续探索 TB2' : 'Continue exploring TB2'}</p>
-            <h2 id="tb2-continuation-title">Diagnosis Walkthrough</h2>
-            <p>{isZh ? '从失败轨迹到优化决策的完整诊断链路。' : 'Follow the full diagnostic chain from a failed trace to a repair decision.'}</p>
+<BaseLayout {lang} title={project.title+' · '+project.displayTitle[lang]+' — Kylian'} description={plate.summary[lang]} path={projectUrl(project)} article>
+  <article class:list={['case', {'movie-case':movie}]}>
+    <header class="case-head frame">
+      <a href={localize(lang,parent)} class="return"><Icon name="left" size={17}/>{back}</a>
+      <div class="case-opening">
+        <div class="case-identity">
+          <p class="eyeline"><span class="signal"></span>{plate.category[lang]} <span>/</span> {project.year}</p>
+          <h1 lang="en">{project.title}</h1>
+          <p class="case-subtitle">{project.displayTitle[lang]}</p>
+          <p class="case-abstract">{plate.summary[lang]}</p>
+          <div class="actions">
+            <a href="#example" class="button">{movie ? (zh?'影片介绍':'Film notes') : project.images ? (zh?'查看界面':'View screens') : (zh?'看实例':'See example')}<Icon name="down" size={17}/></a>
+            {view && <a href={view} class="inline" target="_blank" rel="noreferrer">{viewTitle}<Icon name="external" size={16}/></a>}
+            {source && <a class="inline" target="_blank" rel="noreferrer" href={source}>GitHub<Icon name="external" size={16}/></a>}
           </div>
-          <a href={tb2WalkthroughUrl}>View walkthrough <span aria-hidden="true">→</span></a>
-        </aside>
-      )}
-
-      <nav class="case-navigation content-width" aria-label={isZh ? '案例导航' : 'Case study navigation'}>
-        <a href={parentPath}>← {isSideProject ? (isZh ? '全部兴趣' : 'All hobbies') : (isZh ? '全部作品' : 'All work')}</a>
-        {nextPath && <a href={nextPath}><span>{isZh ? '接着看' : 'Next story'}</span>{nextTitle} →</a>}
-      </nav>
-    </main>
-    <footer class="site-footer content-width"><p>© {new Date().getFullYear()} Kylian</p><p>{project.title}</p><a href="#content">{isZh ? '回到顶部' : 'Back to top'} ↑</a></footer>
-  </div>
+        </div>
+        {movie ? <div class="film-type" aria-hidden="true">
+          <div class="reel mono">POV &nbsp; / &nbsp; 01′40″</div>
+          <span lang="zh-CN">山田小姐</span>
+          <span lang="zh-CN">今天休息<i>。</i></span>
+        </div> :
+        <figure class="case-model">
+          <div class="model-frame">
+            <CaseImage {project} {lang} eager informative/>
+            <span class="model-tag micro">FIG. {num(pos)} &nbsp; / &nbsp; {zh?'概念模型':'Concept'}</span>
+          </div>
+          <figcaption>{plate.caption[lang]}</figcaption>
+        </figure>}
+      </div>
+    </header>
+    <div class="frame case-body">
+      <ProjectSubnav {lang} {sections} title={project.title}/>
+      <div class="case-sections">
+        {sections.map((s,i)=><section class="chapter" id={s.id} aria-labelledby={'title-'+s.id} data-chapter>
+          <div class="chapter-title">
+            <span class="mono" aria-hidden="true">{num(i)}</span>
+            <h2 id={'title-'+s.id}>{s.title}</h2>
+          </div>
+          {s.id==='context' && <>
+            <p class="central-question">{project.question[lang]}</p>
+            <p class="case-prose">{project.why[lang]}</p>
+            <dl class="role">
+              <dt>{zh?'我的工作':'My role'}</dt>
+              <dd>{project.role[lang]}</dd>
+              <dt>{zh?'领域':'Focus'}</dt>
+              <dd lang="en">{project.tags.join('  /  ')}</dd>
+            </dl>
+          </>}
+          {s.id==='example' && <Example {project} {lang}/>}
+          {s.id==='workflow' && <BusinessFlow {project} {lang}/>}
+          {s.id==='decisions' && <ol class="choices">
+            {project.decisions[lang].map(({action,reason},n)=><li>
+              <span class="mono">{String.fromCharCode(65+n)}</span>
+              <div><h3>{action}</h3><p class="case-prose">{reason}</p></div>
+            </li>)}
+          </ol>}
+          {s.id==='results' && <CaseResults {lang} {project}/>}
+        </section>)}
+      </div>
+    </div>
+  </article>
+  <NextPage {lang} back={parent} backText={back} path={movie?'/pet/':projectUrl(next)} title={movie?(zh?'陈千语桌宠':'Chen Qianyu'):next.title} label={movie?(zh?'在线试用':'Try in your browser'):(zh?'下一件作品':'Next case')} />
 </BaseLayout>

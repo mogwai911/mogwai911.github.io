@@ -1,0 +1,93 @@
+---
+import type { Lang, ProjectCase } from '../data/content';
+import { num } from '../data/atlas';
+import Icon from './Icon.astro';
+interface Props { lang: Lang; project: ProjectCase }
+const { lang, project } = Astro.props;
+const zh=lang==='zh';
+const altHeights = [755,672,827];
+const screens = project.images!;
+---
+<div class="screens">
+  {screens.map((image,i)=>
+    <figure>
+      <a href={image.src} class="screen-shot" data-open-screen target="_blank" rel="noreferrer">
+        <img src={image.src} width="1400" height={altHeights[i]} loading="lazy" alt={image.alt[lang]} />
+        <span><Icon name="expand" size={17}/>{zh?'放大':'Enlarge'}</span>
+      </a>
+      <figcaption><span class="micro">{num(i)}</span><div><strong>{project.process[lang][i].title}</strong><p>{project.process[lang][i].text}</p></div></figcaption>
+    </figure>
+  )}
+</div>
+<dialog data-screens aria-labelledby="screen-title">
+  <header class="modal-bar">
+    <div id="screen-title" aria-live="polite"></div>
+    <button type="button" data-close aria-label={zh?'关闭预览':'Close preview'}><Icon name="close" /></button>
+  </header>
+  <div class="zoom-body"><img src={screens[0].src} alt="" data-zoomed loading="lazy"/></div>
+  <div class="modal-bar">
+    <button type="button" data-prev aria-label={zh?'前一张':'Previous image'}><Icon name="left" /></button>
+    <a class="text-link" data-full target="_blank" rel="noreferrer">{zh?'打开原图':'Open full size'}<Icon name="external" size={16}/></a>
+    <button type="button" data-next aria-label={zh?'后一张':'Next image'}><Icon name="right" /></button>
+  </div>
+</dialog>
+<script>
+  const shots = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-open-screen]'));
+  const viewer = document.querySelector<HTMLDialogElement>('[data-screens]')!;
+  const image = viewer.querySelector<HTMLImageElement>('[data-zoomed]')!;
+  const title = viewer.querySelector<HTMLElement>('#screen-title')!;
+  const full = viewer.querySelector<HTMLAnchorElement>('[data-full]')!;
+  let active = 0;
+  function loadShot(index: number) {
+    active=(index+shots.length)%shots.length;
+    const link=shots[active];
+    image.src=full.href=link.href;
+    image.alt=link.querySelector('img')!.alt;
+    title.textContent=(active+1)+' / '+shots.length+'   ·   '+image.alt;
+  }
+  if (viewer && typeof viewer.showModal==='function') {
+    shots.forEach((link,i) => link.addEventListener('click', e => {
+      if (e.shiftKey || e.metaKey || e.altKey || e.ctrlKey) return;
+      e.preventDefault();
+      loadShot(i);
+      viewer.showModal();
+    }));
+    viewer.addEventListener('click', e => {
+      const bounds = viewer.getBoundingClientRect();
+      if (e.target===viewer && (e.clientY<bounds.top || e.clientY>bounds.bottom || e.clientX<bounds.left || e.clientX>bounds.right)) viewer.close();
+    });
+    viewer.querySelector('[data-close]')!.addEventListener('click',()=>viewer.close());
+    viewer.querySelector('[data-prev]')!.addEventListener('click',()=>loadShot(active-1));
+    viewer.querySelector('[data-next]')!.addEventListener('click',()=>loadShot(active+1));
+    viewer.addEventListener('keydown', e=>{
+      if (e.key==='ArrowLeft'||e.key==='ArrowRight') {
+        e.preventDefault();
+        loadShot(active+(e.key==='ArrowRight'?1:-1));
+      }
+    });
+  }
+</script>
+<style>
+  .screens { display:grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap:36px 24px; }
+  figure:first-child { grid-column:1/-1; }
+  .screen-shot { display:block; position:relative; border:1px solid #c7cac5; background:var(--wash); }
+  figure:not(:first-child) .screen-shot { aspect-ratio:1.8; display:flex; align-items:center; }
+  .screen-shot img { width:100%; height:100%; object-fit:contain; }
+  .screen-shot span { position:absolute; bottom:8px; right:8px; display:flex; padding:7px 9px; color:white; background:var(--ink); align-items:center; gap:7px; font-size:13px; }
+  .screen-shot:hover span { background:var(--jade); }
+  figcaption { display:flex; gap:16px; margin-top:14px; align-items:baseline; }
+  figcaption .micro { color:var(--red); }
+  figcaption p { font-size:15px; color:var(--muted); line-height:1.56; margin-top:4px; }
+  :global(html:has(dialog[open])) { overflow:hidden; }
+  dialog { color:var(--ink); border:none; padding:0; width:min(1420px,96vw); max-height:96dvh; max-width:96vw; background:var(--paper); }
+  dialog::backdrop { background:#091511d9; }
+  .modal-bar { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:7px 15px; font-size:14px; }
+  .modal-bar button { width:44px; height:44px; display:grid; place-items:center; }
+  .modal-bar button:hover { background:var(--ink); color:white; }
+  .zoom-body img { width:100%; object-fit:contain; max-height:calc(96dvh - 132px); }
+  @media (max-width:630px) {
+    .screens { grid-template-columns:1fr; gap:28px; }
+    figure:not(:first-child) .screen-shot { aspect-ratio:auto; }
+    .modal-bar { padding-inline:9px; }
+  }
+</style>

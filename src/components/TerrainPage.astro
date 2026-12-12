@@ -1,0 +1,122 @@
+---
+import type { Lang } from '../data/content';
+import { art, num, localize } from '../data/atlas';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import NextPage from './NextPage.astro';
+import Icon from './Icon.astro';
+import '../styles/terrain.css';
+interface Props { lang: Lang }
+const { lang }=Astro.props;
+const zh=lang==='zh';
+const title=zh?'山水与高程':'Terrain prints';
+const description=zh?'首页的三幅山水，起笔都是一张记录地面高度的表。我想试试，只用高低起伏和光照，能把一座山画到什么程度。':'Each landscape on the home page began as a grid of heights. I wanted to see how much of a mountain I could draw with just elevation and light.';
+const notes=zh?[
+  '让远山只吃一层浅青，在山腰叠加墨色。朱日躲到峰后，留出山脊的轮廓。',
+  '这里的峰谷挨得很近。我把远处的明度抬高，让前后的石峰从雾里分开。',
+  '褪去山体的青绿，保留坡面的黑白关系。视线沿山脊向上，落在一轮朱日上。'
+]:[
+  'A thin wash of green separates the distant peaks. Darker ink gathers halfway down the slopes, with a disc of red tucked behind the ridge.',
+  'The ridges are tightly packed here. Lighter tones in the distance separate the individual peaks through the mist.',
+  'I took green out of the hills to let light and shade describe the slopes. The ridge draws the eye up to the sun.'
+];
+const videoDescription=zh?'7 秒无声短片。俯视的等高线随视角降低展开为立体山峰，灰度山体染上青绿，黄山题签落下。':'A silent, seven-second film. A contour map tilts into a shaded mountain range. Ink spreads across the relief as the name Huangshan appears.';
+---
+<BaseLayout {lang} title={title+' — Kylian'} path="/terrain/" {description} article>
+  <article class="atlas-page frame">
+    <a class="return" href={localize(lang)}><Icon name="left" size={17}/>{zh?'首页':'Home'}</a>
+    <header class="print-intro">
+      <div class="print-preface">
+        <div class="flag micro">{zh?'地形绘制手记':'Process notes'}</div>
+        <h1 class="marked">{title}</h1>
+        <p>{description}</p>
+        <a class="inline" href="#huangshan">{zh?'对照三幅山水':'Compare the prints'} <Icon name="down" size={17}/></a>
+      </div>
+      <figure class="print-film">
+        <video src="/field/terrain.mp4" width="1920" height="1080" controls playsinline preload="none" poster="/field/poster.webp" aria-label={videoDescription}>
+          <a href="/field/terrain.mp4">{zh?'查看黄山短片':'Open the Huangshan film'}</a>
+        </video>
+        <figcaption><span>{zh?'黄山 · 从等高线到青绿':'Huangshan · From contours to ink'}</span><span class="mono">00:07 &nbsp; / &nbsp; {zh?'无声':'Silent'}</span></figcaption>
+        <details class="film-text"><summary>{zh?'短片文字说明':'Video description'}</summary><p>{videoDescription}</p></details>
+      </figure>
+    </header>
+    <nav class="plate-nav" aria-label={zh?'画幅索引':'Print index'} data-index>
+      {art.map((print,i)=><a href={'#'+print.file}><span class="mono">{num(i)}</span>{print.name[lang]}</a>)}
+      <a href="#technique">{zh?'绘制方法':'Process'}<Icon name="down" size={15}/></a>
+    </nav>
+    {art.map((print,i)=>
+      <section class="print-entry" id={print.file} data-chapter>
+        <div class="plate-text">
+          <div class="eyeline"><span class="signal"></span>{num(i)} / {print.province[lang]}</div>
+          <h2>{print.name[lang]}</h2>
+          <div class="plate-coords mono">{print.coords}</div>
+          <p>{notes[i]}</p>
+          <a class="inline" href={'/field/'+print.file+'.webp'} target="_blank" rel="noreferrer">{zh?'打开高清图':'Full-size print'} <Icon name="expand" size={16}/></a>
+        </div>
+        <figure>
+          <div class="comparator" data-compare style="--cut:42%">
+            <div class="proof-image">
+              <img src={'/field/'+print.file+'-shade.webp'} loading="lazy" width="1680" height="968" alt={zh?print.name.zh+'的立体灰度地形':print.name.en+' rendered as shaded relief'}/>
+              <span class="art-label">{zh?'山形':'Relief'}</span>
+            </div>
+            <div class="proof-image pigment">
+              <img src={'/field/'+print.file+'.webp'} srcset={'/field/'+print.file+'-sm.webp 1400w, /field/'+print.file+'.webp 2560w'} sizes="(max-width: 850px) 91vw, 63vw" loading="lazy" width="2560" height="1474" alt={print.alt[lang]}/>
+              <span class="art-label">{zh?'版画':'Print'}</span>
+            </div>
+            <div class="divide" hidden aria-hidden="true"><span><Icon name="chevron-left" size={16}/><Icon name="chevron-right" size={16}/></span></div>
+            <input hidden type="range" min="0" max="100" step="1" value="42" aria-label={zh?print.name.zh+'灰度地形占比':print.name.en+' shaded relief percentage'} aria-describedby={'hint-'+print.file}/>
+          </div>
+          <figcaption id={'hint-'+print.file} hidden>
+            <span>{zh?'左右拖动或使用方向键对照':'Drag or use the arrow keys to compare'}</span>
+            <button type="button" data-restore>{zh?'复位':'Reset'} <Icon name="reset" size={15}/></button>
+          </figcaption>
+        </figure>
+      </section>
+    )}
+    <section class="method rule" id="technique" data-chapter>
+      <div class="method-label">
+        <div class="flag micro">{zh?'技术说明':'Process'}</div>
+        <h2>{zh?'绘制方法':'Making the prints'}</h2>
+      </div>
+      <div>
+        <ol class="method-list">
+          <li>
+            <h3>{zh?'取一块地形':'Sample the land'}</h3>
+            <p>{zh?'我以图中坐标为采样中心，把 9 张 Mapzen 高程瓦片拼成 768 × 768 的网格。每个格点存储一处地表高度，单位为米。':'For each study I joined nine Mapzen terrain tiles into a 768 × 768 grid around the listed coordinates. Each grid point records surface elevation in metres.'}</p>
+          </li>
+          <li>
+            <h3>{zh?'投影与光照':'Project the surface'}</h3>
+            <p>{zh?'在网格上逐列寻找可见的山脊，再由相邻高程差估计坡向，计算光照。短片从俯视逐渐转为斜视，可以看见前景如何遮住远峰。':'The renderer finds visible ridges one column at a time. It estimates slope from neighbouring heights and uses that to calculate light. As the camera tilts down, the nearest peaks hide parts of the distant skyline.'}</p>
+          </li>
+          <li>
+            <h3>{zh?'落墨和套色':'Lay down ink'}</h3>
+            <p>{zh?'距离决定墨的浓淡，坡向影响笔触，雾气与纸纹由程序生成。为表现山势，我夸张了高差，也自由安排了日轮的位置。画面仅用于艺术展示。':'Distance sets the density of ink and slope guides the marks. Mist and grain are procedural. Heights are exaggerated and the sun is placed for the composition. These are artistic interpretations.'}</p>
+          </li>
+        </ol>
+        <div class="attribution">
+          <p lang="en">SRTM and GMTED2010 terrain data courtesy of the U.S. Geological Survey. Elevation tiles by Mapzen.</p>
+          <a class="inline" href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md" target="_blank" rel="noreferrer">{zh?'数据来源及署名':'Sources and attribution'}<Icon name="external" size={16}/></a>
+        </div>
+      </div>
+    </section>
+  </article>
+  <NextPage {lang} back="/" backText={zh?'首页':'Home'} path="/projects/geoagent/" title="GeoAgent" label={zh?'相关项目':'Related work'}/>
+</BaseLayout>
+<script>
+  const zh = document.documentElement.lang.startsWith('zh');
+  document.querySelectorAll<HTMLElement>('[data-compare]').forEach(plate=>{
+    const range=plate.querySelector<HTMLInputElement>('input')!;
+    const handle=plate.querySelector<HTMLElement>('.divide')!;
+    const hint=plate.nextElementSibling as HTMLElement;
+    const update=()=>{
+      plate.style.setProperty('--cut',range.value+'%');
+      const printed=100-range.valueAsNumber;
+      range.setAttribute('aria-valuetext',zh?'灰度地形 '+range.value+'%，版画 '+printed+'%':range.value+'% relief, '+printed+'% print');
+    };
+    plate.classList.add('ready');
+    handle.hidden=range.hidden=hint.hidden=false;
+    range.addEventListener('input',update);
+    hint.querySelector('button')!.addEventListener('click',()=>{range.value='42';update();range.focus({preventScroll:true});});
+    update();
+    window.addEventListener('pageshow',update);
+  });
+</script>

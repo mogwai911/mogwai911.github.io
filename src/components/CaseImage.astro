@@ -1,0 +1,13 @@
+---
+import type { Lang, ProjectCase } from '../data/content';
+import { plateOf } from '../data/atlas';
+interface Props { project: ProjectCase; lang: Lang; eager?: boolean; informative?: boolean }
+const { project, lang, eager = false, informative = false } = Astro.props;
+const { image, caption } = plateOf(project);
+const film = project.slug === 'aigc-pov';
+---
+<img class="case-art" src={film ? '/images/aigc-pov.webp' : `/field/${image}.webp`}
+  srcset={film ? undefined : `/field/${image}-sm.webp 720w, /field/${image}.webp 1280w`}
+  sizes={film ? undefined : `(max-width: 750px) 95vw, ${informative ? '50vw' : '32vw'}`}
+  width={film ? 1600 : 1280} height={film ? 900 : 922}
+  alt={informative ? caption[lang] : ''} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} />

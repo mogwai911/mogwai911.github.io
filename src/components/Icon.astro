@@ -1,0 +1,31 @@
+---
+const paths = {
+  right: 'M3 12H21M13 4l8 8-8 8',
+  left: 'M21 12H3M11 4l-8 8 8 8',
+  up: 'M12 21V3M4 11l8-8 8 8',
+  down: 'M12 3v18M4 13l8 8 8-8',
+  'down-right': 'M5 5l14 14M7 19h12V7',
+  external: 'M5 19 19 5M6 5h13v13',
+  copy: 'M8 8h12v13H8zM15 5V3H4v13h1',
+  check: 'M3 12l6 6L21 5',
+  expand: 'M8 4H4v4M16 4h4v4M8 20H4v-4M16 20h4v-4',
+  close: 'M5 5l14 14M19 5 5 19',
+  globe: 'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM2 12h20M12 2C6 7 6 17 12 22M12 2C18 7 18 17 12 22Z',
+  mail: 'M2 4.5h20v15H2zM2 5l10 8 10-8',
+  grid: 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+  list: 'M3 5h2m3 0h13M3 12h2m3 0h13M3 19h2m3 0h13',
+  'chevron-right': 'M9 5l7 7-7 7',
+  'chevron-left': 'M15 5l-7 7 7 7',
+  'chevron-down': 'M5 9l7 7 7-7',
+  compass: 'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM8 16l2.5-5.5L16 8l-2.5 5.5Z',
+  plus: 'M12 4v16M4 12h16',
+  pause: 'M9 4v16M15 4v16',
+  play: 'M6 4l13 8-13 8z',
+  reset: 'M4 4v6h6M4 10a8.5 8.5 0 1 1 .5 6',
+  clock: 'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM12 5v7l5 3',
+  loop: 'M3 19v-6a6 6 0 0 1 6-6h12M16 2l5 5-5 5',
+};
+interface Props { name: keyof typeof paths; size?: number; weight?: number }
+const { name, size = 20, weight = 1.8 } = Astro.props;
+---
+<svg aria-hidden="true" class="icon" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width={weight} stroke-linejoin="miter" stroke-linecap="square"><path d={paths[name]}/></svg>

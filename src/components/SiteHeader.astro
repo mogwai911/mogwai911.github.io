@@ -1,63 +1,44 @@
 ---
 import type { Lang } from '../data/content';
-import { profile } from '../data/content';
+import { localize, sectionFor, navigation } from '../data/atlas';
+import Mark from './Mark.astro';
+import Icon from './Icon.astro';
 
-interface Props {
-  lang: Lang;
-  alternatePath: string;
-  compact?: boolean;
-}
-
-const { lang, alternatePath, compact = false } = Astro.props;
-const isZh = lang === 'zh';
-const home = isZh ? '/zh/' : '/';
-const work = isZh ? '/zh/work/' : '/work/';
-const sideProjects = isZh ? '/zh/hobbies/' : '/hobbies/';
-const about = isZh ? '/zh/about/' : '/about/';
-const path = Astro.url.pathname;
-const isSideProject = path.includes('/projects/aigc-pov/');
-const section = (path.includes('/projects/') && !isSideProject) || path.includes('/work/')
-  ? 'work'
-  : path.includes('/hobbies/') || path.includes('/pet/') || path.includes('/f1/') || isSideProject
-    ? 'side-projects'
-    : path.includes('/about/')
-      ? 'about'
-      : 'home';
-
-const navigation = [
-  { id: 'work', href: work, label: isZh ? '作品' : 'Work' },
-  { id: 'side-projects', href: sideProjects, label: isZh ? '兴趣' : 'Hobbies' },
-  { id: 'about', href: about, label: isZh ? '关于' : 'About' },
-];
+interface Props { lang: Lang; path: string }
+const { lang, path } = Astro.props;
+const zh = lang === 'zh';
+const section = sectionFor(path);
+const nav = navigation(lang);
+const alternate = localize(zh ? 'en' : 'zh', path === '/404.html' ? '/' : path);
 ---
-
-<header class:list={['site-header', { 'site-header--compact': compact }]}>
-  <div class="site-header__inner">
-    <a class="site-identity" href={home} aria-label={isZh ? 'Kylian 个人网站首页' : 'Kylian personal site home'}>
-      <strong>Kylian</strong>
-      <span>{isZh ? '个人网站' : 'Personal site'}</span>
+<header class="masthead" data-header>
+  <div class="frame masthead-inner">
+    <a href={localize(lang)} class="brand" aria-label={zh ? 'Kylian 首页' : 'Kylian home'}>
+      <Mark /><span>Kylian</span>
     </a>
-
-    <nav class="desktop-nav" aria-label={isZh ? '主导航' : 'Primary navigation'}>
-      {navigation.map((item) => (
-        <a href={item.href} aria-current={section === item.id ? 'page' : undefined}>{item.label}</a>
+    <nav aria-label={zh ? '主导航' : 'Primary navigation'} class="primary">
+      {nav.map(item => (
+        <a href={localize(lang, item.path)} aria-current={section === item.key ? (path === item.path ? 'page' : 'true') : undefined}>{item.title}</a>
       ))}
     </nav>
-
-    <div class="header-tools">
-      <a class="header-email" href={`mailto:${profile.email}`}>Email</a>
-      <a class="language-link" href={alternatePath} lang={isZh ? 'en' : 'zh-CN'} hreflang={isZh ? 'en' : 'zh-CN'}>{isZh ? 'EN' : '中文'}</a>
-      <button class="mobile-menu-trigger" type="button" aria-controls="mobile-navigation" aria-expanded="false">
-        <span>{isZh ? '菜单' : 'Menu'}</span><i aria-hidden="true"></i>
-      </button>
+    <div class="head-tools">
+      <a class="language" href={alternate} lang={zh ? 'en' : 'zh-CN'} hreflang={zh ? 'en' : 'zh-CN'} data-alt-link>
+        <Icon name="globe" size={17}/>{zh ? 'EN' : '中文'}
+      </a>
+      <a href="#contact" class="contact-short">{zh ? '联系我' : 'Contact'}<Icon name="down-right" size={16} weight={2.2}/></a>
     </div>
+    <details class="mobile-menu" data-nav>
+      <summary aria-label={zh ? '导航菜单' : 'Navigation menu'} aria-controls="small-nav"><span></span><span></span></summary>
+      <nav id="small-nav" aria-label={zh ? '移动端主导航' : 'Mobile navigation'}>
+        {nav.map((item,i) => (
+          <a href={localize(lang, item.path)} aria-current={section === item.key ? 'true' : undefined}>
+            <span class="mono">0{i+1}</span>{item.title}<Icon name="right" size={22}/>
+          </a>
+        ))}
+        <a href="#contact"><span class="mono">05</span>{zh ? '联系我' : 'Contact'}<Icon name="down-right" size={22}/></a>
+        <a class="menu-map micro" href={localize(lang,'/map/')}>{zh ? '网站地图' : 'Site map'} <Icon name="grid" size={16}/></a>
+      </nav>
+    </details>
   </div>
-
-  <nav class="mobile-nav" id="mobile-navigation" aria-hidden="true" aria-label={isZh ? '移动端导航' : 'Mobile navigation'}>
-    <a href={home} aria-current={section === 'home' ? 'page' : undefined}>{isZh ? '首页' : 'Home'}</a>
-    {navigation.map((item) => (
-      <a href={item.href} aria-current={section === item.id ? 'page' : undefined}>{item.label}</a>
-    ))}
-    <a href={`mailto:${profile.email}`}>Email</a>
-  </nav>
+  <span class="progress" aria-hidden="true"></span>
 </header>
