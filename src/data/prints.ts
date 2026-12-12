@@ -1,3 +1,10 @@
+import { markers } from './markers';
+export function describeSample(file:string,lang:'zh'|'en') {
+  const {metres,latitude,longitude}=markers[file];
+  return lang==='zh'
+    ? `样点海拔 ${metres} 米，北纬 ${latitude.toFixed(4)} 度，东经 ${longitude.toFixed(4)} 度`
+    : `Sample at ${metres} metres, ${latitude.toFixed(4)} degrees north and ${longitude.toFixed(4)} degrees east`;
+}
 export const num = (i: number) => String(i + 1).padStart(2, '0');
 export const art = [
   {

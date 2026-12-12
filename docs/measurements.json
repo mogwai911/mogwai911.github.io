@@ -1,0 +1,5501 @@
+{
+  "engine": "156.0.8078.79",
+  "results": [
+    {
+      "url": "/zh/",
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "requests": 21,
+      "bodyKiB": 740,
+      "shifts": 0,
+      "resources": [
+        [
+          "/zh/",
+          30688
+        ],
+        [
+          "/fonts/protest-strike.woff2",
+          18072
+        ],
+        [
+          "/fonts/space-grotesk.woff2",
+          22288
+        ],
+        [
+          "/_astro/BaseLayout.CVLCw2zA.css",
+          23964
+        ],
+        [
+          "/fonts/outfit.woff2",
+          32292
+        ],
+        [
+          "/_astro/HomePage.063cRhR8.css",
+          13190
+        ],
+        [
+          "/flight/huangshan-sm.webp",
+          51128
+        ],
+        [
+          "/flight/topo-sm.webp",
+          60522
+        ],
+        [
+          "/flight/huangshan-tile.webp",
+          6304
+        ],
+        [
+          "/flight/wuling-tile.webp",
+          8730
+        ],
+        [
+          "/flight/huashan-tile.webp",
+          7364
+        ],
+        [
+          "/_astro/AtlasHero.astro_astro_type_script_index_0_lang.QgFjOU5_.js",
+          6162
+        ],
+        [
+          "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DoHMSfeN.js",
+          4512
+        ],
+        [
+          "/field/huangshan-contours.svg",
+          16701
+        ],
+        [
+          "/fonts/plex-mono.woff2",
+          14904
+        ],
+        [
+          "/fonts/sans-sc.woff2",
+          244944
+        ],
+        [
+          "/field/tb2-sm.webp",
+          23268
+        ],
+        [
+          "/field/fomo-sm.webp",
+          18994
+        ],
+        [
+          "/field/geo-sm.webp",
+          40978
+        ],
+        [
+          "/images/f1-notes-1800.webp",
+          112680
+        ],
+        [
+          "/favicon.svg",
+          309
+        ]
+      ]
+    },
+    {
+      "url": "/",
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "requests": 21,
+      "bodyKiB": 509,
+      "shifts": 0,
+      "resources": [
+        [
+          "/",
+          30878
+        ],
+        [
+          "/fonts/protest-strike.woff2",
+          18072
+        ],
+        [
+          "/fonts/space-grotesk.woff2",
+          22288
+        ],
+        [
+          "/fonts/outfit.woff2",
+          32292
+        ],
+        [
+          "/_astro/HomePage.063cRhR8.css",
+          13190
+        ],
+        [
+          "/_astro/BaseLayout.CVLCw2zA.css",
+          23964
+        ],
+        [
+          "/flight/huangshan-sm.webp",
+          51128
+        ],
+        [
+          "/flight/topo-sm.webp",
+          60522
+        ],
+        [
+          "/flight/huangshan-tile.webp",
+          6304
+        ],
+        [
+          "/flight/wuling-tile.webp",
+          8730
+        ],
+        [
+          "/flight/huashan-tile.webp",
+          7364
+        ],
+        [
+          "/_astro/AtlasHero.astro_astro_type_script_index_0_lang.QgFjOU5_.js",
+          6162
+        ],
+        [
+          "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DoHMSfeN.js",
+          4512
+        ],
+        [
+          "/field/huangshan-contours.svg",
+          16701
+        ],
+        [
+          "/fonts/plex-mono.woff2",
+          14904
+        ],
+        [
+          "/fonts/bridge-sc.woff2",
+          8432
+        ],
+        [
+          "/field/tb2-sm.webp",
+          23268
+        ],
+        [
+          "/field/fomo-sm.webp",
+          18994
+        ],
+        [
+          "/field/geo-sm.webp",
+          40978
+        ],
+        [
+          "/images/f1-notes-1800.webp",
+          112680
+        ],
+        [
+          "/favicon.svg",
+          309
+        ]
+      ]
+    },
+    {
+      "url": "/zh/work/",
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "requests": 10,
+      "bodyKiB": 402,
+      "shifts": 0,
+      "resources": [
+        [
+          "/zh/work/",
+          33178
+        ],
+        [
+          "/fonts/space-grotesk.woff2",
+          22288
+        ],
+        [
+          "/_astro/BaseLayout.CVLCw2zA.css",
+          23964
+        ],
+        [
+          "/fonts/outfit.woff2",
+          32292
+        ],
+        [
+          "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DoHMSfeN.js",
+          4512
+        ],
+        [
+          "/field/huangshan-contours.svg",
+          16701
+        ],
+        [
+          "/fonts/plex-mono.woff2",
+          14904
+        ],
+        [
+          "/fonts/protest-strike.woff2",
+          18072
+        ],
+        [
+          "/fonts/sans-sc.woff2",
+          244944
+        ],
+        [
+          "/favicon.svg",
+          309
+        ]
+      ]
+    },
+    {
+      "url": "/work/",
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "requests": 10,
+      "bodyKiB": 171,
+      "shifts": 0.0001,
+      "resources": [
+        [
+          "/work/",
+          33165
+        ],
+        [
+          "/fonts/space-grotesk.woff2",
+          22288
+        ],
+        [
+          "/fonts/outfit.woff2",
+          32292
+        ],
+        [
+          "/_astro/BaseLayout.CVLCw2zA.css",
+          23964
+        ],
+        [
+          "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DoHMSfeN.js",
+          4512
+        ],
+        [
+          "/field/huangshan-contours.svg",
+          16701
+        ],
+        [
+          "/fonts/plex-mono.woff2",
+          14904
+        ],
+        [
+          "/fonts/protest-strike.woff2",
+          18072
+        ],
+        [
+          "/fonts/bridge-sc.woff2",
+          8432
+        ],
+        [
+          "/favicon.svg",
+          309
+        ]
+      ]
+    },
+    {
+      "url": "/zh/projects/tb2-diagnostics/",
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "requests": 10,
+      "bodyKiB": 412,
+      "shifts": 0,
+      "resources": [
+        [
+          "/zh/projects/tb2-diagnostics/",
+          30257
+        ],
+        [
+          "/fonts/space-grotesk.woff2",
+          22288
+        ],
+        [
+          "/_astro/BaseLayout.CVLCw2zA.css",
+          23964
+        ],
+        [
+          "/fonts/outfit.woff2",
+          32292
+        ],
+        [
+          "/_astro/ProjectPage.AmBYWoOE.css",
+          31459
+        ],
+        [
+          "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DoHMSfeN.js",
+          4512
+        ],
+        [
+          "/field/huangshan-contours.svg",
+          16701
+        ],
+        [
+          "/fonts/plex-mono.woff2",
+          14904
+        ],
+        [
+          "/fonts/sans-sc.woff2",
+          244944
+        ],
+        [
+          "/favicon.svg",
+          309
+        ]
+      ]
+    },
+    {
+      "url": "/projects/tb2-diagnostics/",
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "requests": 10,
+      "bodyKiB": 181,
+      "shifts": 0,
+      "resources": [
+        [
+          "/projects/tb2-diagnostics/",
+          30576
+        ],
+        [
+          "/fonts/space-grotesk.woff2",
+          22288
+        ],
+        [
+          "/fonts/outfit.woff2",
+          32292
+        ],
+        [
+          "/_astro/BaseLayout.CVLCw2zA.css",
+          23964
+        ],
+        [
+          "/_astro/ProjectPage.AmBYWoOE.css",
+          31459
+        ],
+        [
+          "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DoHMSfeN.js",
+          4512
+        ],
+        [
+          "/field/huangshan-contours.svg",
+          16701
+        ],
+        [
+          "/fonts/plex-mono.woff2",
+          14904
+        ],
+        [
+          "/fonts/bridge-sc.woff2",
+          8432
+        ],
+        [
+          "/favicon.svg",
+          309
+        ]
+      ]
+    },
+    {
+      "url": "/zh/projects/fomo-firewall/",
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "requests": 11,
+      "bodyKiB": 499,
+      "shifts": 0,
+      "resources": [
+        [
+          "/zh/projects/fomo-firewall/",
+          33670
+        ],
+        [
+          "/fonts/space-grotesk.woff2",
+          22288
+        ],
+        [
+          "/_astro/BaseLayout.CVLCw2zA.css",
+          23964
+        ],
+        [
+          "/fonts/outfit.woff2",
+          32292
+        ],
+        [
+          "/_astro/ProjectPage.AmBYWoOE.css",
+          31459
+        ],
+        [
+          "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DoHMSfeN.js",
+          4512
+        ],
+        [
+          "/field/huangshan-contours.svg",
+          16701
+        ],
+        [
+          "/fonts/plex-mono.woff2",
+          14904
+        ],
+        [
+          "/fonts/sans-sc.woff2",
+          244944
+        ],
+        [
+          "/images/fomo-digest.webp",
+          86260
+        ],
+        [
+          "/favicon.svg",
+          309
+        ]
+      ]
+    },
+    {
+      "url": "/projects/fomo-firewall/",
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "requests": 11,
+      "bodyKiB": 269,
+      "shifts": 0,
+      "resources": [
+        [
+          "/projects/fomo-firewall/",
+          33881
+        ],
+        [
+          "/fonts/space-grotesk.woff2",
+          22288
+        ],
+        [
+          "/_astro/BaseLayout.CVLCw2zA.css",
+          23964
+        ],
+        [
+          "/fonts/outfit.woff2",
+          32292
+        ],
+        [
+          "/_astro/ProjectPage.AmBYWoOE.css",
+          31459
+        ],
+        [
+          "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DoHMSfeN.js",
+          4512
+        ],
+        [
+          "/field/huangshan-contours.svg",
+          16701
+        ],
+        [
+          "/fonts/plex-mono.woff2",
+          14904
+        ],
+        [
+          "/fonts/bridge-sc.woff2",
+          8432
+        ],
+        [
+          "/images/fomo-digest.webp",
+          86260
+        ],
+        [
+          "/favicon.svg",
+          309
+        ]
+      ]
+    },
+    {
+      "url": "/zh/projects/geoagent/",
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "requests": 11,
+      "bodyKiB": 426,
+      "shifts": 0.0002,
+      "resources": [
+        [
+          "/zh/projects/geoagent/",
+          26423
+        ],
+        [
+          "/fonts/space-grotesk.woff2",
+          22288
+        ],
+        [
+          "/fonts/outfit.woff2",
+          32292
+        ],
+        [
+          "/_astro/ProjectPage.AmBYWoOE.css",
+          31459
+        ],
+        [
+          "/_astro/BaseLayout.CVLCw2zA.css",
+          23964
+        ],
+        [
+          "/field/huangshan-contours.svg",
+          16701
+        ],
+        [
+          "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DoHMSfeN.js",
+          4512
+        ],
+        [
+          "/fonts/plex-mono.woff2",
+          14904
+        ],
+        [
+          "/fonts/sans-sc.woff2",
+          244944
+        ],
+        [
+          "/fonts/protest-strike.woff2",
+          18072
+        ],
+        [
+          "/favicon.svg",
+          309
+        ]
+      ]
+    },
+    {
+      "url": "/projects/geoagent/",
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "requests": 11,
+      "bodyKiB": 195,
+      "shifts": 0.0006,
+      "resources": [
+        [
+          "/projects/geoagent/",
+          26729
+        ],
+        [
+          "/fonts/space-grotesk.woff2",
+          22288
+        ],
+        [
+          "/fonts/outfit.woff2",
+          32292
+        ],
+        [
+          "/_astro/BaseLayout.CVLCw2zA.css",
+          23964
+        ],
+        [
+          "/field/huangshan-contours.svg",
+          16701
+        ],
+        [
+          "/_astro/ProjectPage.AmBYWoOE.css",
+          31459
+        ],
+        [
+          "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DoHMSfeN.js",
+          4512
+        ],
+        [
+          "/fonts/plex-mono.woff2",
+          14904
+        ],
+        [
+          "/fonts/bridge-sc.woff2",
+          8432
+        ],
+        [
+          "/fonts/protest-strike.woff2",
+          18072
+        ],
+        [
+          "/favicon.svg",
+          309
+        ]
+      ]
+    },
+    {
+      "url": "/zh/terrain/",
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "requests": 15,
+      "bodyKiB": 800,
+      "shifts": 0,
+      "resources": [
+        [
+          "/zh/terrain/",
+          29536
+        ],
+        [
+          "/fonts/space-grotesk.woff2",
+          22288
+        ],
+        [
+          "/fonts/outfit.woff2",
+          32292
+        ],
+        [
+          "/_astro/BaseLayout.CVLCw2zA.css",
+          23964
+        ],
+        [
+          "/_astro/TerrainPage.5yPgKG3Q.css",
+          9092
+        ],
+        [
+          "/field/poster.webp",
+          173708
+        ],
+        [
+          "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DoHMSfeN.js",
+          4512
+        ],
+        [
+          "/field/huangshan-contours.svg",
+          16701
+        ],
+        [
+          "/fonts/plex-mono.woff2",
+          14904
+        ],
+        [
+          "/fonts/sans-sc.woff2",
+          244944
+        ],
+        [
+          "/flight/huangshan-shade.webp",
+          39144
+        ],
+        [
+          "/flight/huangshan-sm.webp",
+          51128
+        ],
+        [
+          "/flight/wuling-shade.webp",
+          70286
+        ],
+        [
+          "/flight/wuling-sm.webp",
+          86256
+        ],
+        [
+          "/favicon.svg",
+          309
+        ]
+      ]
+    },
+    {
+      "url": "/terrain/",
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "requests": 15,
+      "bodyKiB": 569,
+      "shifts": 0,
+      "resources": [
+        [
+          "/terrain/",
+          29878
+        ],
+        [
+          "/fonts/space-grotesk.woff2",
+          22288
+        ],
+        [
+          "/fonts/outfit.woff2",
+          32292
+        ],
+        [
+          "/_astro/BaseLayout.CVLCw2zA.css",
+          23964
+        ],
+        [
+          "/_astro/TerrainPage.5yPgKG3Q.css",
+          9092
+        ],
+        [
+          "/field/poster.webp",
+          173708
+        ],
+        [
+          "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DoHMSfeN.js",
+          4512
+        ],
+        [
+          "/field/huangshan-contours.svg",
+          16701
+        ],
+        [
+          "/fonts/plex-mono.woff2",
+          14904
+        ],
+        [
+          "/fonts/bridge-sc.woff2",
+          8432
+        ],
+        [
+          "/flight/huangshan-shade.webp",
+          39144
+        ],
+        [
+          "/flight/huangshan-sm.webp",
+          51128
+        ],
+        [
+          "/flight/wuling-shade.webp",
+          70286
+        ],
+        [
+          "/flight/wuling-sm.webp",
+          86256
+        ],
+        [
+          "/favicon.svg",
+          309
+        ]
+      ]
+    },
+    {
+      "url": "/zh/hobbies/",
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "requests": 13,
+      "bodyKiB": 881,
+      "shifts": 0,
+      "resources": [
+        [
+          "/zh/hobbies/",
+          24457
+        ],
+        [
+          "/fonts/space-grotesk.woff2",
+          22288
+        ],
+        [
+          "/fonts/outfit.woff2",
+          32292
+        ],
+        [
+          "/_astro/BaseLayout.CVLCw2zA.css",
+          23964
+        ],
+        [
+          "/images/f1-notes-960.webp",
+          44554
+        ],
+        [
+          "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DoHMSfeN.js",
+          4512
+        ],
+        [
+          "/field/huangshan-contours.svg",
+          16701
+        ],
+        [
+          "/fonts/plex-mono.woff2",
+          14904
+        ],
+        [
+          "/fonts/sans-sc.woff2",
+          244944
+        ],
+        [
+          "/field/wuling-contours.svg",
+          23149
+        ],
+        [
+          "/images/chen-qianyu-avatar.webp",
+          57820
+        ],
+        [
+          "/images/aigc-pov.webp",
+          392632
+        ],
+        [
+          "/favicon.svg",
+          309
+        ]
+      ]
+    },
+    {
+      "url": "/hobbies/",
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "requests": 13,
+      "bodyKiB": 650,
+      "shifts": 0,
+      "resources": [
+        [
+          "/hobbies/",
+          23969
+        ],
+        [
+          "/fonts/space-grotesk.woff2",
+          22288
+        ],
+        [
+          "/_astro/BaseLayout.CVLCw2zA.css",
+          23964
+        ],
+        [
+          "/fonts/outfit.woff2",
+          32292
+        ],
+        [
+          "/images/f1-notes-960.webp",
+          44554
+        ],
+        [
+          "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DoHMSfeN.js",
+          4512
+        ],
+        [
+          "/field/huangshan-contours.svg",
+          16701
+        ],
+        [
+          "/fonts/plex-mono.woff2",
+          14904
+        ],
+        [
+          "/fonts/bridge-sc.woff2",
+          8432
+        ],
+        [
+          "/field/wuling-contours.svg",
+          23149
+        ],
+        [
+          "/images/chen-qianyu-avatar.webp",
+          57820
+        ],
+        [
+          "/images/aigc-pov.webp",
+          392632
+        ],
+        [
+          "/favicon.svg",
+          309
+        ]
+      ]
+    },
+    {
+      "url": "/zh/f1/",
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "requests": 12,
+      "bodyKiB": 435,
+      "shifts": 0.0006,
+      "resources": [
+        [
+          "/zh/f1/",
+          17254
+        ],
+        [
+          "/fonts/space-grotesk.woff2",
+          22288
+        ],
+        [
+          "/_astro/BaseLayout.CVLCw2zA.css",
+          23964
+        ],
+        [
+          "/_astro/F1Page.BmGGrJfy.css",
+          4408
+        ],
+        [
+          "/fonts/outfit.woff2",
+          32292
+        ],
+        [
+          "/flight/helmet-sm.webp",
+          46266
+        ],
+        [
+          "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DoHMSfeN.js",
+          4512
+        ],
+        [
+          "/field/huangshan-contours.svg",
+          16701
+        ],
+        [
+          "/fonts/plex-mono.woff2",
+          14904
+        ],
+        [
+          "/fonts/protest-strike.woff2",
+          18072
+        ],
+        [
+          "/fonts/sans-sc.woff2",
+          244944
+        ],
+        [
+          "/favicon.svg",
+          309
+        ]
+      ]
+    },
+    {
+      "url": "/f1/",
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "requests": 12,
+      "bodyKiB": 204,
+      "shifts": 0.0007,
+      "resources": [
+        [
+          "/f1/",
+          16795
+        ],
+        [
+          "/fonts/space-grotesk.woff2",
+          22288
+        ],
+        [
+          "/fonts/outfit.woff2",
+          32292
+        ],
+        [
+          "/_astro/BaseLayout.CVLCw2zA.css",
+          23964
+        ],
+        [
+          "/_astro/F1Page.BmGGrJfy.css",
+          4408
+        ],
+        [
+          "/flight/helmet-sm.webp",
+          46266
+        ],
+        [
+          "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DoHMSfeN.js",
+          4512
+        ],
+        [
+          "/field/huangshan-contours.svg",
+          16701
+        ],
+        [
+          "/fonts/plex-mono.woff2",
+          14904
+        ],
+        [
+          "/fonts/protest-strike.woff2",
+          18072
+        ],
+        [
+          "/fonts/bridge-sc.woff2",
+          8432
+        ],
+        [
+          "/favicon.svg",
+          309
+        ]
+      ]
+    },
+    {
+      "url": "/zh/f1/sporting-fairness/",
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "requests": 11,
+      "bodyKiB": 385,
+      "shifts": 0,
+      "resources": [
+        [
+          "/zh/f1/sporting-fairness/",
+          17068
+        ],
+        [
+          "/fonts/space-grotesk.woff2",
+          22288
+        ],
+        [
+          "/fonts/outfit.woff2",
+          32292
+        ],
+        [
+          "/_astro/BaseLayout.CVLCw2zA.css",
+          23964
+        ],
+        [
+          "/_astro/ArticlePage.C0nihlFi.css",
+          4117
+        ],
+        [
+          "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DoHMSfeN.js",
+          4512
+        ],
+        [
+          "/field/fibre.png",
+          13502
+        ],
+        [
+          "/field/huangshan-contours.svg",
+          16701
+        ],
+        [
+          "/fonts/plex-mono.woff2",
+          14904
+        ],
+        [
+          "/fonts/sans-sc.woff2",
+          244944
+        ],
+        [
+          "/favicon.svg",
+          309
+        ]
+      ]
+    },
+    {
+      "url": "/f1/sporting-fairness/",
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "requests": 11,
+      "bodyKiB": 154,
+      "shifts": 0,
+      "resources": [
+        [
+          "/f1/sporting-fairness/",
+          16577
+        ],
+        [
+          "/fonts/space-grotesk.woff2",
+          22288
+        ],
+        [
+          "/fonts/outfit.woff2",
+          32292
+        ],
+        [
+          "/_astro/BaseLayout.CVLCw2zA.css",
+          23964
+        ],
+        [
+          "/_astro/ArticlePage.C0nihlFi.css",
+          4117
+        ],
+        [
+          "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DoHMSfeN.js",
+          4512
+        ],
+        [
+          "/field/fibre.png",
+          13502
+        ],
+        [
+          "/field/huangshan-contours.svg",
+          16701
+        ],
+        [
+          "/fonts/plex-mono.woff2",
+          14904
+        ],
+        [
+          "/fonts/bridge-sc.woff2",
+          8432
+        ],
+        [
+          "/favicon.svg",
+          309
+        ]
+      ]
+    },
+    {
+      "url": "/zh/f1/global-business/",
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "requests": 11,
+      "bodyKiB": 389,
+      "shifts": 0,
+      "resources": [
+        [
+          "/zh/f1/global-business/",
+          21101
+        ],
+        [
+          "/fonts/space-grotesk.woff2",
+          22288
+        ],
+        [
+          "/fonts/outfit.woff2",
+          32292
+        ],
+        [
+          "/_astro/BaseLayout.CVLCw2zA.css",
+          23964
+        ],
+        [
+          "/_astro/ArticlePage.C0nihlFi.css",
+          4117
+        ],
+        [
+          "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DoHMSfeN.js",
+          4512
+        ],
+        [
+          "/field/fibre.png",
+          13502
+        ],
+        [
+          "/field/huangshan-contours.svg",
+          16701
+        ],
+        [
+          "/fonts/plex-mono.woff2",
+          14904
+        ],
+        [
+          "/fonts/sans-sc.woff2",
+          244944
+        ],
+        [
+          "/favicon.svg",
+          309
+        ]
+      ]
+    },
+    {
+      "url": "/f1/global-business/",
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "requests": 11,
+      "bodyKiB": 158,
+      "shifts": 0,
+      "resources": [
+        [
+          "/f1/global-business/",
+          20770
+        ],
+        [
+          "/fonts/space-grotesk.woff2",
+          22288
+        ],
+        [
+          "/_astro/BaseLayout.CVLCw2zA.css",
+          23964
+        ],
+        [
+          "/fonts/outfit.woff2",
+          32292
+        ],
+        [
+          "/_astro/ArticlePage.C0nihlFi.css",
+          4117
+        ],
+        [
+          "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DoHMSfeN.js",
+          4512
+        ],
+        [
+          "/field/fibre.png",
+          13502
+        ],
+        [
+          "/field/huangshan-contours.svg",
+          16701
+        ],
+        [
+          "/fonts/plex-mono.woff2",
+          14904
+        ],
+        [
+          "/fonts/bridge-sc.woff2",
+          8432
+        ],
+        [
+          "/favicon.svg",
+          309
+        ]
+      ]
+    },
+    {
+      "url": "/zh/f1/technical-boundaries/",
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "requests": 11,
+      "bodyKiB": 388,
+      "shifts": 0,
+      "resources": [
+        [
+          "/zh/f1/technical-boundaries/",
+          19681
+        ],
+        [
+          "/fonts/space-grotesk.woff2",
+          22288
+        ],
+        [
+          "/fonts/outfit.woff2",
+          32292
+        ],
+        [
+          "/_astro/BaseLayout.CVLCw2zA.css",
+          23964
+        ],
+        [
+          "/_astro/ArticlePage.C0nihlFi.css",
+          4117
+        ],
+        [
+          "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DoHMSfeN.js",
+          4512
+        ],
+        [
+          "/field/fibre.png",
+          13502
+        ],
+        [
+          "/field/huangshan-contours.svg",
+          16701
+        ],
+        [
+          "/fonts/plex-mono.woff2",
+          14904
+        ],
+        [
+          "/fonts/sans-sc.woff2",
+          244944
+        ],
+        [
+          "/favicon.svg",
+          309
+        ]
+      ]
+    },
+    {
+      "url": "/f1/technical-boundaries/",
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "requests": 11,
+      "bodyKiB": 157,
+      "shifts": 0,
+      "resources": [
+        [
+          "/f1/technical-boundaries/",
+          19375
+        ],
+        [
+          "/fonts/space-grotesk.woff2",
+          22288
+        ],
+        [
+          "/fonts/outfit.woff2",
+          32292
+        ],
+        [
+          "/_astro/BaseLayout.CVLCw2zA.css",
+          23964
+        ],
+        [
+          "/_astro/ArticlePage.C0nihlFi.css",
+          4117
+        ],
+        [
+          "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DoHMSfeN.js",
+          4512
+        ],
+        [
+          "/field/fibre.png",
+          13502
+        ],
+        [
+          "/field/huangshan-contours.svg",
+          16701
+        ],
+        [
+          "/fonts/plex-mono.woff2",
+          14904
+        ],
+        [
+          "/fonts/bridge-sc.woff2",
+          8432
+        ],
+        [
+          "/favicon.svg",
+          309
+        ]
+      ]
+    },
+    {
+      "url": "/zh/projects/aigc-pov/",
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "requests": 11,
+      "bodyKiB": 790,
+      "shifts": 0,
+      "resources": [
+        [
+          "/zh/projects/aigc-pov/",
+          24552
+        ],
+        [
+          "/fonts/space-grotesk.woff2",
+          22288
+        ],
+        [
+          "/_astro/BaseLayout.CVLCw2zA.css",
+          23964
+        ],
+        [
+          "/fonts/outfit.woff2",
+          32292
+        ],
+        [
+          "/_astro/ProjectPage.AmBYWoOE.css",
+          31459
+        ],
+        [
+          "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DoHMSfeN.js",
+          4512
+        ],
+        [
+          "/images/aigc-pov.webp",
+          392632
+        ],
+        [
+          "/field/huangshan-contours.svg",
+          16701
+        ],
+        [
+          "/fonts/plex-mono.woff2",
+          14904
+        ],
+        [
+          "/fonts/sans-sc.woff2",
+          244944
+        ],
+        [
+          "/favicon.svg",
+          309
+        ]
+      ]
+    },
+    {
+      "url": "/projects/aigc-pov/",
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "requests": 11,
+      "bodyKiB": 559,
+      "shifts": 0,
+      "resources": [
+        [
+          "/projects/aigc-pov/",
+          24823
+        ],
+        [
+          "/fonts/space-grotesk.woff2",
+          22288
+        ],
+        [
+          "/fonts/outfit.woff2",
+          32292
+        ],
+        [
+          "/_astro/BaseLayout.CVLCw2zA.css",
+          23964
+        ],
+        [
+          "/_astro/ProjectPage.AmBYWoOE.css",
+          31459
+        ],
+        [
+          "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DoHMSfeN.js",
+          4512
+        ],
+        [
+          "/images/aigc-pov.webp",
+          392632
+        ],
+        [
+          "/field/huangshan-contours.svg",
+          16701
+        ],
+        [
+          "/fonts/plex-mono.woff2",
+          14904
+        ],
+        [
+          "/fonts/bridge-sc.woff2",
+          8432
+        ],
+        [
+          "/favicon.svg",
+          309
+        ]
+      ]
+    },
+    {
+      "url": "/zh/pet/",
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "requests": 12,
+      "bodyKiB": 454,
+      "shifts": 0,
+      "resources": [
+        [
+          "/zh/pet/",
+          18518
+        ],
+        [
+          "/fonts/space-grotesk.woff2",
+          22288
+        ],
+        [
+          "/fonts/outfit.woff2",
+          32292
+        ],
+        [
+          "/_astro/BaseLayout.CVLCw2zA.css",
+          23964
+        ],
+        [
+          "/_astro/PetDemoPage.B4GQHfFG.css",
+          5081
+        ],
+        [
+          "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DoHMSfeN.js",
+          4512
+        ],
+        [
+          "/field/wuling-contours.svg",
+          23149
+        ],
+        [
+          "/images/chen-qianyu-avatar.webp",
+          57820
+        ],
+        [
+          "/field/huangshan-contours.svg",
+          16701
+        ],
+        [
+          "/fonts/plex-mono.woff2",
+          14904
+        ],
+        [
+          "/fonts/sans-sc.woff2",
+          244944
+        ],
+        [
+          "/favicon.svg",
+          309
+        ]
+      ]
+    },
+    {
+      "url": "/pet/",
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "requests": 12,
+      "bodyKiB": 222,
+      "shifts": 0,
+      "resources": [
+        [
+          "/pet/",
+          18386
+        ],
+        [
+          "/fonts/space-grotesk.woff2",
+          22288
+        ],
+        [
+          "/_astro/BaseLayout.CVLCw2zA.css",
+          23964
+        ],
+        [
+          "/fonts/outfit.woff2",
+          32292
+        ],
+        [
+          "/_astro/PetDemoPage.B4GQHfFG.css",
+          5081
+        ],
+        [
+          "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DoHMSfeN.js",
+          4512
+        ],
+        [
+          "/field/wuling-contours.svg",
+          23149
+        ],
+        [
+          "/images/chen-qianyu-avatar.webp",
+          57820
+        ],
+        [
+          "/field/huangshan-contours.svg",
+          16701
+        ],
+        [
+          "/fonts/plex-mono.woff2",
+          14904
+        ],
+        [
+          "/fonts/bridge-sc.woff2",
+          8432
+        ],
+        [
+          "/favicon.svg",
+          309
+        ]
+      ]
+    },
+    {
+      "url": "/zh/about/",
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "requests": 12,
+      "bodyKiB": 475,
+      "shifts": 0,
+      "resources": [
+        [
+          "/zh/about/",
+          14017
+        ],
+        [
+          "/fonts/space-grotesk.woff2",
+          22288
+        ],
+        [
+          "/fonts/outfit.woff2",
+          32292
+        ],
+        [
+          "/_astro/AboutPage.Cnt8TJ6S.css",
+          6011
+        ],
+        [
+          "/_astro/BaseLayout.CVLCw2zA.css",
+          23964
+        ],
+        [
+          "/images/vienna-hero-960.webp",
+          55470
+        ],
+        [
+          "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DoHMSfeN.js",
+          4512
+        ],
+        [
+          "/field/huangshan-contours.svg",
+          16701
+        ],
+        [
+          "/fonts/plex-mono.woff2",
+          14904
+        ],
+        [
+          "/fonts/sans-sc.woff2",
+          244944
+        ],
+        [
+          "/images/lund-presentation-960.webp",
+          50686
+        ],
+        [
+          "/favicon.svg",
+          309
+        ]
+      ]
+    },
+    {
+      "url": "/about/",
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "requests": 12,
+      "bodyKiB": 244,
+      "shifts": 0,
+      "resources": [
+        [
+          "/about/",
+          14299
+        ],
+        [
+          "/fonts/space-grotesk.woff2",
+          22288
+        ],
+        [
+          "/fonts/outfit.woff2",
+          32292
+        ],
+        [
+          "/_astro/AboutPage.Cnt8TJ6S.css",
+          6011
+        ],
+        [
+          "/_astro/BaseLayout.CVLCw2zA.css",
+          23964
+        ],
+        [
+          "/images/vienna-hero-960.webp",
+          55470
+        ],
+        [
+          "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DoHMSfeN.js",
+          4512
+        ],
+        [
+          "/field/huangshan-contours.svg",
+          16701
+        ],
+        [
+          "/fonts/plex-mono.woff2",
+          14904
+        ],
+        [
+          "/fonts/bridge-sc.woff2",
+          8432
+        ],
+        [
+          "/images/lund-presentation-960.webp",
+          50686
+        ],
+        [
+          "/favicon.svg",
+          309
+        ]
+      ]
+    },
+    {
+      "url": "/zh/map/",
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "requests": 9,
+      "bodyKiB": 372,
+      "shifts": 0,
+      "resources": [
+        [
+          "/zh/map/",
+          20761
+        ],
+        [
+          "/fonts/space-grotesk.woff2",
+          22288
+        ],
+        [
+          "/fonts/outfit.woff2",
+          32292
+        ],
+        [
+          "/_astro/BaseLayout.CVLCw2zA.css",
+          23964
+        ],
+        [
+          "/field/huangshan-contours.svg",
+          16701
+        ],
+        [
+          "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DoHMSfeN.js",
+          4512
+        ],
+        [
+          "/fonts/plex-mono.woff2",
+          14904
+        ],
+        [
+          "/fonts/sans-sc.woff2",
+          244944
+        ],
+        [
+          "/favicon.svg",
+          309
+        ]
+      ]
+    },
+    {
+      "url": "/map/",
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "requests": 9,
+      "bodyKiB": 140,
+      "shifts": 0,
+      "resources": [
+        [
+          "/map/",
+          19753
+        ],
+        [
+          "/fonts/space-grotesk.woff2",
+          22288
+        ],
+        [
+          "/fonts/outfit.woff2",
+          32292
+        ],
+        [
+          "/_astro/BaseLayout.CVLCw2zA.css",
+          23964
+        ],
+        [
+          "/field/huangshan-contours.svg",
+          16701
+        ],
+        [
+          "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DoHMSfeN.js",
+          4512
+        ],
+        [
+          "/fonts/plex-mono.woff2",
+          14904
+        ],
+        [
+          "/fonts/bridge-sc.woff2",
+          8432
+        ],
+        [
+          "/favicon.svg",
+          309
+        ]
+      ]
+    },
+    {
+      "url": "/404.html",
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "requests": 12,
+      "bodyKiB": 276,
+      "shifts": 0.0017,
+      "resources": [
+        [
+          "/404.html",
+          12441
+        ],
+        [
+          "/fonts/space-grotesk.woff2",
+          22288
+        ],
+        [
+          "/_astro/BaseLayout.CVLCw2zA.css",
+          23964
+        ],
+        [
+          "/fonts/outfit.woff2",
+          32292
+        ],
+        [
+          "/flight/wuling-sm.webp",
+          86256
+        ],
+        [
+          "/flight/lost-sm.webp",
+          42266
+        ],
+        [
+          "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DoHMSfeN.js",
+          4512
+        ],
+        [
+          "/field/huangshan-contours.svg",
+          16701
+        ],
+        [
+          "/fonts/protest-strike.woff2",
+          18072
+        ],
+        [
+          "/fonts/plex-mono.woff2",
+          14904
+        ],
+        [
+          "/fonts/bridge-sc.woff2",
+          8432
+        ],
+        [
+          "/favicon.svg",
+          309
+        ]
+      ]
+    },
+    {
+      "url": "/zh/",
+      "width": 390,
+      "height": 844,
+      "dpr": 3,
+      "requests": 21,
+      "bodyKiB": 1055,
+      "shifts": 0,
+      "resources": [
+        [
+          "/zh/",
+          30688
+        ],
+        [
+          "/fonts/protest-strike.woff2",
+          18072
+        ],
+        [
+          "/fonts/space-grotesk.woff2",
+          22288
+        ],
+        [
+          "/fonts/outfit.woff2",
+          32292
+        ],
+        [
+          "/_astro/BaseLayout.CVLCw2zA.css",
+          23964
+        ],
+        [
+          "/_astro/HomePage.063cRhR8.css",
+          13190
+        ],
+        [
+          "/flight/huangshan.webp",
+          165950
+        ],
+        [
+          "/flight/topo.webp",
+          148944
+        ],
+        [
+          "/flight/huangshan-tile.webp",
+          6304
+        ],
+        [
+          "/flight/wuling-tile.webp",
+          8730
+        ],
+        [
+          "/flight/huashan-tile.webp",
+          7364
+        ],
+        [
+          "/_astro/AtlasHero.astro_astro_type_script_index_0_lang.QgFjOU5_.js",
+          6162
+        ],
+        [
+          "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DoHMSfeN.js",
+          4512
+        ],
+        [
+          "/field/huangshan-contours.svg",
+          16701
+        ],
+        [
+          "/fonts/plex-mono.woff2",
+          14904
+        ],
+        [
+          "/fonts/sans-sc.woff2",
+          244944
+        ],
+        [
+          "/field/tb2.webp",
+          57000
+        ],
+        [
+          "/field/fomo.webp",
+          44398
+        ],
+        [
+          "/images/f1-notes-1800.webp",
+          112680
+        ],
+        [
+          "/field/geo.webp",
+          100414
+        ],
+        [
+          "/favicon.svg",
+          309
+        ]
+      ]
+    },
+    {
+      "url": "/",
+      "width": 390,
+      "height": 844,
+      "dpr": 3,
+      "requests": 21,
+      "bodyKiB": 824,
+      "shifts": 0,
+      "resources": [
+        [
+          "/",
+          30878
+        ],
+        [
+          "/fonts/protest-strike.woff2",
+          18072
+        ],
+        [
+          "/fonts/space-grotesk.woff2",
+          22288
+        ],
+        [
+          "/_astro/BaseLayout.CVLCw2zA.css",
+          23964
+        ],
+        [
+          "/_astro/HomePage.063cRhR8.css",
+          13190
+        ],
+        [
+          "/fonts/outfit.woff2",
+          32292
+        ],
+        [
+          "/flight/huangshan.webp",
+          165950
+        ],
+        [
+          "/flight/topo.webp",
+          148944
+        ],
+        [
+          "/flight/huangshan-tile.webp",
+          6304
+        ],
+        [
+          "/_astro/AtlasHero.astro_astro_type_script_index_0_lang.QgFjOU5_.js",
+          6162
+        ],
+        [
+          "/flight/wuling-tile.webp",
+          8730
+        ],
+        [
+          "/flight/huashan-tile.webp",
+          7364
+        ],
+        [
+          "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DoHMSfeN.js",
+          4512
+        ],
+        [
+          "/field/huangshan-contours.svg",
+          16701
+        ],
+        [
+          "/fonts/plex-mono.woff2",
+          14904
+        ],
+        [
+          "/fonts/bridge-sc.woff2",
+          8432
+        ],
+        [
+          "/field/tb2.webp",
+          57000
+        ],
+        [
+          "/field/geo.webp",
+          100414
+        ],
+        [
+          "/field/fomo.webp",
+          44398
+        ],
+        [
+          "/images/f1-notes-1800.webp",
+          112680
+        ],
+        [
+          "/favicon.svg",
+          309
+        ]
+      ]
+    },
+    {
+      "url": "/zh/work/",
+      "width": 390,
+      "height": 844,
+      "dpr": 3,
+      "requests": 10,
+      "bodyKiB": 402,
+      "shifts": 0.0002,
+      "resources": [
+        [
+          "/zh/work/",
+          33178
+        ],
+        [
+          "/fonts/space-grotesk.woff2",
+          22288
+        ],
+        [
+          "/fonts/outfit.woff2",
+          32292
+        ],
+        [
+          "/_astro/BaseLayout.CVLCw2zA.css",
+          23964
+        ],
+        [
+          "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DoHMSfeN.js",
+          4512
+        ],
+        [
+          "/field/huangshan-contours.svg",
+          16701
+        ],
+        [
+          "/fonts/plex-mono.woff2",
+          14904
+        ],
+        [
+          "/fonts/protest-strike.woff2",
+          18072
+        ],
+        [
+          "/fonts/sans-sc.woff2",
+          244944
+        ],
+        [
+          "/favicon.svg",
+          309
+        ]
+      ]
+    },
+    {
+      "url": "/work/",
+      "width": 390,
+      "height": 844,
+      "dpr": 3,
+      "requests": 10,
+      "bodyKiB": 171,
+      "shifts": 0.0002,
+      "resources": [
+        [
+          "/work/",
+          33165
+        ],
+        [
+          "/fonts/space-grotesk.woff2",
+          22288
+        ],
+        [
+          "/fonts/outfit.woff2",
+          32292
+        ],
+        [
+          "/_astro/BaseLayout.CVLCw2zA.css",
+          23964
+        ],
+        [
+          "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DoHMSfeN.js",
+          4512
+        ],
+        [
+          "/field/huangshan-contours.svg",
+          16701
+        ],
+        [
+          "/fonts/plex-mono.woff2",
+          14904
+        ],
+        [
+          "/fonts/protest-strike.woff2",
+          18072
+        ],
+        [
+          "/fonts/bridge-sc.woff2",
+          8432
+        ],
+        [
+          "/favicon.svg",
+          309
+        ]
+      ]
+    },
+    {
+      "url": "/zh/projects/tb2-diagnostics/",
+      "width": 390,
+      "height": 844,
+      "dpr": 3,
+      "requests": 10,
+      "bodyKiB": 412,
+      "shifts": 0,
+      "resources": [
+        [
+          "/zh/projects/tb2-diagnostics/",
+          30257
+        ],
+        [
+          "/fonts/space-grotesk.woff2",
+          22288
+        ],
+        [
+          "/_astro/BaseLayout.CVLCw2zA.css",
+          23964
+        ],
+        [
+          "/fonts/outfit.woff2",
+          32292
+        ],
+        [
+          "/_astro/ProjectPage.AmBYWoOE.css",
+          31459
+        ],
+        [
+          "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DoHMSfeN.js",
+          4512
+        ],
+        [
+          "/field/huangshan-contours.svg",
+          16701
+        ],
+        [
+          "/fonts/plex-mono.woff2",
+          14904
+        ],
+        [
+          "/fonts/sans-sc.woff2",
+          244944
+        ],
+        [
+          "/favicon.svg",
+          309
+        ]
+      ]
+    },
+    {
+      "url": "/projects/tb2-diagnostics/",
+      "width": 390,
+      "height": 844,
+      "dpr": 3,
+      "requests": 10,
+      "bodyKiB": 181,
+      "shifts": 0,
+      "resources": [
+        [
+          "/projects/tb2-diagnostics/",
+          30576
+        ],
+        [
+          "/fonts/space-grotesk.woff2",
+          22288
+        ],
+        [
+          "/fonts/outfit.woff2",
+          32292
+        ],
+        [
+          "/_astro/BaseLayout.CVLCw2zA.css",
+          23964
+        ],
+        [
+          "/_astro/ProjectPage.AmBYWoOE.css",
+          31459
+        ],
+        [
+          "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DoHMSfeN.js",
+          4512
+        ],
+        [
+          "/fonts/plex-mono.woff2",
+          14904
+        ],
+        [
+          "/field/huangshan-contours.svg",
+          16701
+        ],
+        [
+          "/fonts/bridge-sc.woff2",
+          8432
+        ],
+        [
+          "/favicon.svg",
+          309
+        ]
+      ]
+    },
+    {
+      "url": "/zh/projects/fomo-firewall/",
+      "width": 390,
+      "height": 844,
+      "dpr": 3,
+      "requests": 12,
+      "bodyKiB": 558,
+      "shifts": 0,
+      "resources": [
+        [
+          "/zh/projects/fomo-firewall/",
+          33670
+        ],
+        [
+          "/fonts/space-grotesk.woff2",
+          22288
+        ],
+        [
+          "/fonts/outfit.woff2",
+          32292
+        ],
+        [
+          "/_astro/BaseLayout.CVLCw2zA.css",
+          23964
+        ],
+        [
+          "/_astro/ProjectPage.AmBYWoOE.css",
+          31459
+        ],
+        [
+          "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DoHMSfeN.js",
+          4512
+        ],
+        [
+          "/field/huangshan-contours.svg",
+          16701
+        ],
+        [
+          "/fonts/plex-mono.woff2",
+          14904
+        ],
+        [
+          "/fonts/sans-sc.woff2",
+          244944
+        ],
+        [
+          "/images/fomo-digest.webp",
+          86260
+        ],
+        [
+          "/images/fomo-session.webp",
+          60120
+        ],
+        [
+          "/favicon.svg",
+          309
+        ]
+      ]
+    },
+    {
+      "url": "/projects/fomo-firewall/",
+      "width": 390,
+      "height": 844,
+      "dpr": 3,
+      "requests": 12,
+      "bodyKiB": 327,
+      "shifts": 0,
+      "resources": [
+        [
+          "/projects/fomo-firewall/",
+          33881
+        ],
+        [
+          "/fonts/space-grotesk.woff2",
+          22288
+        ],
+        [
+          "/fonts/outfit.woff2",
+          32292
+        ],
+        [
+          "/_astro/BaseLayout.CVLCw2zA.css",
+          23964
+        ],
+        [
+          "/_astro/ProjectPage.AmBYWoOE.css",
+          31459
+        ],
+        [
+          "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DoHMSfeN.js",
+          4512
+        ],
+        [
+          "/field/huangshan-contours.svg",
+          16701
+        ],
+        [
+          "/fonts/plex-mono.woff2",
+          14904
+        ],
+        [
+          "/fonts/bridge-sc.woff2",
+          8432
+        ],
+        [
+          "/images/fomo-digest.webp",
+          86260
+        ],
+        [
+          "/images/fomo-session.webp",
+          60120
+        ],
+        [
+          "/favicon.svg",
+          309
+        ]
+      ]
+    },
+    {
+      "url": "/zh/projects/geoagent/",
+      "width": 390,
+      "height": 844,
+      "dpr": 3,
+      "requests": 11,
+      "bodyKiB": 426,
+      "shifts": 0,
+      "resources": [
+        [
+          "/zh/projects/geoagent/",
+          26423
+        ],
+        [
+          "/fonts/space-grotesk.woff2",
+          22288
+        ],
+        [
+          "/_astro/BaseLayout.CVLCw2zA.css",
+          23964
+        ],
+        [
+          "/fonts/outfit.woff2",
+          32292
+        ],
+        [
+          "/_astro/ProjectPage.AmBYWoOE.css",
+          31459
+        ],
+        [
+          "/field/huangshan-contours.svg",
+          16701
+        ],
+        [
+          "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DoHMSfeN.js",
+          4512
+        ],
+        [
+          "/fonts/plex-mono.woff2",
+          14904
+        ],
+        [
+          "/fonts/sans-sc.woff2",
+          244944
+        ],
+        [
+          "/fonts/protest-strike.woff2",
+          18072
+        ],
+        [
+          "/favicon.svg",
+          309
+        ]
+      ]
+    },
+    {
+      "url": "/projects/geoagent/",
+      "width": 390,
+      "height": 844,
+      "dpr": 3,
+      "requests": 11,
+      "bodyKiB": 195,
+      "shifts": 0.0001,
+      "resources": [
+        [
+          "/projects/geoagent/",
+          26729
+        ],
+        [
+          "/fonts/space-grotesk.woff2",
+          22288
+        ],
+        [
+          "/fonts/outfit.woff2",
+          32292
+        ],
+        [
+          "/_astro/BaseLayout.CVLCw2zA.css",
+          23964
+        ],
+        [
+          "/_astro/ProjectPage.AmBYWoOE.css",
+          31459
+        ],
+        [
+          "/field/huangshan-contours.svg",
+          16701
+        ],
+        [
+          "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DoHMSfeN.js",
+          4512
+        ],
+        [
+          "/fonts/plex-mono.woff2",
+          14904
+        ],
+        [
+          "/fonts/bridge-sc.woff2",
+          8432
+        ],
+        [
+          "/fonts/protest-strike.woff2",
+          18072
+        ],
+        [
+          "/favicon.svg",
+          309
+        ]
+      ]
+    },
+    {
+      "url": "/zh/terrain/",
+      "width": 390,
+      "height": 844,
+      "dpr": 3,
+      "requests": 15,
+      "bodyKiB": 800,
+      "shifts": 0.0003,
+      "resources": [
+        [
+          "/zh/terrain/",
+          29536
+        ],
+        [
+          "/fonts/space-grotesk.woff2",
+          22288
+        ],
+        [
+          "/fonts/outfit.woff2",
+          32292
+        ],
+        [
+          "/_astro/BaseLayout.CVLCw2zA.css",
+          23964
+        ],
+        [
+          "/_astro/TerrainPage.5yPgKG3Q.css",
+          9092
+        ],
+        [
+          "/field/poster.webp",
+          173708
+        ],
+        [
+          "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DoHMSfeN.js",
+          4512
+        ],
+        [
+          "/field/huangshan-contours.svg",
+          16701
+        ],
+        [
+          "/fonts/plex-mono.woff2",
+          14904
+        ],
+        [
+          "/fonts/sans-sc.woff2",
+          244944
+        ],
+        [
+          "/flight/huangshan-shade.webp",
+          39144
+        ],
+        [
+          "/flight/huangshan-sm.webp",
+          51128
+        ],
+        [
+          "/flight/wuling-shade.webp",
+          70286
+        ],
+        [
+          "/flight/wuling-sm.webp",
+          86256
+        ],
+        [
+          "/favicon.svg",
+          309
+        ]
+      ]
+    },
+    {
+      "url": "/terrain/",
+      "width": 390,
+      "height": 844,
+      "dpr": 3,
+      "requests": 15,
+      "bodyKiB": 569,
+      "shifts": 0.0004,
+      "resources": [
+        [
+          "/terrain/",
+          29878
+        ],
+        [
+          "/fonts/space-grotesk.woff2",
+          22288
+        ],
+        [
+          "/fonts/outfit.woff2",
+          32292
+        ],
+        [
+          "/_astro/BaseLayout.CVLCw2zA.css",
+          23964
+        ],
+        [
+          "/_astro/TerrainPage.5yPgKG3Q.css",
+          9092
+        ],
+        [
+          "/field/poster.webp",
+          173708
+        ],
+        [
+          "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DoHMSfeN.js",
+          4512
+        ],
+        [
+          "/field/huangshan-contours.svg",
+          16701
+        ],
+        [
+          "/fonts/plex-mono.woff2",
+          14904
+        ],
+        [
+          "/fonts/bridge-sc.woff2",
+          8432
+        ],
+        [
+          "/flight/huangshan-shade.webp",
+          39144
+        ],
+        [
+          "/flight/huangshan-sm.webp",
+          51128
+        ],
+        [
+          "/flight/wuling-shade.webp",
+          70286
+        ],
+        [
+          "/flight/wuling-sm.webp",
+          86256
+        ],
+        [
+          "/favicon.svg",
+          309
+        ]
+      ]
+    },
+    {
+      "url": "/zh/hobbies/",
+      "width": 390,
+      "height": 844,
+      "dpr": 3,
+      "requests": 13,
+      "bodyKiB": 948,
+      "shifts": 0,
+      "resources": [
+        [
+          "/zh/hobbies/",
+          24457
+        ],
+        [
+          "/fonts/space-grotesk.woff2",
+          22288
+        ],
+        [
+          "/fonts/outfit.woff2",
+          32292
+        ],
+        [
+          "/_astro/BaseLayout.CVLCw2zA.css",
+          23964
+        ],
+        [
+          "/images/f1-notes-1800.webp",
+          112680
+        ],
+        [
+          "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DoHMSfeN.js",
+          4512
+        ],
+        [
+          "/field/huangshan-contours.svg",
+          16701
+        ],
+        [
+          "/fonts/plex-mono.woff2",
+          14904
+        ],
+        [
+          "/fonts/sans-sc.woff2",
+          244944
+        ],
+        [
+          "/field/wuling-contours.svg",
+          23149
+        ],
+        [
+          "/images/chen-qianyu-avatar.webp",
+          57820
+        ],
+        [
+          "/images/aigc-pov.webp",
+          392632
+        ],
+        [
+          "/favicon.svg",
+          309
+        ]
+      ]
+    },
+    {
+      "url": "/hobbies/",
+      "width": 390,
+      "height": 844,
+      "dpr": 3,
+      "requests": 13,
+      "bodyKiB": 716,
+      "shifts": 0,
+      "resources": [
+        [
+          "/hobbies/",
+          23969
+        ],
+        [
+          "/fonts/space-grotesk.woff2",
+          22288
+        ],
+        [
+          "/fonts/outfit.woff2",
+          32292
+        ],
+        [
+          "/_astro/BaseLayout.CVLCw2zA.css",
+          23964
+        ],
+        [
+          "/images/f1-notes-1800.webp",
+          112680
+        ],
+        [
+          "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DoHMSfeN.js",
+          4512
+        ],
+        [
+          "/field/huangshan-contours.svg",
+          16701
+        ],
+        [
+          "/fonts/plex-mono.woff2",
+          14904
+        ],
+        [
+          "/fonts/bridge-sc.woff2",
+          8432
+        ],
+        [
+          "/field/wuling-contours.svg",
+          23149
+        ],
+        [
+          "/images/chen-qianyu-avatar.webp",
+          57820
+        ],
+        [
+          "/images/aigc-pov.webp",
+          392632
+        ],
+        [
+          "/favicon.svg",
+          309
+        ]
+      ]
+    },
+    {
+      "url": "/zh/f1/",
+      "width": 390,
+      "height": 844,
+      "dpr": 3,
+      "requests": 12,
+      "bodyKiB": 511,
+      "shifts": 0.0007,
+      "resources": [
+        [
+          "/zh/f1/",
+          17254
+        ],
+        [
+          "/fonts/space-grotesk.woff2",
+          22288
+        ],
+        [
+          "/fonts/outfit.woff2",
+          32292
+        ],
+        [
+          "/_astro/BaseLayout.CVLCw2zA.css",
+          23964
+        ],
+        [
+          "/_astro/F1Page.BmGGrJfy.css",
+          4408
+        ],
+        [
+          "/flight/helmet.webp",
+          123660
+        ],
+        [
+          "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DoHMSfeN.js",
+          4512
+        ],
+        [
+          "/field/huangshan-contours.svg",
+          16701
+        ],
+        [
+          "/fonts/plex-mono.woff2",
+          14904
+        ],
+        [
+          "/fonts/protest-strike.woff2",
+          18072
+        ],
+        [
+          "/fonts/sans-sc.woff2",
+          244944
+        ],
+        [
+          "/favicon.svg",
+          309
+        ]
+      ]
+    },
+    {
+      "url": "/f1/",
+      "width": 390,
+      "height": 844,
+      "dpr": 3,
+      "requests": 12,
+      "bodyKiB": 280,
+      "shifts": 0,
+      "resources": [
+        [
+          "/f1/",
+          16795
+        ],
+        [
+          "/fonts/space-grotesk.woff2",
+          22288
+        ],
+        [
+          "/fonts/outfit.woff2",
+          32292
+        ],
+        [
+          "/_astro/BaseLayout.CVLCw2zA.css",
+          23964
+        ],
+        [
+          "/_astro/F1Page.BmGGrJfy.css",
+          4408
+        ],
+        [
+          "/flight/helmet.webp",
+          123660
+        ],
+        [
+          "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DoHMSfeN.js",
+          4512
+        ],
+        [
+          "/field/huangshan-contours.svg",
+          16701
+        ],
+        [
+          "/fonts/plex-mono.woff2",
+          14904
+        ],
+        [
+          "/fonts/protest-strike.woff2",
+          18072
+        ],
+        [
+          "/fonts/bridge-sc.woff2",
+          8432
+        ],
+        [
+          "/favicon.svg",
+          309
+        ]
+      ]
+    },
+    {
+      "url": "/zh/f1/sporting-fairness/",
+      "width": 390,
+      "height": 844,
+      "dpr": 3,
+      "requests": 11,
+      "bodyKiB": 385,
+      "shifts": 0,
+      "resources": [
+        [
+          "/zh/f1/sporting-fairness/",
+          17068
+        ],
+        [
+          "/fonts/space-grotesk.woff2",
+          22288
+        ],
+        [
+          "/_astro/BaseLayout.CVLCw2zA.css",
+          23964
+        ],
+        [
+          "/_astro/ArticlePage.C0nihlFi.css",
+          4117
+        ],
+        [
+          "/fonts/outfit.woff2",
+          32292
+        ],
+        [
+          "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DoHMSfeN.js",
+          4512
+        ],
+        [
+          "/field/fibre.png",
+          13502
+        ],
+        [
+          "/field/huangshan-contours.svg",
+          16701
+        ],
+        [
+          "/fonts/plex-mono.woff2",
+          14904
+        ],
+        [
+          "/fonts/sans-sc.woff2",
+          244944
+        ],
+        [
+          "/favicon.svg",
+          309
+        ]
+      ]
+    },
+    {
+      "url": "/f1/sporting-fairness/",
+      "width": 390,
+      "height": 844,
+      "dpr": 3,
+      "requests": 11,
+      "bodyKiB": 154,
+      "shifts": 0,
+      "resources": [
+        [
+          "/f1/sporting-fairness/",
+          16577
+        ],
+        [
+          "/fonts/space-grotesk.woff2",
+          22288
+        ],
+        [
+          "/_astro/ArticlePage.C0nihlFi.css",
+          4117
+        ],
+        [
+          "/_astro/BaseLayout.CVLCw2zA.css",
+          23964
+        ],
+        [
+          "/fonts/outfit.woff2",
+          32292
+        ],
+        [
+          "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DoHMSfeN.js",
+          4512
+        ],
+        [
+          "/field/fibre.png",
+          13502
+        ],
+        [
+          "/field/huangshan-contours.svg",
+          16701
+        ],
+        [
+          "/fonts/plex-mono.woff2",
+          14904
+        ],
+        [
+          "/fonts/bridge-sc.woff2",
+          8432
+        ],
+        [
+          "/favicon.svg",
+          309
+        ]
+      ]
+    },
+    {
+      "url": "/zh/f1/global-business/",
+      "width": 390,
+      "height": 844,
+      "dpr": 3,
+      "requests": 11,
+      "bodyKiB": 389,
+      "shifts": 0,
+      "resources": [
+        [
+          "/zh/f1/global-business/",
+          21101
+        ],
+        [
+          "/fonts/space-grotesk.woff2",
+          22288
+        ],
+        [
+          "/fonts/outfit.woff2",
+          32292
+        ],
+        [
+          "/_astro/ArticlePage.C0nihlFi.css",
+          4117
+        ],
+        [
+          "/_astro/BaseLayout.CVLCw2zA.css",
+          23964
+        ],
+        [
+          "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DoHMSfeN.js",
+          4512
+        ],
+        [
+          "/field/fibre.png",
+          13502
+        ],
+        [
+          "/field/huangshan-contours.svg",
+          16701
+        ],
+        [
+          "/fonts/plex-mono.woff2",
+          14904
+        ],
+        [
+          "/fonts/sans-sc.woff2",
+          244944
+        ],
+        [
+          "/favicon.svg",
+          309
+        ]
+      ]
+    },
+    {
+      "url": "/f1/global-business/",
+      "width": 390,
+      "height": 844,
+      "dpr": 3,
+      "requests": 11,
+      "bodyKiB": 158,
+      "shifts": 0,
+      "resources": [
+        [
+          "/f1/global-business/",
+          20770
+        ],
+        [
+          "/fonts/space-grotesk.woff2",
+          22288
+        ],
+        [
+          "/fonts/outfit.woff2",
+          32292
+        ],
+        [
+          "/_astro/BaseLayout.CVLCw2zA.css",
+          23964
+        ],
+        [
+          "/_astro/ArticlePage.C0nihlFi.css",
+          4117
+        ],
+        [
+          "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DoHMSfeN.js",
+          4512
+        ],
+        [
+          "/field/fibre.png",
+          13502
+        ],
+        [
+          "/field/huangshan-contours.svg",
+          16701
+        ],
+        [
+          "/fonts/plex-mono.woff2",
+          14904
+        ],
+        [
+          "/fonts/bridge-sc.woff2",
+          8432
+        ],
+        [
+          "/favicon.svg",
+          309
+        ]
+      ]
+    },
+    {
+      "url": "/zh/f1/technical-boundaries/",
+      "width": 390,
+      "height": 844,
+      "dpr": 3,
+      "requests": 11,
+      "bodyKiB": 388,
+      "shifts": 0,
+      "resources": [
+        [
+          "/zh/f1/technical-boundaries/",
+          19681
+        ],
+        [
+          "/fonts/space-grotesk.woff2",
+          22288
+        ],
+        [
+          "/_astro/BaseLayout.CVLCw2zA.css",
+          23964
+        ],
+        [
+          "/_astro/ArticlePage.C0nihlFi.css",
+          4117
+        ],
+        [
+          "/fonts/outfit.woff2",
+          32292
+        ],
+        [
+          "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DoHMSfeN.js",
+          4512
+        ],
+        [
+          "/field/fibre.png",
+          13502
+        ],
+        [
+          "/field/huangshan-contours.svg",
+          16701
+        ],
+        [
+          "/fonts/plex-mono.woff2",
+          14904
+        ],
+        [
+          "/fonts/sans-sc.woff2",
+          244944
+        ],
+        [
+          "/favicon.svg",
+          309
+        ]
+      ]
+    },
+    {
+      "url": "/f1/technical-boundaries/",
+      "width": 390,
+      "height": 844,
+      "dpr": 3,
+      "requests": 11,
+      "bodyKiB": 157,
+      "shifts": 0,
+      "resources": [
+        [
+          "/f1/technical-boundaries/",
+          19375
+        ],
+        [
+          "/fonts/space-grotesk.woff2",
+          22288
+        ],
+        [
+          "/fonts/outfit.woff2",
+          32292
+        ],
+        [
+          "/_astro/BaseLayout.CVLCw2zA.css",
+          23964
+        ],
+        [
+          "/_astro/ArticlePage.C0nihlFi.css",
+          4117
+        ],
+        [
+          "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DoHMSfeN.js",
+          4512
+        ],
+        [
+          "/field/fibre.png",
+          13502
+        ],
+        [
+          "/field/huangshan-contours.svg",
+          16701
+        ],
+        [
+          "/fonts/plex-mono.woff2",
+          14904
+        ],
+        [
+          "/fonts/bridge-sc.woff2",
+          8432
+        ],
+        [
+          "/favicon.svg",
+          309
+        ]
+      ]
+    },
+    {
+      "url": "/zh/projects/aigc-pov/",
+      "width": 390,
+      "height": 844,
+      "dpr": 3,
+      "requests": 11,
+      "bodyKiB": 790,
+      "shifts": 0,
+      "resources": [
+        [
+          "/zh/projects/aigc-pov/",
+          24552
+        ],
+        [
+          "/fonts/space-grotesk.woff2",
+          22288
+        ],
+        [
+          "/fonts/outfit.woff2",
+          32292
+        ],
+        [
+          "/_astro/BaseLayout.CVLCw2zA.css",
+          23964
+        ],
+        [
+          "/_astro/ProjectPage.AmBYWoOE.css",
+          31459
+        ],
+        [
+          "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DoHMSfeN.js",
+          4512
+        ],
+        [
+          "/images/aigc-pov.webp",
+          392632
+        ],
+        [
+          "/field/huangshan-contours.svg",
+          16701
+        ],
+        [
+          "/fonts/plex-mono.woff2",
+          14904
+        ],
+        [
+          "/fonts/sans-sc.woff2",
+          244944
+        ],
+        [
+          "/favicon.svg",
+          309
+        ]
+      ]
+    },
+    {
+      "url": "/projects/aigc-pov/",
+      "width": 390,
+      "height": 844,
+      "dpr": 3,
+      "requests": 11,
+      "bodyKiB": 559,
+      "shifts": 0,
+      "resources": [
+        [
+          "/projects/aigc-pov/",
+          24823
+        ],
+        [
+          "/fonts/space-grotesk.woff2",
+          22288
+        ],
+        [
+          "/fonts/outfit.woff2",
+          32292
+        ],
+        [
+          "/_astro/BaseLayout.CVLCw2zA.css",
+          23964
+        ],
+        [
+          "/_astro/ProjectPage.AmBYWoOE.css",
+          31459
+        ],
+        [
+          "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DoHMSfeN.js",
+          4512
+        ],
+        [
+          "/images/aigc-pov.webp",
+          392632
+        ],
+        [
+          "/field/huangshan-contours.svg",
+          16701
+        ],
+        [
+          "/fonts/plex-mono.woff2",
+          14904
+        ],
+        [
+          "/fonts/bridge-sc.woff2",
+          8432
+        ],
+        [
+          "/favicon.svg",
+          309
+        ]
+      ]
+    },
+    {
+      "url": "/zh/pet/",
+      "width": 390,
+      "height": 844,
+      "dpr": 3,
+      "requests": 12,
+      "bodyKiB": 454,
+      "shifts": 0,
+      "resources": [
+        [
+          "/zh/pet/",
+          18518
+        ],
+        [
+          "/fonts/space-grotesk.woff2",
+          22288
+        ],
+        [
+          "/_astro/BaseLayout.CVLCw2zA.css",
+          23964
+        ],
+        [
+          "/fonts/outfit.woff2",
+          32292
+        ],
+        [
+          "/_astro/PetDemoPage.B4GQHfFG.css",
+          5081
+        ],
+        [
+          "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DoHMSfeN.js",
+          4512
+        ],
+        [
+          "/field/wuling-contours.svg",
+          23149
+        ],
+        [
+          "/images/chen-qianyu-avatar.webp",
+          57820
+        ],
+        [
+          "/field/huangshan-contours.svg",
+          16701
+        ],
+        [
+          "/fonts/plex-mono.woff2",
+          14904
+        ],
+        [
+          "/fonts/sans-sc.woff2",
+          244944
+        ],
+        [
+          "/favicon.svg",
+          309
+        ]
+      ]
+    },
+    {
+      "url": "/pet/",
+      "width": 390,
+      "height": 844,
+      "dpr": 3,
+      "requests": 12,
+      "bodyKiB": 222,
+      "shifts": 0,
+      "resources": [
+        [
+          "/pet/",
+          18386
+        ],
+        [
+          "/fonts/space-grotesk.woff2",
+          22288
+        ],
+        [
+          "/fonts/outfit.woff2",
+          32292
+        ],
+        [
+          "/_astro/BaseLayout.CVLCw2zA.css",
+          23964
+        ],
+        [
+          "/_astro/PetDemoPage.B4GQHfFG.css",
+          5081
+        ],
+        [
+          "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DoHMSfeN.js",
+          4512
+        ],
+        [
+          "/field/wuling-contours.svg",
+          23149
+        ],
+        [
+          "/images/chen-qianyu-avatar.webp",
+          57820
+        ],
+        [
+          "/field/huangshan-contours.svg",
+          16701
+        ],
+        [
+          "/fonts/plex-mono.woff2",
+          14904
+        ],
+        [
+          "/fonts/bridge-sc.woff2",
+          8432
+        ],
+        [
+          "/favicon.svg",
+          309
+        ]
+      ]
+    },
+    {
+      "url": "/zh/about/",
+      "width": 390,
+      "height": 844,
+      "dpr": 3,
+      "requests": 12,
+      "bodyKiB": 652,
+      "shifts": 0,
+      "resources": [
+        [
+          "/zh/about/",
+          14017
+        ],
+        [
+          "/fonts/space-grotesk.woff2",
+          22288
+        ],
+        [
+          "/_astro/BaseLayout.CVLCw2zA.css",
+          23964
+        ],
+        [
+          "/fonts/outfit.woff2",
+          32292
+        ],
+        [
+          "/_astro/AboutPage.Cnt8TJ6S.css",
+          6011
+        ],
+        [
+          "/images/vienna-hero-1800.webp",
+          137648
+        ],
+        [
+          "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DoHMSfeN.js",
+          4512
+        ],
+        [
+          "/field/huangshan-contours.svg",
+          16701
+        ],
+        [
+          "/fonts/plex-mono.woff2",
+          14904
+        ],
+        [
+          "/fonts/sans-sc.woff2",
+          244944
+        ],
+        [
+          "/images/lund-presentation-1800.webp",
+          150310
+        ],
+        [
+          "/favicon.svg",
+          309
+        ]
+      ]
+    },
+    {
+      "url": "/about/",
+      "width": 390,
+      "height": 844,
+      "dpr": 3,
+      "requests": 12,
+      "bodyKiB": 422,
+      "shifts": 0,
+      "resources": [
+        [
+          "/about/",
+          14299
+        ],
+        [
+          "/fonts/space-grotesk.woff2",
+          22288
+        ],
+        [
+          "/fonts/outfit.woff2",
+          32292
+        ],
+        [
+          "/images/vienna-hero-1800.webp",
+          137648
+        ],
+        [
+          "/_astro/BaseLayout.CVLCw2zA.css",
+          23964
+        ],
+        [
+          "/_astro/AboutPage.Cnt8TJ6S.css",
+          6011
+        ],
+        [
+          "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DoHMSfeN.js",
+          4512
+        ],
+        [
+          "/field/huangshan-contours.svg",
+          16701
+        ],
+        [
+          "/fonts/plex-mono.woff2",
+          14904
+        ],
+        [
+          "/fonts/bridge-sc.woff2",
+          8432
+        ],
+        [
+          "/images/lund-presentation-1800.webp",
+          150310
+        ],
+        [
+          "/favicon.svg",
+          309
+        ]
+      ]
+    },
+    {
+      "url": "/zh/map/",
+      "width": 390,
+      "height": 844,
+      "dpr": 3,
+      "requests": 9,
+      "bodyKiB": 372,
+      "shifts": 0,
+      "resources": [
+        [
+          "/zh/map/",
+          20761
+        ],
+        [
+          "/fonts/space-grotesk.woff2",
+          22288
+        ],
+        [
+          "/fonts/outfit.woff2",
+          32292
+        ],
+        [
+          "/_astro/BaseLayout.CVLCw2zA.css",
+          23964
+        ],
+        [
+          "/field/huangshan-contours.svg",
+          16701
+        ],
+        [
+          "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DoHMSfeN.js",
+          4512
+        ],
+        [
+          "/fonts/plex-mono.woff2",
+          14904
+        ],
+        [
+          "/fonts/sans-sc.woff2",
+          244944
+        ],
+        [
+          "/favicon.svg",
+          309
+        ]
+      ]
+    },
+    {
+      "url": "/map/",
+      "width": 390,
+      "height": 844,
+      "dpr": 3,
+      "requests": 9,
+      "bodyKiB": 140,
+      "shifts": 0,
+      "resources": [
+        [
+          "/map/",
+          19753
+        ],
+        [
+          "/fonts/space-grotesk.woff2",
+          22288
+        ],
+        [
+          "/fonts/outfit.woff2",
+          32292
+        ],
+        [
+          "/_astro/BaseLayout.CVLCw2zA.css",
+          23964
+        ],
+        [
+          "/field/huangshan-contours.svg",
+          16701
+        ],
+        [
+          "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DoHMSfeN.js",
+          4512
+        ],
+        [
+          "/fonts/plex-mono.woff2",
+          14904
+        ],
+        [
+          "/fonts/bridge-sc.woff2",
+          8432
+        ],
+        [
+          "/favicon.svg",
+          309
+        ]
+      ]
+    },
+    {
+      "url": "/404.html",
+      "width": 390,
+      "height": 844,
+      "dpr": 3,
+      "requests": 12,
+      "bodyKiB": 509,
+      "shifts": 0.0019,
+      "resources": [
+        [
+          "/404.html",
+          12441
+        ],
+        [
+          "/fonts/space-grotesk.woff2",
+          22288
+        ],
+        [
+          "/fonts/outfit.woff2",
+          32292
+        ],
+        [
+          "/_astro/BaseLayout.CVLCw2zA.css",
+          23964
+        ],
+        [
+          "/flight/wuling.webp",
+          264866
+        ],
+        [
+          "/flight/lost.webp",
+          102556
+        ],
+        [
+          "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DoHMSfeN.js",
+          4512
+        ],
+        [
+          "/field/huangshan-contours.svg",
+          16701
+        ],
+        [
+          "/fonts/plex-mono.woff2",
+          14904
+        ],
+        [
+          "/fonts/protest-strike.woff2",
+          18072
+        ],
+        [
+          "/fonts/bridge-sc.woff2",
+          8432
+        ],
+        [
+          "/favicon.svg",
+          309
+        ]
+      ]
+    },
+    {
+      "url": "/zh/",
+      "width": 320,
+      "height": 740,
+      "dpr": 2,
+      "requests": 21,
+      "bodyKiB": 740,
+      "shifts": 0,
+      "resources": [
+        [
+          "/zh/",
+          30688
+        ],
+        [
+          "/fonts/protest-strike.woff2",
+          18072
+        ],
+        [
+          "/fonts/space-grotesk.woff2",
+          22288
+        ],
+        [
+          "/fonts/outfit.woff2",
+          32292
+        ],
+        [
+          "/_astro/BaseLayout.CVLCw2zA.css",
+          23964
+        ],
+        [
+          "/_astro/HomePage.063cRhR8.css",
+          13190
+        ],
+        [
+          "/flight/huangshan-sm.webp",
+          51128
+        ],
+        [
+          "/flight/topo-sm.webp",
+          60522
+        ],
+        [
+          "/flight/huangshan-tile.webp",
+          6304
+        ],
+        [
+          "/flight/wuling-tile.webp",
+          8730
+        ],
+        [
+          "/flight/huashan-tile.webp",
+          7364
+        ],
+        [
+          "/_astro/AtlasHero.astro_astro_type_script_index_0_lang.QgFjOU5_.js",
+          6162
+        ],
+        [
+          "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DoHMSfeN.js",
+          4512
+        ],
+        [
+          "/field/huangshan-contours.svg",
+          16701
+        ],
+        [
+          "/fonts/plex-mono.woff2",
+          14904
+        ],
+        [
+          "/fonts/sans-sc.woff2",
+          244944
+        ],
+        [
+          "/field/tb2-sm.webp",
+          23268
+        ],
+        [
+          "/field/fomo-sm.webp",
+          18994
+        ],
+        [
+          "/field/geo-sm.webp",
+          40978
+        ],
+        [
+          "/images/f1-notes-1800.webp",
+          112680
+        ],
+        [
+          "/favicon.svg",
+          309
+        ]
+      ]
+    },
+    {
+      "url": "/",
+      "width": 320,
+      "height": 740,
+      "dpr": 2,
+      "requests": 21,
+      "bodyKiB": 509,
+      "shifts": 0,
+      "resources": [
+        [
+          "/",
+          30878
+        ],
+        [
+          "/fonts/protest-strike.woff2",
+          18072
+        ],
+        [
+          "/fonts/outfit.woff2",
+          32292
+        ],
+        [
+          "/fonts/space-grotesk.woff2",
+          22288
+        ],
+        [
+          "/_astro/BaseLayout.CVLCw2zA.css",
+          23964
+        ],
+        [
+          "/_astro/HomePage.063cRhR8.css",
+          13190
+        ],
+        [
+          "/flight/huangshan-sm.webp",
+          51128
+        ],
+        [
+          "/flight/topo-sm.webp",
+          60522
+        ],
+        [
+          "/flight/wuling-tile.webp",
+          8730
+        ],
+        [
+          "/flight/huangshan-tile.webp",
+          6304
+        ],
+        [
+          "/flight/huashan-tile.webp",
+          7364
+        ],
+        [
+          "/_astro/AtlasHero.astro_astro_type_script_index_0_lang.QgFjOU5_.js",
+          6162
+        ],
+        [
+          "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DoHMSfeN.js",
+          4512
+        ],
+        [
+          "/field/huangshan-contours.svg",
+          16701
+        ],
+        [
+          "/fonts/plex-mono.woff2",
+          14904
+        ],
+        [
+          "/fonts/bridge-sc.woff2",
+          8432
+        ],
+        [
+          "/field/tb2-sm.webp",
+          23268
+        ],
+        [
+          "/field/fomo-sm.webp",
+          18994
+        ],
+        [
+          "/field/geo-sm.webp",
+          40978
+        ],
+        [
+          "/images/f1-notes-1800.webp",
+          112680
+        ],
+        [
+          "/favicon.svg",
+          309
+        ]
+      ]
+    },
+    {
+      "url": "/zh/work/",
+      "width": 320,
+      "height": 740,
+      "dpr": 2,
+      "requests": 10,
+      "bodyKiB": 402,
+      "shifts": 0,
+      "resources": [
+        [
+          "/zh/work/",
+          33178
+        ],
+        [
+          "/fonts/space-grotesk.woff2",
+          22288
+        ],
+        [
+          "/fonts/outfit.woff2",
+          32292
+        ],
+        [
+          "/_astro/BaseLayout.CVLCw2zA.css",
+          23964
+        ],
+        [
+          "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DoHMSfeN.js",
+          4512
+        ],
+        [
+          "/field/huangshan-contours.svg",
+          16701
+        ],
+        [
+          "/fonts/plex-mono.woff2",
+          14904
+        ],
+        [
+          "/fonts/protest-strike.woff2",
+          18072
+        ],
+        [
+          "/fonts/sans-sc.woff2",
+          244944
+        ],
+        [
+          "/favicon.svg",
+          309
+        ]
+      ]
+    },
+    {
+      "url": "/work/",
+      "width": 320,
+      "height": 740,
+      "dpr": 2,
+      "requests": 10,
+      "bodyKiB": 171,
+      "shifts": 0.0004,
+      "resources": [
+        [
+          "/work/",
+          33165
+        ],
+        [
+          "/fonts/space-grotesk.woff2",
+          22288
+        ],
+        [
+          "/fonts/outfit.woff2",
+          32292
+        ],
+        [
+          "/_astro/BaseLayout.CVLCw2zA.css",
+          23964
+        ],
+        [
+          "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DoHMSfeN.js",
+          4512
+        ],
+        [
+          "/field/huangshan-contours.svg",
+          16701
+        ],
+        [
+          "/fonts/plex-mono.woff2",
+          14904
+        ],
+        [
+          "/fonts/protest-strike.woff2",
+          18072
+        ],
+        [
+          "/fonts/bridge-sc.woff2",
+          8432
+        ],
+        [
+          "/favicon.svg",
+          309
+        ]
+      ]
+    },
+    {
+      "url": "/zh/projects/tb2-diagnostics/",
+      "width": 320,
+      "height": 740,
+      "dpr": 2,
+      "requests": 10,
+      "bodyKiB": 412,
+      "shifts": 0,
+      "resources": [
+        [
+          "/zh/projects/tb2-diagnostics/",
+          30257
+        ],
+        [
+          "/fonts/space-grotesk.woff2",
+          22288
+        ],
+        [
+          "/_astro/ProjectPage.AmBYWoOE.css",
+          31459
+        ],
+        [
+          "/_astro/BaseLayout.CVLCw2zA.css",
+          23964
+        ],
+        [
+          "/fonts/outfit.woff2",
+          32292
+        ],
+        [
+          "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DoHMSfeN.js",
+          4512
+        ],
+        [
+          "/field/huangshan-contours.svg",
+          16701
+        ],
+        [
+          "/fonts/plex-mono.woff2",
+          14904
+        ],
+        [
+          "/fonts/sans-sc.woff2",
+          244944
+        ],
+        [
+          "/favicon.svg",
+          309
+        ]
+      ]
+    },
+    {
+      "url": "/projects/tb2-diagnostics/",
+      "width": 320,
+      "height": 740,
+      "dpr": 2,
+      "requests": 10,
+      "bodyKiB": 181,
+      "shifts": 0,
+      "resources": [
+        [
+          "/projects/tb2-diagnostics/",
+          30576
+        ],
+        [
+          "/fonts/space-grotesk.woff2",
+          22288
+        ],
+        [
+          "/fonts/outfit.woff2",
+          32292
+        ],
+        [
+          "/_astro/ProjectPage.AmBYWoOE.css",
+          31459
+        ],
+        [
+          "/_astro/BaseLayout.CVLCw2zA.css",
+          23964
+        ],
+        [
+          "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DoHMSfeN.js",
+          4512
+        ],
+        [
+          "/field/huangshan-contours.svg",
+          16701
+        ],
+        [
+          "/fonts/plex-mono.woff2",
+          14904
+        ],
+        [
+          "/fonts/bridge-sc.woff2",
+          8432
+        ],
+        [
+          "/favicon.svg",
+          309
+        ]
+      ]
+    },
+    {
+      "url": "/zh/projects/fomo-firewall/",
+      "width": 320,
+      "height": 740,
+      "dpr": 2,
+      "requests": 12,
+      "bodyKiB": 558,
+      "shifts": 0,
+      "resources": [
+        [
+          "/zh/projects/fomo-firewall/",
+          33670
+        ],
+        [
+          "/fonts/space-grotesk.woff2",
+          22288
+        ],
+        [
+          "/fonts/outfit.woff2",
+          32292
+        ],
+        [
+          "/_astro/BaseLayout.CVLCw2zA.css",
+          23964
+        ],
+        [
+          "/_astro/ProjectPage.AmBYWoOE.css",
+          31459
+        ],
+        [
+          "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DoHMSfeN.js",
+          4512
+        ],
+        [
+          "/field/huangshan-contours.svg",
+          16701
+        ],
+        [
+          "/fonts/plex-mono.woff2",
+          14904
+        ],
+        [
+          "/fonts/sans-sc.woff2",
+          244944
+        ],
+        [
+          "/images/fomo-digest.webp",
+          86260
+        ],
+        [
+          "/images/fomo-session.webp",
+          60120
+        ],
+        [
+          "/favicon.svg",
+          309
+        ]
+      ]
+    },
+    {
+      "url": "/projects/fomo-firewall/",
+      "width": 320,
+      "height": 740,
+      "dpr": 2,
+      "requests": 11,
+      "bodyKiB": 269,
+      "shifts": 0,
+      "resources": [
+        [
+          "/projects/fomo-firewall/",
+          33881
+        ],
+        [
+          "/fonts/space-grotesk.woff2",
+          22288
+        ],
+        [
+          "/_astro/BaseLayout.CVLCw2zA.css",
+          23964
+        ],
+        [
+          "/_astro/ProjectPage.AmBYWoOE.css",
+          31459
+        ],
+        [
+          "/fonts/outfit.woff2",
+          32292
+        ],
+        [
+          "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DoHMSfeN.js",
+          4512
+        ],
+        [
+          "/field/huangshan-contours.svg",
+          16701
+        ],
+        [
+          "/fonts/plex-mono.woff2",
+          14904
+        ],
+        [
+          "/fonts/bridge-sc.woff2",
+          8432
+        ],
+        [
+          "/images/fomo-digest.webp",
+          86260
+        ],
+        [
+          "/favicon.svg",
+          309
+        ]
+      ]
+    },
+    {
+      "url": "/zh/projects/geoagent/",
+      "width": 320,
+      "height": 740,
+      "dpr": 2,
+      "requests": 11,
+      "bodyKiB": 426,
+      "shifts": 0,
+      "resources": [
+        [
+          "/zh/projects/geoagent/",
+          26423
+        ],
+        [
+          "/fonts/space-grotesk.woff2",
+          22288
+        ],
+        [
+          "/fonts/outfit.woff2",
+          32292
+        ],
+        [
+          "/_astro/BaseLayout.CVLCw2zA.css",
+          23964
+        ],
+        [
+          "/_astro/ProjectPage.AmBYWoOE.css",
+          31459
+        ],
+        [
+          "/field/huangshan-contours.svg",
+          16701
+        ],
+        [
+          "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DoHMSfeN.js",
+          4512
+        ],
+        [
+          "/fonts/plex-mono.woff2",
+          14904
+        ],
+        [
+          "/fonts/sans-sc.woff2",
+          244944
+        ],
+        [
+          "/fonts/protest-strike.woff2",
+          18072
+        ],
+        [
+          "/favicon.svg",
+          309
+        ]
+      ]
+    },
+    {
+      "url": "/projects/geoagent/",
+      "width": 320,
+      "height": 740,
+      "dpr": 2,
+      "requests": 11,
+      "bodyKiB": 195,
+      "shifts": 0.0001,
+      "resources": [
+        [
+          "/projects/geoagent/",
+          26729
+        ],
+        [
+          "/fonts/space-grotesk.woff2",
+          22288
+        ],
+        [
+          "/_astro/BaseLayout.CVLCw2zA.css",
+          23964
+        ],
+        [
+          "/fonts/outfit.woff2",
+          32292
+        ],
+        [
+          "/_astro/ProjectPage.AmBYWoOE.css",
+          31459
+        ],
+        [
+          "/field/huangshan-contours.svg",
+          16701
+        ],
+        [
+          "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DoHMSfeN.js",
+          4512
+        ],
+        [
+          "/fonts/plex-mono.woff2",
+          14904
+        ],
+        [
+          "/fonts/bridge-sc.woff2",
+          8432
+        ],
+        [
+          "/fonts/protest-strike.woff2",
+          18072
+        ],
+        [
+          "/favicon.svg",
+          309
+        ]
+      ]
+    },
+    {
+      "url": "/zh/terrain/",
+      "width": 320,
+      "height": 740,
+      "dpr": 2,
+      "requests": 15,
+      "bodyKiB": 800,
+      "shifts": 0.0004,
+      "resources": [
+        [
+          "/zh/terrain/",
+          29536
+        ],
+        [
+          "/fonts/space-grotesk.woff2",
+          22288
+        ],
+        [
+          "/fonts/outfit.woff2",
+          32292
+        ],
+        [
+          "/_astro/BaseLayout.CVLCw2zA.css",
+          23964
+        ],
+        [
+          "/_astro/TerrainPage.5yPgKG3Q.css",
+          9092
+        ],
+        [
+          "/field/poster.webp",
+          173708
+        ],
+        [
+          "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DoHMSfeN.js",
+          4512
+        ],
+        [
+          "/field/huangshan-contours.svg",
+          16701
+        ],
+        [
+          "/fonts/plex-mono.woff2",
+          14904
+        ],
+        [
+          "/fonts/sans-sc.woff2",
+          244944
+        ],
+        [
+          "/flight/huangshan-shade.webp",
+          39144
+        ],
+        [
+          "/flight/huangshan-sm.webp",
+          51128
+        ],
+        [
+          "/flight/wuling-shade.webp",
+          70286
+        ],
+        [
+          "/flight/wuling-sm.webp",
+          86256
+        ],
+        [
+          "/favicon.svg",
+          309
+        ]
+      ]
+    },
+    {
+      "url": "/terrain/",
+      "width": 320,
+      "height": 740,
+      "dpr": 2,
+      "requests": 15,
+      "bodyKiB": 569,
+      "shifts": 0.0084,
+      "resources": [
+        [
+          "/terrain/",
+          29878
+        ],
+        [
+          "/fonts/space-grotesk.woff2",
+          22288
+        ],
+        [
+          "/fonts/outfit.woff2",
+          32292
+        ],
+        [
+          "/_astro/TerrainPage.5yPgKG3Q.css",
+          9092
+        ],
+        [
+          "/_astro/BaseLayout.CVLCw2zA.css",
+          23964
+        ],
+        [
+          "/field/poster.webp",
+          173708
+        ],
+        [
+          "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DoHMSfeN.js",
+          4512
+        ],
+        [
+          "/field/huangshan-contours.svg",
+          16701
+        ],
+        [
+          "/fonts/plex-mono.woff2",
+          14904
+        ],
+        [
+          "/fonts/bridge-sc.woff2",
+          8432
+        ],
+        [
+          "/flight/huangshan-shade.webp",
+          39144
+        ],
+        [
+          "/flight/huangshan-sm.webp",
+          51128
+        ],
+        [
+          "/flight/wuling-shade.webp",
+          70286
+        ],
+        [
+          "/flight/wuling-sm.webp",
+          86256
+        ],
+        [
+          "/favicon.svg",
+          309
+        ]
+      ]
+    },
+    {
+      "url": "/zh/hobbies/",
+      "width": 320,
+      "height": 740,
+      "dpr": 2,
+      "requests": 13,
+      "bodyKiB": 881,
+      "shifts": 0,
+      "resources": [
+        [
+          "/zh/hobbies/",
+          24457
+        ],
+        [
+          "/fonts/space-grotesk.woff2",
+          22288
+        ],
+        [
+          "/fonts/outfit.woff2",
+          32292
+        ],
+        [
+          "/_astro/BaseLayout.CVLCw2zA.css",
+          23964
+        ],
+        [
+          "/images/f1-notes-960.webp",
+          44554
+        ],
+        [
+          "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DoHMSfeN.js",
+          4512
+        ],
+        [
+          "/field/huangshan-contours.svg",
+          16701
+        ],
+        [
+          "/fonts/plex-mono.woff2",
+          14904
+        ],
+        [
+          "/fonts/sans-sc.woff2",
+          244944
+        ],
+        [
+          "/field/wuling-contours.svg",
+          23149
+        ],
+        [
+          "/images/chen-qianyu-avatar.webp",
+          57820
+        ],
+        [
+          "/images/aigc-pov.webp",
+          392632
+        ],
+        [
+          "/favicon.svg",
+          309
+        ]
+      ]
+    },
+    {
+      "url": "/hobbies/",
+      "width": 320,
+      "height": 740,
+      "dpr": 2,
+      "requests": 13,
+      "bodyKiB": 650,
+      "shifts": 0,
+      "resources": [
+        [
+          "/hobbies/",
+          23969
+        ],
+        [
+          "/fonts/space-grotesk.woff2",
+          22288
+        ],
+        [
+          "/fonts/outfit.woff2",
+          32292
+        ],
+        [
+          "/_astro/BaseLayout.CVLCw2zA.css",
+          23964
+        ],
+        [
+          "/images/f1-notes-960.webp",
+          44554
+        ],
+        [
+          "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DoHMSfeN.js",
+          4512
+        ],
+        [
+          "/field/huangshan-contours.svg",
+          16701
+        ],
+        [
+          "/fonts/plex-mono.woff2",
+          14904
+        ],
+        [
+          "/fonts/bridge-sc.woff2",
+          8432
+        ],
+        [
+          "/field/wuling-contours.svg",
+          23149
+        ],
+        [
+          "/images/chen-qianyu-avatar.webp",
+          57820
+        ],
+        [
+          "/images/aigc-pov.webp",
+          392632
+        ],
+        [
+          "/favicon.svg",
+          309
+        ]
+      ]
+    },
+    {
+      "url": "/zh/f1/",
+      "width": 320,
+      "height": 740,
+      "dpr": 2,
+      "requests": 12,
+      "bodyKiB": 435,
+      "shifts": 0.0011,
+      "resources": [
+        [
+          "/zh/f1/",
+          17254
+        ],
+        [
+          "/fonts/space-grotesk.woff2",
+          22288
+        ],
+        [
+          "/_astro/BaseLayout.CVLCw2zA.css",
+          23964
+        ],
+        [
+          "/fonts/outfit.woff2",
+          32292
+        ],
+        [
+          "/flight/helmet-sm.webp",
+          46266
+        ],
+        [
+          "/_astro/F1Page.BmGGrJfy.css",
+          4408
+        ],
+        [
+          "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DoHMSfeN.js",
+          4512
+        ],
+        [
+          "/field/huangshan-contours.svg",
+          16701
+        ],
+        [
+          "/fonts/plex-mono.woff2",
+          14904
+        ],
+        [
+          "/fonts/protest-strike.woff2",
+          18072
+        ],
+        [
+          "/fonts/sans-sc.woff2",
+          244944
+        ],
+        [
+          "/favicon.svg",
+          309
+        ]
+      ]
+    },
+    {
+      "url": "/f1/",
+      "width": 320,
+      "height": 740,
+      "dpr": 2,
+      "requests": 12,
+      "bodyKiB": 204,
+      "shifts": 0.0012,
+      "resources": [
+        [
+          "/f1/",
+          16795
+        ],
+        [
+          "/fonts/space-grotesk.woff2",
+          22288
+        ],
+        [
+          "/fonts/outfit.woff2",
+          32292
+        ],
+        [
+          "/_astro/F1Page.BmGGrJfy.css",
+          4408
+        ],
+        [
+          "/_astro/BaseLayout.CVLCw2zA.css",
+          23964
+        ],
+        [
+          "/flight/helmet-sm.webp",
+          46266
+        ],
+        [
+          "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DoHMSfeN.js",
+          4512
+        ],
+        [
+          "/field/huangshan-contours.svg",
+          16701
+        ],
+        [
+          "/fonts/plex-mono.woff2",
+          14904
+        ],
+        [
+          "/fonts/protest-strike.woff2",
+          18072
+        ],
+        [
+          "/fonts/bridge-sc.woff2",
+          8432
+        ],
+        [
+          "/favicon.svg",
+          309
+        ]
+      ]
+    },
+    {
+      "url": "/zh/f1/sporting-fairness/",
+      "width": 320,
+      "height": 740,
+      "dpr": 2,
+      "requests": 11,
+      "bodyKiB": 385,
+      "shifts": 0,
+      "resources": [
+        [
+          "/zh/f1/sporting-fairness/",
+          17068
+        ],
+        [
+          "/fonts/space-grotesk.woff2",
+          22288
+        ],
+        [
+          "/fonts/outfit.woff2",
+          32292
+        ],
+        [
+          "/_astro/BaseLayout.CVLCw2zA.css",
+          23964
+        ],
+        [
+          "/_astro/ArticlePage.C0nihlFi.css",
+          4117
+        ],
+        [
+          "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DoHMSfeN.js",
+          4512
+        ],
+        [
+          "/field/fibre.png",
+          13502
+        ],
+        [
+          "/field/huangshan-contours.svg",
+          16701
+        ],
+        [
+          "/fonts/plex-mono.woff2",
+          14904
+        ],
+        [
+          "/fonts/sans-sc.woff2",
+          244944
+        ],
+        [
+          "/favicon.svg",
+          309
+        ]
+      ]
+    },
+    {
+      "url": "/f1/sporting-fairness/",
+      "width": 320,
+      "height": 740,
+      "dpr": 2,
+      "requests": 11,
+      "bodyKiB": 154,
+      "shifts": 0,
+      "resources": [
+        [
+          "/f1/sporting-fairness/",
+          16577
+        ],
+        [
+          "/fonts/space-grotesk.woff2",
+          22288
+        ],
+        [
+          "/fonts/outfit.woff2",
+          32292
+        ],
+        [
+          "/_astro/BaseLayout.CVLCw2zA.css",
+          23964
+        ],
+        [
+          "/_astro/ArticlePage.C0nihlFi.css",
+          4117
+        ],
+        [
+          "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DoHMSfeN.js",
+          4512
+        ],
+        [
+          "/field/fibre.png",
+          13502
+        ],
+        [
+          "/field/huangshan-contours.svg",
+          16701
+        ],
+        [
+          "/fonts/plex-mono.woff2",
+          14904
+        ],
+        [
+          "/fonts/bridge-sc.woff2",
+          8432
+        ],
+        [
+          "/favicon.svg",
+          309
+        ]
+      ]
+    },
+    {
+      "url": "/zh/f1/global-business/",
+      "width": 320,
+      "height": 740,
+      "dpr": 2,
+      "requests": 11,
+      "bodyKiB": 389,
+      "shifts": 0,
+      "resources": [
+        [
+          "/zh/f1/global-business/",
+          21101
+        ],
+        [
+          "/fonts/space-grotesk.woff2",
+          22288
+        ],
+        [
+          "/_astro/BaseLayout.CVLCw2zA.css",
+          23964
+        ],
+        [
+          "/fonts/outfit.woff2",
+          32292
+        ],
+        [
+          "/_astro/ArticlePage.C0nihlFi.css",
+          4117
+        ],
+        [
+          "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DoHMSfeN.js",
+          4512
+        ],
+        [
+          "/field/fibre.png",
+          13502
+        ],
+        [
+          "/field/huangshan-contours.svg",
+          16701
+        ],
+        [
+          "/fonts/plex-mono.woff2",
+          14904
+        ],
+        [
+          "/fonts/sans-sc.woff2",
+          244944
+        ],
+        [
+          "/favicon.svg",
+          309
+        ]
+      ]
+    },
+    {
+      "url": "/f1/global-business/",
+      "width": 320,
+      "height": 740,
+      "dpr": 2,
+      "requests": 11,
+      "bodyKiB": 158,
+      "shifts": 0,
+      "resources": [
+        [
+          "/f1/global-business/",
+          20770
+        ],
+        [
+          "/fonts/space-grotesk.woff2",
+          22288
+        ],
+        [
+          "/_astro/BaseLayout.CVLCw2zA.css",
+          23964
+        ],
+        [
+          "/fonts/outfit.woff2",
+          32292
+        ],
+        [
+          "/_astro/ArticlePage.C0nihlFi.css",
+          4117
+        ],
+        [
+          "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DoHMSfeN.js",
+          4512
+        ],
+        [
+          "/field/fibre.png",
+          13502
+        ],
+        [
+          "/field/huangshan-contours.svg",
+          16701
+        ],
+        [
+          "/fonts/plex-mono.woff2",
+          14904
+        ],
+        [
+          "/fonts/bridge-sc.woff2",
+          8432
+        ],
+        [
+          "/favicon.svg",
+          309
+        ]
+      ]
+    },
+    {
+      "url": "/zh/f1/technical-boundaries/",
+      "width": 320,
+      "height": 740,
+      "dpr": 2,
+      "requests": 11,
+      "bodyKiB": 388,
+      "shifts": 0,
+      "resources": [
+        [
+          "/zh/f1/technical-boundaries/",
+          19681
+        ],
+        [
+          "/fonts/space-grotesk.woff2",
+          22288
+        ],
+        [
+          "/_astro/BaseLayout.CVLCw2zA.css",
+          23964
+        ],
+        [
+          "/_astro/ArticlePage.C0nihlFi.css",
+          4117
+        ],
+        [
+          "/fonts/outfit.woff2",
+          32292
+        ],
+        [
+          "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DoHMSfeN.js",
+          4512
+        ],
+        [
+          "/field/fibre.png",
+          13502
+        ],
+        [
+          "/field/huangshan-contours.svg",
+          16701
+        ],
+        [
+          "/fonts/plex-mono.woff2",
+          14904
+        ],
+        [
+          "/fonts/sans-sc.woff2",
+          244944
+        ],
+        [
+          "/favicon.svg",
+          309
+        ]
+      ]
+    },
+    {
+      "url": "/f1/technical-boundaries/",
+      "width": 320,
+      "height": 740,
+      "dpr": 2,
+      "requests": 11,
+      "bodyKiB": 157,
+      "shifts": 0,
+      "resources": [
+        [
+          "/f1/technical-boundaries/",
+          19375
+        ],
+        [
+          "/fonts/space-grotesk.woff2",
+          22288
+        ],
+        [
+          "/fonts/outfit.woff2",
+          32292
+        ],
+        [
+          "/_astro/BaseLayout.CVLCw2zA.css",
+          23964
+        ],
+        [
+          "/_astro/ArticlePage.C0nihlFi.css",
+          4117
+        ],
+        [
+          "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DoHMSfeN.js",
+          4512
+        ],
+        [
+          "/field/fibre.png",
+          13502
+        ],
+        [
+          "/field/huangshan-contours.svg",
+          16701
+        ],
+        [
+          "/fonts/plex-mono.woff2",
+          14904
+        ],
+        [
+          "/fonts/bridge-sc.woff2",
+          8432
+        ],
+        [
+          "/favicon.svg",
+          309
+        ]
+      ]
+    },
+    {
+      "url": "/zh/projects/aigc-pov/",
+      "width": 320,
+      "height": 740,
+      "dpr": 2,
+      "requests": 11,
+      "bodyKiB": 790,
+      "shifts": 0,
+      "resources": [
+        [
+          "/zh/projects/aigc-pov/",
+          24552
+        ],
+        [
+          "/fonts/space-grotesk.woff2",
+          22288
+        ],
+        [
+          "/fonts/outfit.woff2",
+          32292
+        ],
+        [
+          "/_astro/BaseLayout.CVLCw2zA.css",
+          23964
+        ],
+        [
+          "/_astro/ProjectPage.AmBYWoOE.css",
+          31459
+        ],
+        [
+          "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DoHMSfeN.js",
+          4512
+        ],
+        [
+          "/images/aigc-pov.webp",
+          392632
+        ],
+        [
+          "/field/huangshan-contours.svg",
+          16701
+        ],
+        [
+          "/fonts/plex-mono.woff2",
+          14904
+        ],
+        [
+          "/fonts/sans-sc.woff2",
+          244944
+        ],
+        [
+          "/favicon.svg",
+          309
+        ]
+      ]
+    },
+    {
+      "url": "/projects/aigc-pov/",
+      "width": 320,
+      "height": 740,
+      "dpr": 2,
+      "requests": 11,
+      "bodyKiB": 559,
+      "shifts": 0,
+      "resources": [
+        [
+          "/projects/aigc-pov/",
+          24823
+        ],
+        [
+          "/fonts/space-grotesk.woff2",
+          22288
+        ],
+        [
+          "/_astro/BaseLayout.CVLCw2zA.css",
+          23964
+        ],
+        [
+          "/fonts/outfit.woff2",
+          32292
+        ],
+        [
+          "/_astro/ProjectPage.AmBYWoOE.css",
+          31459
+        ],
+        [
+          "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DoHMSfeN.js",
+          4512
+        ],
+        [
+          "/images/aigc-pov.webp",
+          392632
+        ],
+        [
+          "/field/huangshan-contours.svg",
+          16701
+        ],
+        [
+          "/fonts/plex-mono.woff2",
+          14904
+        ],
+        [
+          "/fonts/bridge-sc.woff2",
+          8432
+        ],
+        [
+          "/favicon.svg",
+          309
+        ]
+      ]
+    },
+    {
+      "url": "/zh/pet/",
+      "width": 320,
+      "height": 740,
+      "dpr": 2,
+      "requests": 12,
+      "bodyKiB": 454,
+      "shifts": 0,
+      "resources": [
+        [
+          "/zh/pet/",
+          18518
+        ],
+        [
+          "/fonts/space-grotesk.woff2",
+          22288
+        ],
+        [
+          "/_astro/BaseLayout.CVLCw2zA.css",
+          23964
+        ],
+        [
+          "/fonts/outfit.woff2",
+          32292
+        ],
+        [
+          "/_astro/PetDemoPage.B4GQHfFG.css",
+          5081
+        ],
+        [
+          "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DoHMSfeN.js",
+          4512
+        ],
+        [
+          "/field/wuling-contours.svg",
+          23149
+        ],
+        [
+          "/images/chen-qianyu-avatar.webp",
+          57820
+        ],
+        [
+          "/field/huangshan-contours.svg",
+          16701
+        ],
+        [
+          "/fonts/plex-mono.woff2",
+          14904
+        ],
+        [
+          "/fonts/sans-sc.woff2",
+          244944
+        ],
+        [
+          "/favicon.svg",
+          309
+        ]
+      ]
+    },
+    {
+      "url": "/pet/",
+      "width": 320,
+      "height": 740,
+      "dpr": 2,
+      "requests": 12,
+      "bodyKiB": 222,
+      "shifts": 0,
+      "resources": [
+        [
+          "/pet/",
+          18386
+        ],
+        [
+          "/fonts/space-grotesk.woff2",
+          22288
+        ],
+        [
+          "/fonts/outfit.woff2",
+          32292
+        ],
+        [
+          "/_astro/BaseLayout.CVLCw2zA.css",
+          23964
+        ],
+        [
+          "/_astro/PetDemoPage.B4GQHfFG.css",
+          5081
+        ],
+        [
+          "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DoHMSfeN.js",
+          4512
+        ],
+        [
+          "/field/wuling-contours.svg",
+          23149
+        ],
+        [
+          "/images/chen-qianyu-avatar.webp",
+          57820
+        ],
+        [
+          "/field/huangshan-contours.svg",
+          16701
+        ],
+        [
+          "/fonts/plex-mono.woff2",
+          14904
+        ],
+        [
+          "/fonts/bridge-sc.woff2",
+          8432
+        ],
+        [
+          "/favicon.svg",
+          309
+        ]
+      ]
+    },
+    {
+      "url": "/zh/about/",
+      "width": 320,
+      "height": 740,
+      "dpr": 2,
+      "requests": 12,
+      "bodyKiB": 475,
+      "shifts": 0,
+      "resources": [
+        [
+          "/zh/about/",
+          14017
+        ],
+        [
+          "/fonts/space-grotesk.woff2",
+          22288
+        ],
+        [
+          "/fonts/outfit.woff2",
+          32292
+        ],
+        [
+          "/_astro/BaseLayout.CVLCw2zA.css",
+          23964
+        ],
+        [
+          "/_astro/AboutPage.Cnt8TJ6S.css",
+          6011
+        ],
+        [
+          "/images/vienna-hero-960.webp",
+          55470
+        ],
+        [
+          "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DoHMSfeN.js",
+          4512
+        ],
+        [
+          "/field/huangshan-contours.svg",
+          16701
+        ],
+        [
+          "/fonts/plex-mono.woff2",
+          14904
+        ],
+        [
+          "/fonts/sans-sc.woff2",
+          244944
+        ],
+        [
+          "/images/lund-presentation-960.webp",
+          50686
+        ],
+        [
+          "/favicon.svg",
+          309
+        ]
+      ]
+    },
+    {
+      "url": "/about/",
+      "width": 320,
+      "height": 740,
+      "dpr": 2,
+      "requests": 11,
+      "bodyKiB": 195,
+      "shifts": 0,
+      "resources": [
+        [
+          "/about/",
+          14299
+        ],
+        [
+          "/fonts/space-grotesk.woff2",
+          22288
+        ],
+        [
+          "/fonts/outfit.woff2",
+          32292
+        ],
+        [
+          "/_astro/BaseLayout.CVLCw2zA.css",
+          23964
+        ],
+        [
+          "/_astro/AboutPage.Cnt8TJ6S.css",
+          6011
+        ],
+        [
+          "/images/vienna-hero-960.webp",
+          55470
+        ],
+        [
+          "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DoHMSfeN.js",
+          4512
+        ],
+        [
+          "/field/huangshan-contours.svg",
+          16701
+        ],
+        [
+          "/fonts/plex-mono.woff2",
+          14904
+        ],
+        [
+          "/fonts/bridge-sc.woff2",
+          8432
+        ],
+        [
+          "/favicon.svg",
+          309
+        ]
+      ]
+    },
+    {
+      "url": "/zh/map/",
+      "width": 320,
+      "height": 740,
+      "dpr": 2,
+      "requests": 9,
+      "bodyKiB": 372,
+      "shifts": 0,
+      "resources": [
+        [
+          "/zh/map/",
+          20761
+        ],
+        [
+          "/fonts/space-grotesk.woff2",
+          22288
+        ],
+        [
+          "/fonts/outfit.woff2",
+          32292
+        ],
+        [
+          "/_astro/BaseLayout.CVLCw2zA.css",
+          23964
+        ],
+        [
+          "/field/huangshan-contours.svg",
+          16701
+        ],
+        [
+          "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DoHMSfeN.js",
+          4512
+        ],
+        [
+          "/fonts/plex-mono.woff2",
+          14904
+        ],
+        [
+          "/fonts/sans-sc.woff2",
+          244944
+        ],
+        [
+          "/favicon.svg",
+          309
+        ]
+      ]
+    },
+    {
+      "url": "/map/",
+      "width": 320,
+      "height": 740,
+      "dpr": 2,
+      "requests": 9,
+      "bodyKiB": 140,
+      "shifts": 0,
+      "resources": [
+        [
+          "/map/",
+          19753
+        ],
+        [
+          "/fonts/space-grotesk.woff2",
+          22288
+        ],
+        [
+          "/fonts/outfit.woff2",
+          32292
+        ],
+        [
+          "/_astro/BaseLayout.CVLCw2zA.css",
+          23964
+        ],
+        [
+          "/field/huangshan-contours.svg",
+          16701
+        ],
+        [
+          "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DoHMSfeN.js",
+          4512
+        ],
+        [
+          "/fonts/plex-mono.woff2",
+          14904
+        ],
+        [
+          "/fonts/bridge-sc.woff2",
+          8432
+        ],
+        [
+          "/favicon.svg",
+          309
+        ]
+      ]
+    },
+    {
+      "url": "/404.html",
+      "width": 320,
+      "height": 740,
+      "dpr": 2,
+      "requests": 12,
+      "bodyKiB": 276,
+      "shifts": 0.0024,
+      "resources": [
+        [
+          "/404.html",
+          12441
+        ],
+        [
+          "/fonts/space-grotesk.woff2",
+          22288
+        ],
+        [
+          "/fonts/outfit.woff2",
+          32292
+        ],
+        [
+          "/_astro/BaseLayout.CVLCw2zA.css",
+          23964
+        ],
+        [
+          "/flight/wuling-sm.webp",
+          86256
+        ],
+        [
+          "/flight/lost-sm.webp",
+          42266
+        ],
+        [
+          "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DoHMSfeN.js",
+          4512
+        ],
+        [
+          "/field/huangshan-contours.svg",
+          16701
+        ],
+        [
+          "/fonts/plex-mono.woff2",
+          14904
+        ],
+        [
+          "/fonts/protest-strike.woff2",
+          18072
+        ],
+        [
+          "/fonts/bridge-sc.woff2",
+          8432
+        ],
+        [
+          "/favicon.svg",
+          309
+        ]
+      ]
+    }
+  ],
+  "problems": []
+}

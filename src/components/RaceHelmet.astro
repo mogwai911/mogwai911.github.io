@@ -1,0 +1,38 @@
+---
+import type { Lang } from '../data/content';
+interface Props { lang:Lang }
+const {lang}=Astro.props;
+---
+<div class="livery">
+  <svg viewBox="0 0 820 520" fill="none" aria-hidden="true">
+    <defs>
+      <pattern id="chequer" width="46" height="46" patternUnits="userSpaceOnUse" patternTransform="skewX(-20) rotate(-12)">
+        <path d="M0 0h23v23H0ZM23 23h23v23H23Z" fill="currentColor"/>
+      </pattern>
+      <pattern id="net" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.32" fill="#19272b"/></pattern>
+    </defs>
+    <g transform="rotate(-12 415 260) skewX(-12)">
+      <path fill="url(#net)" d="M48 310H818V60H342v48H160V232H48Z" opacity=".33"/>
+      <path fill="#ff442c" d="M92 206H884V170H142Z M24 282H744V212H96Z M160 290H842V298H160Z"/>
+      <path fill="currentColor" d="M66 373h655v8H66zM250 388h435v18H250Z"/>
+      <path fill="#e8ebe9" d="M340 193h521v212H340z"/>
+      <path fill="url(#chequer)" d="M485 193h376v212H485Z"/>
+      <path stroke="#00c5ae" stroke-width="8" d="M159 407H883"/>
+      <path stroke="currentColor" stroke-width="2" d="M98 164H806M62 334h316M82 350h88"/>
+      <path fill="#ff442c" d="M790 47h20l-14 32h-20zM815 47h20l-14 32h-20zM840 47h20l-14 32h-20z"/>
+    </g>
+    <path stroke="#121f28" d="M27 153h790M73 340h712M240 30v454M639 75v382" stroke-dasharray="2 7" stroke-width="1.5" opacity=".45"/>
+  </svg>
+  <img src="/flight/helmet.webp" srcset="/flight/helmet-sm.webp 900w, /flight/helmet.webp 1800w" sizes="(max-width:750px) 82vw, 43vw" width="1800" height="1296" fetchpriority="high" alt={lang==='zh'?'红白涂装的赛车头盔，镜片上沿写着 KYLIAN。':'An original red and white racing helmet with KYLIAN across the visor.'}/>
+</div>
+<style>
+  .livery { position:relative; isolation:isolate; aspect-ratio:82/52; display:grid; place-items:center; }
+  .livery svg { inset:0; position:absolute; width:100%; z-index:-1; }
+  img { display:block; width:90%; transform:rotate(-8deg); filter:drop-shadow(10px 16px 12px #26211b26); }
+  @media(prefers-reduced-motion:no-preference) {
+    img { animation: corner .65s var(--ease) both; }
+    .livery svg { animation:stripe .6s .04s var(--ease) both; }
+    @keyframes corner { from {translate:5% -2%; transform:rotate(-4deg);} }
+    @keyframes stripe { from {clip-path:inset(0 0 0 94%);} to{clip-path:inset(0);} }
+  }
+</style>

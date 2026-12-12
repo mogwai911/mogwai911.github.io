@@ -1,7 +1,9 @@
 ---
 import '../styles/global.css';
+import '../styles/reading.css';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import { sharePath } from '../data/shares.mjs';
 import { localize } from '../data/atlas';
 import type { Lang } from '../data/content';
 
@@ -17,7 +19,8 @@ const site = Astro.site ?? new URL('https://mogwai911.github.io');
 const canonical = new URL(localize(lang, path), site);
 const en = new URL(localize('en', path), site);
 const zh = new URL(localize('zh', path), site);
-const share = new URL('/field/share.jpg', site);
+const share = new URL(sharePath(lang,path), site);
+const alt = path==='/' || path==='/404.html' ? (lang==='zh'?'Kylian 和测绘兔小图的个人主页':'Kylian’s portfolio with Topo the survey rabbit') : title;
 const error = path === '/404.html';
 ---
 <!doctype html>
@@ -26,7 +29,7 @@ const error = path === '/404.html';
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#f8f8f5" />
+    <meta name="theme-color" content="#f7f9f8" />
     {error ? <meta name="robots" content="noindex" /> : <>
       <link rel="canonical" href={canonical} />
       <link rel="alternate" hreflang="en" href={en} />
@@ -35,19 +38,25 @@ const error = path === '/404.html';
     </>}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <link rel="preload" href="/fonts/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
+    {path === '/' && <link rel="preload" href="/fonts/protest-strike.woff2" as="font" type="font/woff2" crossorigin />}
+    <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin />
     <meta property="og:type" content={article ? 'article' : 'website'} />
     <meta property="og:site_name" content="Kylian" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={share} />
+    <meta property="og:image:alt" content={alt} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:locale" content={lang === 'zh' ? 'zh_CN' : 'en_US'} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={share} />
+    <meta name="twitter:image:alt" content={alt} />
     <title>{title}</title>
   </head>
   <body id="top" tabindex="-1">

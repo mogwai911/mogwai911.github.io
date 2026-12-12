@@ -4,6 +4,7 @@ import { localize, num, siteMap } from '../data/atlas';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageTitle from './PageTitle.astro';
 import Icon from './Icon.astro';
+import NoteTitle from './NoteTitle.astro';
 interface Props {lang: Lang}
 const {lang}=Astro.props;
 const zh=lang==='zh';
@@ -11,7 +12,7 @@ const title=zh?'网站地图':'Site map';
 const description=zh?'按首页、作品、兴趣与个人经历浏览 Kylian 的网站。':'Browse Kylian’s projects, personal interests and background.';
 ---
 <BaseLayout {lang} path="/map/" title={title+' — Kylian'} {description}>
-  <PageTitle {title} label={zh?'页面索引':'Index'}/>
+  <PageTitle graphic="map" {title} label={zh?'页面索引':'Index'}/>
   <nav class="frame directory" aria-label={title}>
     {siteMap(lang).map((group,i)=><section>
       <a href={localize(lang,group.path)} class="directory-label">
@@ -19,7 +20,7 @@ const description=zh?'按首页、作品、兴趣与个人经历浏览 Kylian �
         <h2>{group.title}</h2><Icon name="right" size={25}/>
       </a>
       <ul>{group.items.map(item=><li class:list={{child:'child' in item && item.child}}>
-        <a href={localize(lang,item.path)}><span>{item.title}</span><Icon name="right" size={16}/></a>
+        <a href={localize(lang,item.path)}><span>{'child' in item?<NoteTitle title={item.title}/>:item.title}</span><Icon name="right" size={16}/></a>
       </li>)}</ul>
     </section>)}
   </nav>
@@ -28,14 +29,14 @@ const description=zh?'按首页、作品、兴趣与个人经历浏览 Kylian �
   .directory { display:grid; grid-template-columns:1fr 1fr; gap:5vw 7vw; align-items:start; padding-bottom:var(--block); }
   .directory-label,.directory li a { display:flex; align-items:center; gap:18px; }
   .directory-label { border-top:1px solid var(--ink); padding:24px 0; }
-  .directory-label .mono { color:var(--red); font-size:16px; }
-  h2 { font:600 clamp(24px,2vw,37px)/1.3 var(--sans); }
+  .directory-label .mono { color:var(--jade); font-size:1rem; }
+  h2 { font:600 clamp(1.5rem,2vw,2.3125rem)/1.3 var(--sans); }
   .directory :global(.icon) { margin-left:auto; transition:transform .35s var(--ease); }
   .directory a:hover { color:var(--jade); }
   .directory a:hover :global(.icon) { transform:translateX(5px); }
   li { border-top:1px solid var(--line); }
   li a { padding-block:16px; line-height:1.55; font-weight:540; min-height:48px; }
-  li.child { margin-left:24px; font-size:15px; color:var(--muted); }
+  li.child { margin-left:24px; font-size:0.9375rem; color:var(--muted); }
   li.child a { font-weight:430; position:relative; }
   li.child a::before { content:""; position:absolute; left:-24px; top:23px; height:8px; width:10px; border:solid var(--rule); border-width:0 0 1px 1px; }
   @media(max-width:750px) {

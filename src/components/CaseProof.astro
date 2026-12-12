@@ -1,0 +1,174 @@
+---
+import type { Lang, ProjectCase } from '../data/content';
+import { survey } from '../data/survey';
+import { num, localize } from '../data/atlas';
+import Icon from './Icon.astro';
+interface Props { project:ProjectCase; lang:Lang }
+const {project,lang}=Astro.props;
+const zh=lang==='zh';
+const tb2=project.slug==='tb2-diagnostics';
+const reader=project.slug==='fomo-firewall';
+const trace=zh?[
+  ['启动服务','运行中','Agent 启动了一个监控服务。','等待连接'],
+  ['自检','通过','自检使用了和服务相同的路径。','成功连接'],
+  ['外部验收','失败','验收器尝试连接任务指定的路径。','服务不可达'],
+]:[
+  ['Service','Running','The agent starts a monitoring service.','Awaiting a connection'],
+  ['Self-check','Passed','The agent checks its own service path.','Connected'],
+  ['Verifier','Failed','The verifier checks the path in the task.','Service unreachable'],
+];
+const choices = project.workflow[lang].branches;
+const preview=zh ? [
+  ['现在学', '想一想，谁在定义“自检通过”？', '打开 TB2 案例'],
+  ['稍后看', '放进稍后阅读队列，保留推荐理由。'],
+  ['忽略', '本轮跳过，保留这次改判供下次分诊参考。'],
+] : [
+  ['Learn now', 'Whose check tells you the service works?', 'Open TB2 case'],
+  ['Later', 'Keep the article and the reason in the reading queue.'],
+  ['Ignore', 'Skip this item. The override informs the next suggestion.'],
+];
+const legend=tb2?(zh?'选择一段轨迹':'Inspect a step'):reader?(zh?'决定如何处理这篇文章':'Choose what to do with the article'):(zh?'选择一个测点查看高程':'Choose a point for its elevation');
+---
+<figure class:list={['proof',tb2?'trace':reader?'reader':'survey']}>
+  <fieldset class="proof-panel">
+    <legend class="sr-only">{legend}</legend>
+    {tb2?<>
+      <div class="proof-title"><span class="led"></span>{zh?'失败轨迹':'Failure trace'} <span class="mono">TB2</span></div>
+      <div class="trace-options">
+        {trace.map(([key,status],i)=>
+          <label class="switch">
+            <input type="radio" name="trace" value={i} checked={i===2} />
+            <span><span class="step mono">{num(i)}</span>{key}
+              <span class="result">{status}<Icon name={i===2?'close':'check'} size={14} weight={2.6}/></span>
+            </span>
+          </label>
+        )}
+      </div>
+      <div class="readout" aria-live="polite">
+        {trace.map(([, , text, title],i)=>
+          <div class={'readout-'+i}>
+            <b>{title}</b>
+            <p>{text}</p>
+          </div>
+        )}
+      </div>
+    </>:reader?<>
+      <div class="proof-title"><span class="led"></span>{zh?'试一次分诊':'Try article triage'}<span class="mono">RSS</span></div>
+      <div class="article-sample">
+        <div class="micro">Kylian &nbsp; / &nbsp; TB2 Diagnostics</div>
+        <b>{zh?'自检通过，验收为何失败？':'Why did a working service fail verification?'}</b>
+        <p>{zh?'建议现在学。这个案例有可复核的日志，适合练习定位 Agent 失败的原因。':'Learn now. The trace gives you a chance to practice diagnosing agent failures.'}</p>
+      </div>
+      <div class="reader-options">
+        {preview.map(([label],i)=>
+          <label class="switch">
+            <input type="radio" name="triage" value={i} checked={i===0} aria-controls={'route-'+i}/>
+            <span>{label}</span>
+          </label>
+        )}
+      </div>
+      <div class="readout" aria-live="polite" aria-atomic="true">
+        {preview.map(([,outcome,link],i)=><div id={'route-'+i} class={'readout-'+i}>
+          <strong><Icon name="right" size={16}/>{choices[i].title}</strong>
+          <p>{outcome} {link&&<a href={localize(lang,'/projects/tb2-diagnostics/#example')}>{link}</a>}</p>
+        </div>)}
+      </div>
+    </>:<>
+      <div class="proof-title"><span class="led"></span>{zh?'黄山 · 高程采样':'Huangshan · Elevation'} <span class="mono">SRTM</span></div>
+      <div class="survey-map">
+        <img width="800" height="560" src="/field/huangshan-contours.svg" alt={zh?'黄山局部等高线图':'Detail of Huangshan contour lines'} />
+        <svg class="journey" aria-hidden="true" viewBox="0 0 800 560">
+          <polyline points={survey.map(p=>[p.x*8,p.y*5.6].join(',')).join(' ')} fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="9 7"/>
+        </svg>
+        {survey.map((point,i)=><label class="switch pin" style={`left:${point.x}%;top:${point.y}%`}>
+          <input type="radio" name="site" value={i} checked={i===0} aria-label={(zh?'测点 ':'Point ')+String.fromCharCode(65+i)}/>
+          <span>{String.fromCharCode(65+i)}</span>
+        </label>)}
+      </div>
+      <div class="readout" aria-live="polite">
+        {survey.map((point,i)=><div class={'readout-'+i}>
+          <span>{zh?'测点':'Point'} {String.fromCharCode(65+i)}</span>
+          <b>{point.metres} <small>m</small></b>
+        </div>)}
+      </div>
+    </>}
+  </fieldset>
+  <figcaption>{tb2 ? (zh?'选择步骤查看结果。示例根据脱敏案例重绘。':'Select a step. Reconstructed from a sanitized case.') :
+    reader?(zh?'选择文章的去向。用本站案例模拟，原型截图见下文。':'Choose a path for a sample from this site. The original product screens follow.') :
+      (zh?'点击测点查看高度。数据来自本站地形图集，独立于原研究。':'Pick a point. This example uses the site’s terrain data, separate from the original study.')}</figcaption>
+</figure>
+<style>
+  .proof { min-width:0; container-type:inline-size; }
+  .proof-panel { margin:0; padding:0; min-width:0; border:0; background:#142428; color:white; }
+  .proof-title { display:flex; align-items:center; gap:11px; padding:17px 5%; font-size:0.9375rem; font-weight:640; }
+  .proof-title .mono { margin-left:auto; letter-spacing:.09em; font-size:0.75rem; color:#b6ceca; }
+  .led { width:12px; height:12px; background:var(--spring); transform:skew(-18deg); }
+  .switch { position:relative; cursor:pointer; display:block; }
+  .switch input { position:absolute; width:100%; height:100%; inset:0; opacity:0; cursor:pointer; margin:0; }
+  .switch>span { display:flex; align-items:center; gap:14px; min-height:49px; font-weight:570; padding:9px 13px; font-size:clamp(0.875rem,3.07cqw,1.1875rem); }
+  .switch:hover>span { background:#2e4748; }
+  .switch input:checked+span { background:var(--spring); color:var(--ink); font-weight:700; }
+  .switch input:focus-visible+span { outline:2px solid white; outline-offset:2px; }
+  .readout { display:grid; grid-template-columns:minmax(0,1fr); }
+  .readout>div { grid-area:1/1; visibility:hidden; }
+  .proof-panel:has(input[value="0"]:checked) .readout-0,
+  .proof-panel:has(input[value="1"]:checked) .readout-1,
+  .proof-panel:has(input[value="2"]:checked) .readout-2 { visibility:visible; }
+  .trace .proof-panel { background:radial-gradient(circle at 101% 2%,#285155,transparent 66%),#111e23; padding:2.2% 6% 5.5%; }
+  .trace .proof-title { padding-inline:0; }
+  .trace-options { position:relative; padding:1.5% 0 4% 6%; }
+  .trace-options::before { content:""; position:absolute; top:16%;bottom:21%;left:1%;width:1px; background:#7b9793; }
+  .trace-options label::before { content:""; position:absolute; top:calc(50% - 4px); left:-5.3%; transform:translateX(-50%); background:#aeccc7; width:8px; height:8px; }
+  .trace-options label:has(:checked)::before { background:var(--spring); transform:translateX(-50%) rotate(45deg); outline:1px solid var(--spring); outline-offset:3px; }
+  .trace-options label { background:#20383b; }
+  .trace-options label+label { margin-top:8px; }
+  .step { opacity:.83; font-size:.78em; }
+  .result { margin-left:auto; display:flex; gap:5px; align-items:center; font-size:.85em; }
+  .result :global(svg) { color:var(--teal); }
+  .switch:not(:last-child) input:checked+span .result :global(svg) { color:var(--ink); }
+  .trace-options .switch:last-child .result :global(svg) { background:#ab2816; color:white; border-radius:50%; }
+  .trace .readout { padding-top:5%; border-top:1px solid #5d7376; }
+  .trace b { font:660 clamp(1.375rem,5.5cqw,2.25rem)/1.2 var(--display); letter-spacing:-.017em; }
+  .trace p { margin-top:7px; color:#d3e3e0; font-size:clamp(0.875rem,3cqw,1.0625rem); line-height:1.55; }
+  .reader .proof-panel { background:linear-gradient(141deg,#122831 14%,#184345 100%); padding:1.5% 5.6% 4.4%; }
+  .reader .proof-title { padding-inline:0; }
+  .article-sample { padding:4.2% 5%; background:var(--paper); color:var(--ink); position:relative; }
+  .article-sample .micro { color:var(--jade); letter-spacing:.01em; font-size:clamp(0.6875rem,2.3cqi,0.875rem); }
+  .article-sample b { display:block; margin-block:.42em; font:680 clamp(1.125rem,4.52cqi,1.875rem)/1.26 var(--display); letter-spacing:-.018em; }
+  .article-sample b:lang(zh) { line-height:1.44; }
+  .reader p { font-size:clamp(0.875rem,3.14cqi,1.125rem); line-height:1.55; }
+  .article-sample p { color:var(--muted); }
+  .reader-options { display:flex; gap:6px; margin-block:4.2%; }
+  .reader-options label { flex:1; }
+  .reader-options .switch>span { font-size:clamp(0.875rem,3cqw,1.0625rem); min-height:46px; justify-content:center; padding-inline:6px; border:1px solid #90b5b1; }
+  .reader-options input:checked+span { border-color:var(--spring); }
+  .reader .readout strong { color:var(--spring); display:flex; gap:9px; align-items:center; font-size:clamp(0.9375rem,3.4cqi,1.3125rem); }
+  .reader .readout p { color:#ddedeb; padding-top:5px; }
+  .reader .readout a { text-decoration:underline; text-underline-offset:4px; font-weight:650; color:white; }
+  .reader .readout a:focus-visible { outline-color:var(--spring); }
+  .survey-map { position:relative; width:100%; color:#273939; background:radial-gradient(ellipse at 40% 70%,#e3f892,#d1f2d3 31%,#b0e3df 75%,#8ad1d5); }
+  .survey-map img { width:100%; opacity:.74; mix-blend-mode:multiply; }
+  .journey { position:absolute; inset:0; width:100%; height:100%; }
+  .survey-map .pin { position:absolute; transform:translate(-50%,-50%); }
+  .pin>span { background:var(--ink); color:white; width:44px; height:44px; min-height:44px; padding:0; display:grid; place-items:center; border-radius:50%; border:2px solid white; box-shadow:0 3px 10px #042e2929; }
+  .pin input:checked+span { box-shadow:0 0 0 2px var(--ink); border:2px solid var(--ink); }
+  .pin input:focus-visible+span { outline:3px dashed var(--ink); outline-offset:4px; }
+  .survey .readout>div { display:flex; align-items:center; justify-content:space-between; padding:12px 5%; }
+  .survey b { font:400 clamp(1.6875rem,6cqw,2.9375rem)/1 var(--condensed); letter-spacing:.022em; color:var(--spring); }
+  .survey small { font:650 .6em var(--sans); }
+  figcaption { font-size:0.875rem; color:var(--muted); padding-top:12px; line-height:1.55; text-wrap:pretty; }
+  @media(forced-colors:active) {
+    .trace-options .switch .result :global(svg) { color:inherit !important; background:transparent !important; }
+    .survey-map img { mix-blend-mode:normal; filter:brightness(0); opacity:.84; }
+    .survey-map label:has(:checked) span { border:4px double Highlight; }
+  }
+  @media(forced-colors:active) and (prefers-color-scheme:dark) {
+    .survey-map img { filter:brightness(0) invert(1); }
+  }
+  @media(max-width:750px) { .proof { margin-top:28px; } }
+  @container (max-width:375px) {
+    .trace-options .switch>span { padding-inline:9px; gap:8px; }
+    figcaption { font-size:0.8125rem; }
+    .reader-options .switch>span { font-size:0.8125rem; padding-inline:3px; }
+  }
+</style>

@@ -1,10 +1,11 @@
 ---
 import { f1Notes,type Lang } from '../data/content';
-import { articleUrl, localize, num } from '../data/atlas';
+import { articleUrl, localize, num, noteHeadline } from '../data/atlas';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import NextPage from './NextPage.astro';
-import RacePhoto from './RacePhoto.astro';
+import RaceHelmet from './RaceHelmet.astro';
 import Icon from './Icon.astro';
+import NoteTitle from './NoteTitle.astro';
 interface Props { lang: Lang }
 const { lang }=Astro.props;
 const zh=lang==='zh';
@@ -18,14 +19,11 @@ const description=zh?'我喜欢 F1，因为同一条赛道，装得下车手的�
       <div class="notebook-title">
         <div>
           <span class="flag micro">{zh?'随笔集':'Notebook'}</span>
-          <h1 class="marked">{title}</h1>
-          <p>{description}</p>
+          <h1 class="marked"><span lang="en">F1</span> {zh?'短札':'notes'}</h1>
+          <p>{zh?<>我喜欢 F1，因为同一条赛道，装得下车手的<span>天赋、</span>车队的工程判断、<span>商业利益</span>和规则之争。</>:description}</p>
           <a href="#notes" class="inline">{zh?'浏览短札':'Browse notes'}<Icon name="down" size={17}/></a>
         </div>
-        <figure>
-          <RacePhoto {lang} eager />
-          <figcaption class="micro">{zh?'摄于德国':'Photographed in Germany'} &nbsp; / &nbsp; Kylian</figcaption>
-        </figure>
+        <RaceHelmet {lang}/>
       </div>
     </header>
     <nav id="notes" aria-label={zh?'短札目录':'Note index'} data-chapter>
@@ -38,7 +36,7 @@ const description=zh?'我喜欢 F1，因为同一条赛道，装得下车手的�
               <strong class="micro">{note.category[lang]}</strong>
             </div>
             <div class="note-title">
-              <h2>{note.title[lang]}</h2>
+              <h2><NoteTitle title={noteHeadline(note.title[lang]).headline}/></h2>
               <p>{note.summary[lang]}</p>
             </div>
             <Icon name="right" size={34} weight={1.5}/>
@@ -51,17 +49,24 @@ const description=zh?'我喜欢 F1，因为同一条赛道，装得下车手的�
 </BaseLayout>
 <script>
   // Keep deep links shared before individual articles had their own URLs.
-  const target = document.querySelector<HTMLAnchorElement>('#notes li:target > a');
-  if (target && location.hash) location.replace(target.href);
+  function openLegacyNote() {
+    const target = document.getElementById(location.hash.slice(1));
+    if (!target?.matches('#notes li')) return;
+    const link = target.querySelector<HTMLAnchorElement>('a');
+    if (link) location.replace(link.href);
+  }
+  openLegacyNote();
+  window.addEventListener('hashchange', openLegacyNote);
 </script>
 <style>
+  .notebook h1 { --teal:var(--red-bright); }
   .notebook { padding-block:clamp(16px,2.4vw,46px) clamp(40px,4.6vw,92px); }
-  .notebook-title { display:grid; grid-template-columns: .75fr 1.35fr; gap:6vw; align-items:center; padding-top:24px; }
-  .notebook-title h1 { margin-block:20px; font-size:clamp(58px,6.25vw,120px); }
-  .notebook-title p { max-width:35ch; font-size:clamp(17px,1.32vw,22px); margin-bottom:22px; color:var(--text); }
-  figure { position:relative; }
-  figure::before { content:""; position:absolute; left:-10px; bottom:0; height:50%; width:5px; background:linear-gradient(180deg,transparent,var(--red)); }
-  figcaption { position:absolute; left:2.7%; bottom:4%; background:var(--ink); padding:7px 9px; color:white; font-size:11px; }
+  .notebook-title { display:grid; grid-template-columns: .86fr 1.19fr; gap:4.35vw; align-items:center; padding-top:24px; }
+  .notebook-title h1 { margin-block:20px; font-size:clamp(3.625rem,6.5vw,7.5rem); line-height:1.17; }
+  .notebook-title h1 span { font:400 1.08em/1 var(--condensed); letter-spacing:-.01em; }
+  .notebook-title p span { white-space:nowrap; }
+  .notebook-title p { max-width:35ch; font-size:clamp(1.0625rem,1.32vw,1.375rem); margin-bottom:22px; color:var(--text); }
+
   #notes { padding-bottom:var(--block); }
   #notes .eyeline { margin-bottom:20px; }
   ol { border-bottom:1px solid var(--line); }
@@ -69,9 +74,10 @@ const description=zh?'我喜欢 F1，因为同一条赛道，装得下车手的�
   li:first-child { border-color:var(--ink); }
   li a { display:grid; grid-template-columns: 20% 1fr 62px; gap:5vw; padding-block:clamp(30px,3.65vw,74px); align-items:start; }
   .track-side { display:flex; align-items:center; gap:24px; }
-  .track-side .mono { font-size:clamp(22px,2.45vw,40px); line-height:1.1; letter-spacing:-.065em; }
+  .track-side .mono { font:400 clamp(1.5625rem,2.6vw,2.75rem)/1.1 var(--condensed); letter-spacing:0; }
+  #notes a:hover .track-side .mono { color:var(--red); }
   .track-side strong { color:var(--muted); }
-  h2 { font:585 clamp(25px,2.24vw,40px)/1.3 var(--sans); letter-spacing:-.028em; }
+  h2 { font:585 clamp(1.5625rem,2.24vw,2.5rem)/1.3 var(--sans); letter-spacing:-.028em; }
   h2:lang(zh) { font-weight:570; line-height:1.44; letter-spacing:-.02em; }
   li p { color:var(--muted); max-width:70ch; margin-top:16px; }
   li a :global(.icon) { transition:transform .32s var(--ease); justify-self:end; }
@@ -79,21 +85,20 @@ const description=zh?'我喜欢 F1，因为同一条赛道，装得下车手的�
   li a:hover :global(.icon) { transform:translateX(4px); }
   @media(max-width:900px) {
     .notebook-title { grid-template-columns:.95fr 1.18fr; gap:4vw; }
-    .notebook-title h1 { font-size:clamp(44px,6vw,65px); }
+    .notebook-title h1 { font-size:clamp(2.75rem,6vw,4.0625rem); }
     .track-side { flex-direction:column; align-items:start; gap:12px; }
     li a { grid-template-columns:17% 1fr 34px; gap:3vw; }
   }
   @media(max-width:750px) {
     .notebook-title { display:block; padding-top:16px; }
-    .notebook-title h1 { font-size:clamp(52px,12vw,70px); margin:14px 0; }
-    .notebook-title p { margin-bottom:10px; font-size:16px; }
-    figure { margin-top:24px; }
-    figcaption { font-size:10px; }
+    .notebook-title h1 { font-size:clamp(3.25rem,12vw,4.375rem); margin:14px 0; }
+    .notebook-title p { margin-bottom:10px; font-size:1rem; }
+    .notebook-title :global(.livery) { margin-top:14px; }
     li a { grid-template-columns:1fr 32px; gap:14px; padding-block:24px; }
     .track-side { grid-column:1; flex-direction:row; align-items:center; }
     .note-title { grid-row:2; grid-column:1/-1; }
-    h2 { font-size:22px; }
-    li p { margin-top:12px; font-size:15px; }
+    h2 { font-size:1.375rem; }
+    li p { margin-top:12px; font-size:0.9375rem; }
     li a :global(.icon) { width:22px; height:22px; }
   }
 </style>

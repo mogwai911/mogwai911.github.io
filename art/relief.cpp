@@ -60,9 +60,11 @@ struct Terrain {
     }
 };
 struct Hit { float d=-10,z=0,l=0; };
+#include "flight.h"
 int main(int argc,char**argv){
     if(argc<4) return 1;
     Terrain m(argv[1]);
+    const bool flight=argc>14 && strcmp(argv[14],"--flight")==0;
     const bool orbit = argc>15 && strcmp(argv[14],"--orbit")==0;
     const bool topo = orbit || (argc>14 && strcmp(argv[14],"--relief")==0);
     const float turn = orbit ? saturate(atof(argv[15])) : 1;
@@ -110,6 +112,7 @@ int main(int argc,char**argv){
             }
         }
     }
+    if(flight) return flight_view(W,H,field,(int)arg(10,0),ref,scale);
     const V paper={255,255,255},ink={15,26,25},jade={37,117,105},cyan={174,232,211};
     printf("P6\n%d %d\n255\n",W,H);
     int variant=(int)arg(10,0);

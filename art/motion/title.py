@@ -133,6 +133,7 @@ if os.getenv('DESCRIBE')=='1':
 result=core.render(sc,frames,str(dest))
 # The farm may supervise a separate child process for an individual frame.
 if len(result)==len(frames):
+    sc.render.filepath='//renders/huangshan-'
     core.save(str(HERE/('proof.blend' if draft else 'huangshan.blend')))
     record=check.Report('Huangshan',json=str(dest/'review.json'))
     for f,path in zip(frames,result):

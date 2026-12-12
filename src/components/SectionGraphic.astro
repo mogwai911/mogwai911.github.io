@@ -1,0 +1,71 @@
+---
+/* Small cropped diagrams identify three different indexes. */
+interface Props { variant:'work'|'interests'|'map' }
+const { variant }=Astro.props;
+const rows=Array.from({length:18},(_,i)=>i);
+---
+<div class:list={['drawing',variant]} aria-hidden="true">
+  {variant==='interests' ?
+    <svg viewBox="0 0 620 330" fill="none">
+      <defs>
+        <pattern id="track-finish" width="34" height="34" patternUnits="userSpaceOnUse" patternTransform="rotate(-14) skewX(-13)">
+          <path fill="#1b3435" d="M0 0h17v17H0ZM17 17h17v17H17Z"/>
+        </pattern>
+      </defs>
+      <g transform="rotate(-14 351 109)">
+        <path d="M-98 219C202 292 189 -46 488 90L720 179L710 261C336 36 263 275 -98 237Z" fill="url(#track-finish)" opacity=".46"/>
+        <path d="M0 318C369 289 302 92 662 263" stroke="#d74721" stroke-width="8"/>
+        <path d="M-46 206C165 199 221 -22 492 42L685 84" stroke="#077e6f" stroke-width="3"/>
+        {rows.slice(0,10).map(i=><path stroke="#365d58" stroke-width="1.32" d={`M-12 ${247+i*12}C259 ${309+i*.43} 242 ${28+i*14} 536 ${149+i*18}L702 ${218+i*14}`}/>)}
+        <path d="M226 230H433M391 12v309" stroke="#111a1e" stroke-dasharray="6 10"/>
+      </g>
+    </svg>
+    : variant==='work' ?
+    <svg viewBox="0 0 620 330" fill="none">
+      <defs>
+        <pattern id="matrix" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1.6" cy="1.6" r="1.45" fill="#39595b"/></pattern>
+        <pattern id="screen" width="4.4" height="4.4" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".95" fill="#008a7d"/></pattern>
+      </defs>
+      <path d="M0 0H620V330H0Z" fill="url(#matrix)" opacity=".58"/>
+      <g transform="translate(5 -20) rotate(-9 371 170)" stroke="#0e625d" stroke-width="1.48">
+        {[142,71,0].map((dy,i)=><g transform={`translate(0 ${dy})`}>
+          <path d="M127 84L321 -10H394L577 84V106L365 211H309L127 103Z" fill={i===0?'url(#screen)':i===1?'#f7f9f8':'#bbede5'} fill-opacity={i===2?'.76':'1'} />
+          <path d="M128 84L310 186H364L577 84M310 186V209M364 186V209M129 96L309 198H363L575 95" stroke-width="1.05"/>
+          {i===2 && <>
+            <path d="M173 79L333 3H384L534 79V94L359 178H323L173 94Z" stroke-width="1.3" stroke-dasharray="5 6" />
+            <ellipse cx="350" cy="88" rx="89" ry="44" stroke="#062336" stroke-width="7" stroke-dasharray="192 35 62 29"/>
+            <ellipse cx="350" cy="88" rx="68" ry="33" stroke="#06a794" stroke-width="3" />
+            <path d="M350 19V168M218 88H478" stroke="#163530" stroke-width="1.5"/>
+          </>}
+        </g>)}
+        <path d="M117 18V359M585 -34V282M350 30V374" stroke-dasharray="5 7"/>
+        <path stroke="#168074" stroke-width="5" d="M575 30h20M585 20v20M104 85h26m-13-13v26"/>
+      </g>
+    </svg>
+    :
+    <svg viewBox="0 0 620 330" fill="none">
+      <image href="/field/huangshan-contours.svg" width="620" height="434" y="-36" opacity=".58"/>
+      <path d="M-28 258L120 254 226 148 352 148 446 54 634 54" stroke="#01574f" stroke-width="3" stroke-dasharray="7 6"/>
+      <path d="M-36 286H124L234 176H360L454 82H640" stroke="#36d6bf" stroke-width="15"/>
+      <g fill="#f7f9f8" stroke="#163230" stroke-width="3.2">
+        {[[120,254],[226,148],[352,148],[446,54]].map(([x,y])=><g transform={`translate(${x} ${y})`}>
+          <circle r="14" />
+          <circle r="5" fill="#009989" stroke="none"/>
+        </g>)}
+      </g>
+      <circle cx="446" cy="54" r="31" stroke="#116962" />
+    </svg>}
+</div>
+<style>
+  .drawing { pointer-events:none; z-index:-1; position:absolute; right:max(0px,(100vw - var(--width)) / 2 - 142px); top:0; height:100%; width:min(38vw,693px); mask-image:linear-gradient(112deg,transparent 7%,#0003 32%,#000 75%); opacity:.32; }
+  .drawing svg { position:absolute; top:50%; transform:translateY(-50%); width:100%; }
+  .map { mask-image:linear-gradient(115deg,transparent 6%,black 47%); width:min(47vw,809px); opacity:.52; }
+  .interests { opacity:.36; mask-image:linear-gradient(70deg,transparent 26%,#0001 39%,#000 86%); }
+  @media(min-width:1921px) {
+    .drawing { mask-image:linear-gradient(100deg,transparent,black 69%,#000d 80%,transparent 98%); }
+  }
+  @media(max-width:750px) {
+    .drawing { right:-8%; width:58vw; height:clamp(126px,32vw,165px); opacity:.33; mask-image:radial-gradient(ellipse 76% 82% at 82% 26%,black 25%,transparent); }
+    .map { opacity:.5; }
+  }
+</style>

@@ -20,8 +20,8 @@ const description=zh?'陈千语是我为 Codex 做的一只桌宠。打个招呼
         <h1>{title}</h1>
         <p class="pet-description">{description}</p>
         <div class="actions">
-          <a class="inline" href={companion.page} target="_blank" rel="noreferrer">PetDex<Icon name="external" size={16}/></a>
-          <a class="inline" href={companion.repo} target="_blank" rel="noreferrer">GitHub<Icon name="external" size={16}/></a>
+          <a class="inline" href={companion.repo} target="_blank" rel="noreferrer">{zh?'GitHub 安装说明':'GitHub install guide'}<Icon name="external" size={16}/></a>
+          <a class="inline" href={companion.page} target="_blank" rel="noreferrer">Petdex<Icon name="external" size={16}/></a>
         </div>
       </header>
       <div data-pet class="pet-console">
@@ -56,9 +56,9 @@ const description=zh?'陈千语是我为 Codex 做的一只桌宠。打个招呼
 <style>
   .pet-page { padding-block:clamp(16px,2.4vw,42px) var(--block); }
   .pet-layout { display:grid; grid-template-columns: .88fr 1fr; align-items:center; gap:7vw; padding-top:clamp(34px,4.5vw,80px); }
-  .pet-layout h1 { margin:20px 0; font-size:clamp(55px,6vw,103px); }
-  .pet-layout h1:lang(zh) { font-size:clamp(46px,5vw,93px); }
-  .pet-description { font-size:clamp(17px,1.38vw,24px); color:var(--text); max-width:34ch; }
+  .pet-layout h1 { margin:20px 0; font-size:clamp(3.4375rem,6vw,6.4375rem); }
+  .pet-layout h1:lang(zh) { font-size:clamp(2.875rem,5vw,5.8125rem); }
+  .pet-description { font-size:clamp(1.0625rem,1.38vw,1.5rem); color:var(--text); max-width:34ch; }
   .pet-layout .actions { margin-top:24px; }
   .pet-console { max-width:680px; }
   .pet-stage {
@@ -74,32 +74,36 @@ const description=zh?'陈千语是我为 Codex 做的一只桌宠。打个招呼
   .motion { display:grid; place-items:center; width:44px; height:44px; border:1px solid #ffffff80; }
   .motion:hover { background:var(--paper); color:var(--ink); }
   .motion:focus-visible { outline-color:white; }
-  .pet-message { background:var(--paper); color:var(--ink); margin-block:20px 24px; padding:11px 20px; font-size:15px; line-height:1.42; text-align:center; position:relative; }
+  .pet-message { background:var(--paper); color:var(--ink); margin-block:20px 24px; padding:11px 20px; font-size:0.9375rem; line-height:1.42; text-align:center; position:relative; }
   .pet-message::before { content:""; position:absolute; top:99%; left:50%; transform:translateX(-50%); border:8px solid transparent; border-top-color:var(--paper); }
-  .timer { font-size:clamp(46px,4.5vw,78px); line-height:1.14; letter-spacing:-.05em; padding-block:12px 30px; }
+  .timer { font-size:clamp(2.875rem,4.5vw,4.875rem); line-height:1.14; letter-spacing:-.05em; padding-block:12px 30px; }
   .duration { position:absolute; inset:auto 0 0; height:4px; background:#345555; }
   .duration i { display:block; width:100%; height:100%; background:#acedcf; transform:scaleX(0); transform-origin:left; }
   .pet-tools { display:grid; grid-template-columns:1fr 1.15fr 1fr; gap:8px; margin-top:12px; }
-  .pet-tools button { min-height:50px; font-size:14px; display:flex; align-items:center; justify-content:center; gap:8px; font-weight:560; }
+  /* Keep the session note still while the focus timer becomes interactive. */
+  @media (scripting:enabled) {
+    .pet-tools[hidden] { display:grid !important; visibility:hidden; }
+  }
+  .pet-tools button { min-height:50px; font-size:0.875rem; display:flex; align-items:center; justify-content:center; gap:8px; font-weight:560; }
   .pet-tools button:not(.button) { border:1px solid var(--rule); }
   .pet-tools button:not(.button):hover { color:var(--jade); border-color:var(--jade); }
   .pet-tools .button { grid-column:1/-1; gap:24px; }
   [data-still] .motion :global(.icon:first-child), .pet-stage:not([data-still]) .motion :global(.icon:last-child),
   [data-running] .button :global(.icon:first-of-type), .pet-console:not([data-running]) .button :global(.icon:last-of-type) { display:none; }
-  .session-hint { font-size:13px; color:var(--muted); margin-top:14px; letter-spacing:.005em; }
+  .session-hint { font-size:0.8125rem; color:var(--muted); margin-top:14px; letter-spacing:.005em; }
   @media(max-width:930px) {
     .pet-layout { gap:4vw; grid-template-columns:.82fr 1fr; }
-    .pet-tools button { font-size:13px; }
+    .pet-tools button { font-size:0.8125rem; }
   }
   @media(max-width:760px) {
     .pet-layout { grid-template-columns:1fr; padding-top:12px; gap:22px; }
     .pet-layout .eyeline { display:none; }
-    .pet-layout h1,.pet-layout h1:lang(zh) { margin:0 0 10px; font-size:clamp(39px,10.6vw,63px); }
-    .pet-description { font-size:16px; max-width:45ch; }
+    .pet-layout h1,.pet-layout h1:lang(zh) { margin:0 0 10px; font-size:clamp(2.4375rem,10.6vw,3.9375rem); }
+    .pet-description { font-size:1rem; max-width:45ch; }
     .pet-layout .actions { margin-top:6px; }
     .pet-stage { --pet:172px; padding-top:10px; }
-    .timer { font-size:43px; padding-block:0 16px; }
-    .pet-message { margin:6px 0 14px; padding:9px 14px; font-size:14px; }
+    .timer { font-size:2.6875rem; padding-block:0 16px; }
+    .pet-message { margin:6px 0 14px; padding:9px 14px; font-size:0.875rem; }
     .pet-tools button:not(.button) { padding:6px 4px; min-height:46px; line-height:1.25; }
     .pet-tools { gap:6px; }
     .pet-tools button { gap:5px; }

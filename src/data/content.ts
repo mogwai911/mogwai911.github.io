@@ -90,7 +90,7 @@ export const projects: ProjectCase[] = [
     },
     workflow: {
       zh: {
-        heading: '一条内容如何从“待处理”，变成明确行动',
+        heading: '收到文章，先读还是先存？',
         summary: '产品价值不在于替用户读完内容，而在于减少重复判断，并让每一次接受或改判都能改善下一次分诊。',
         stages: [
           { actor: '内容源', title: '内容进入收件箱', text: 'RSS 条目与来源信息进入待处理队列。' },
@@ -106,7 +106,7 @@ export const projects: ProjectCase[] = [
         feedback: { actor: '反馈闭环', title: '接受与改判回写偏好', text: '系统记录建议是否被采纳、用户改成了什么，并在下一轮调整分诊依据。' },
       },
       en: {
-        heading: 'How an item moves from backlog to a clear action',
+        heading: 'Read this now or save it?',
         summary: 'The product does not create value by reading on the user’s behalf. It reduces repeated judgment and uses every acceptance or override to improve the next triage decision.',
         stages: [
           { actor: 'Source', title: 'Item enters the inbox', text: 'An RSS item and its source metadata enter the triage queue.' },
@@ -135,8 +135,8 @@ export const projects: ProjectCase[] = [
       ],
     },
     evidence: {
-      zh: ['核心路径已在个人环境中完整跑通', '提供可复现的容器镜像', '用改判记录验证建议是否真正节省判断'],
-      en: ['Core journey verified end to end in a personal environment', 'Reproducible container image available', 'Overrides recorded to test whether recommendations actually save judgment'],
+      zh: ['核心路径已在个人环境中完整跑通', '提供可复现的容器镜像', '我记录每次改判，想看看推荐能否减少反复筛选'],
+      en: ['Core journey verified end to end in a personal environment', 'Reproducible container image available', 'I logged my overrides to see whether recommendations saved me time'],
     },
     boundary: {
       zh: '当前证据来自个人场景，不代表已经完成大规模用户验证；改判率的解释仍需要更长周期的数据。',
@@ -211,14 +211,14 @@ export const projects: ProjectCase[] = [
     },
     workflow: {
       zh: {
-        heading: '一次 Agent 失败如何变成可执行的修复优先级',
+        heading: 'Agent 出错后，先修哪里？',
         summary: '诊断的业务价值，是让研发不再从整段日志里猜原因：高置信样本快速归档，争议样本交给人，所有结果最终指向下一轮修复。',
         stages: [
           { actor: '运行环境', title: '采集失败轨迹', text: '汇总命令、日志、报错、耗时与模型决策。' },
           { actor: '诊断管线', title: '抽取证据与转折点', text: '区分最终报错、上游异常和真正根因。' },
           { actor: 'LLM Judge', title: '按固定分类归因', text: '输出 L1/L2 标签、引用证据、解释和置信度。' },
         ],
-        decision: { actor: '质量控制', title: '证据与置信度足以支持结论吗？', text: '系统检查证据完整性、标签覆盖和不同判断之间是否冲突。' },
+        decision: { actor: '质量控制', title: '证据和置信度够吗？', text: '系统检查证据完整性、标签覆盖和不同判断之间是否冲突。' },
         branches: [
           { condition: '一致且高置信', title: '进入结构化诊断库', text: '直接用于批次统计、问题聚类和修复排序。' },
           { condition: '低置信 / 冲突', title: '提交人工仲裁', text: '复核原始轨迹，确认标签或纠正根因。' },
@@ -227,7 +227,7 @@ export const projects: ProjectCase[] = [
         feedback: { actor: '研发闭环', title: '诊断结果转成修复与回归测试', text: '按影响与频率确定优先级；修复后重新运行任务，新的轨迹再次进入诊断。' },
       },
       en: {
-        heading: 'How an agent failure becomes an actionable repair priority',
+        heading: 'Which failure should we fix first?',
         summary: 'The business value of diagnosis is removing guesswork from long traces: confident cases move quickly, disputed cases go to people, and every result points to the next repair cycle.',
         stages: [
           { actor: 'Runtime', title: 'Capture the failure trace', text: 'Collect commands, logs, errors, timing, and model decisions.' },
@@ -326,7 +326,7 @@ export const projects: ProjectCase[] = [
     },
     workflow: {
       zh: {
-        heading: '一个 GIS 需求如何走到可运行、可验证的结果',
+        heading: '从 GIS 需求到可验证的结果',
         summary: '核心不是“生成代码”，而是把知识依据、数据选择、执行反馈和空间结果验证接成闭环，减少看似正确却无法交付的答案。',
         stages: [
           { actor: '用户', title: '提出空间任务', text: '说明目标、输入数据、空间关系和期望交付物。' },
@@ -342,7 +342,7 @@ export const projects: ProjectCase[] = [
         feedback: { actor: '验证闭环', title: '失败原因回流到检索与规划', text: '错误不被隐藏在最终答案里，而是定位到知识、数据、计划、执行或评测环节后重新运行。' },
       },
       en: {
-        heading: 'How a GIS request becomes a runnable, verifiable result',
+        heading: 'From a GIS request to a verified output',
         summary: 'The core is not code generation alone. It is a loop that connects grounding, data selection, execution feedback, and spatial validation so plausible but undeliverable answers are exposed.',
         stages: [
           { actor: 'User', title: 'Describe a spatial task', text: 'State the goal, input data, spatial relationships, and expected artifact.' },
@@ -371,7 +371,7 @@ export const projects: ProjectCase[] = [
       ],
     },
     evidence: {
-      zh: ['构建 6k+ GIS QA 与 320 条 Query-Code 数据', '相对基线 CodeBLEU 提升 78.3%', '35 个 GIS 任务平均约 5 分钟完成', '防御性代码写法提升 50%'],
+      zh: ['6k+ 组 GIS 问答与 320 条代码样本', '相对基线 CodeBLEU 提升 78.3%', '35 个 GIS 任务平均约 5 分钟完成', '防御性代码写法提升 50%'],
       en: ['Built 6k+ GIS QA pairs and 320 Query-Code examples', '78.3% CodeBLEU improvement over baseline', '35 GIS tasks completed in about five minutes on average', '50% improvement in defensive coding patterns'],
     },
     boundary: {
@@ -441,7 +441,7 @@ export const projects: ProjectCase[] = [
     },
     workflow: {
       zh: {
-        heading: '一个镜头如何从创作意图进入可控的迭代',
+        heading: '怎样逐次调整一个镜头？',
         summary: '流程把“多抽几次卡”改成有依据的创作决策：通过的镜头固化为下一镜资产，失败的镜头明确改哪个变量、为什么改。',
         stages: [
           { actor: '创作者', title: '定义镜头的叙事任务', text: '先说清这一镜要推进什么信息、情绪或动作。' },
@@ -457,7 +457,7 @@ export const projects: ProjectCase[] = [
         feedback: { actor: '创作闭环', title: '把失败原因沉淀为下一轮规则', text: '记录为何淘汰、修改了什么、结果是否改善；已通过镜头继续进入下一镜或最终剪辑。' },
       },
       en: {
-        heading: 'How a shot moves from creative intent into controlled iteration',
+        heading: 'How do I refine a shot?',
         summary: 'The flow replaces blind retries with explicit creative decisions: accepted shots become assets for the next scene, while failed shots identify which variable should change and why.',
         stages: [
           { actor: 'Creator', title: 'Define the shot’s narrative job', text: 'State what information, emotion, or action this shot must advance.' },
@@ -581,7 +581,7 @@ export const f1Notes: F1Note[] = [
       en: [
         'Motorsport embeds individual skill inside a collective system. A driver determines how tyres are used and when risk is taken; engineers define the performance window available; race control and regulatory interpretation decide which risks are permitted. The finishing order is therefore a composite of driving, organization, and governance.',
         'Controversy often comes from three ideas of fairness colliding. Drivers want consistent decisions within a race, teams need stable rules to justify long-term investment, and audiences want uncertainty. A safety car, penalty, or technical directive can strengthen one kind of fairness while weakening another.',
-        'I understand sporting purity as clarity of causality. Mechanical limits, strategy, and luck may all influence victory, but competitors should know the boundaries beforehand and understand decisions afterward. F1 cannot remove politics, but it can make rule-making and enforcement more legible.',
+        'What I want from a race is to understand how the result came about. The car, the strategy and even luck all play a part. Everyone should know the rules before the start and be able to see why a decision went one way or the other after the finish. F1 can be much more open about how it makes and applies those rules.',
       ],
     },
   },
@@ -605,10 +605,10 @@ export const f1Notes: F1Note[] = [
       en: [
         'F1’s revenue structure shows a championship that is also a global media and live-experience business. Media rights determine how racing reaches audiences, promotion fees influence which cities host it, and sponsorship brings commercial narratives into teams and coverage. Together they drive expansion and redefine who the core customer is.',
         'New markets, audiences, and stronger media products can extend the sport’s life. The costs may include pressure on historic circuits, higher ticket prices, and schedules designed for global distribution. Nostalgia cannot be the only standard, but revenue growth alone is too simple a definition of success.',
-        'The better question is whether growth strengthens racing in return: a healthier team ecosystem, more affordable access, and durable value for host communities. Commercialization and sporting purity are not natural enemies. What matters is whether growth is reinvested into the shared track.',
+        'I want to know what the sport gets back as it grows. Can more teams afford to compete? Can more fans afford a ticket? A city puts on a race for a weekend. What does it get to keep when everyone goes home?',
       ],
     },
-    sources: [{ label: 'Liberty Media 2025 Annual Report', url: 'https://www.libertymedia.com/investors/financial-information/sec-filings/content/0001104659-26-020653/0001104659-26-020653.pdf' }],
+    sources: [{ label: 'Liberty Media 2025 Annual Report', url: 'https://www.sec.gov/Archives/edgar/data/1560385/000110465926020653/lmca-20251231x10k.htm' }],
   },
   {
     id: 'technical-boundaries',

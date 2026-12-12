@@ -16,11 +16,11 @@ const projects = localize(lang,'/work/');
     <header class="portrait">
       <figure>
         <img src="/images/vienna-hero-1800.webp" srcset="/images/vienna-hero-960.webp 960w, /images/vienna-hero-1800.webp 1800w" sizes="(max-width:750px) 90vw, 48vw" width="1800" height="1200" fetchpriority="high" alt={zh?'我在维也纳金色大厅里望向右侧':'Looking to the right inside the Golden Hall in Vienna'}/>
-        <figcaption>{zh?'旅行时，我喜欢先看一会儿。':'When I travel, I like to stop and watch for a while.'}</figcaption>
+        <figcaption>{zh?'维也纳 · 金色大厅':'Golden Hall · Vienna, Austria'}</figcaption>
       </figure>
       <div class="bio">
         <div class="flag micro">{title}</div>
-        <h1>{zh?'你好，我是':'Hi, I’m'} <span lang="en">Kylian</span><Seal/></h1>
+        <h1>{zh?'你好，':'Hi, '}<span class="self">{zh?'我是 ':"I’m "}<span lang="en">Kylian</span><Seal/></span></h1>
         <p class="opener">{zh?'我学的是地理信息科学，现在做 AI 应用和 Agent 评测。':'I studied geographic information science. Today I build AI tools and evaluate agents.'}</p>
         <p>{zh?'做地图时，一条路画得再精确，也得去现场核对。现在读一段智能体的执行日志，我还是会问同一个问题，手里的证据够不够？':'When I worked on maps, tracing a road precisely was only half the job. We still had to check it against the street. Reading an agent’s logs brings me back to the same question. What evidence would convince me this is right?'}</p>
         <p>{zh?'工作之外，我拍照、看 F1，也会把一些单纯想看到的东西做出来。':'Outside work I take photographs, follow Formula 1 and build things simply because I want to see them exist.'}</p>
@@ -59,24 +59,25 @@ const projects = localize(lang,'/work/');
       </div>
     </section>
     <nav class="related rule" aria-label={zh?'继续浏览':'Continue browsing'}>
-      <a href={localize(lang,'/terrain/')}>{zh?'山水与高程':'Terrain prints'} <Icon name="right" size={27}/></a>
+      <a href={localize(lang,'/terrain/')}>{zh?'地形图集':'Terrain atlas'} <Icon name="right" size={27}/></a>
       <a href={localize(lang,'/hobbies/')}>{zh?'工作之外':'Interests'} <Icon name="right" size={27}/></a>
     </nav>
   </div>
 </BaseLayout>
 <style>
-  .portrait, .cv-grid { display:grid; grid-template-columns:1.04fr 1fr; gap:7vw; }
+  .portrait, .cv-grid { display:grid; grid-template-columns:minmax(0,1.04fr) minmax(0,1fr); gap:7vw; }
   .portrait { align-items:center; padding-top:clamp(44px,5.48vw,96px); padding-bottom:var(--block); }
   .portrait img { width:100%; aspect-ratio:1.03; object-fit:cover; object-position:35% 64%; }
   .portrait figure { position:relative; }
-  .portrait figure::before { content:""; position:absolute; right:-12px; width:6px; height:32%; top:0; background:linear-gradient(var(--red),var(--red-bright) 52%,transparent); }
-  figcaption { color:var(--muted); font-size:14px; margin-top:12px; }
-  h1 { font-size:clamp(49px,5.1vw,96px); line-height:1.15; margin:25px 0; text-wrap:balance; }
-  h1:lang(zh) { font-size:clamp(42px,4vw,77px); }
-  h1 span { display:inline-block; letter-spacing:-.05em; font-weight:665; }
-  h1 :global(.seal) { margin-left:.22em; width:.37em; height:auto; display:inline-block; color:var(--red); vertical-align:super; }
+  .portrait figure::before { content:""; position:absolute; right:-12px; width:6px; height:32%; top:0; background:linear-gradient(var(--jade),var(--red-bright) 52%,transparent); }
+  figcaption { color:var(--muted); font-size:0.875rem; margin-top:12px; }
+  h1 { font-size:clamp(3.0625rem,5.1vw,6rem); line-height:1.15; margin:25px 0; text-wrap:balance; }
+  h1:lang(zh) { font-size:clamp(2.625rem,4vw,4.8125rem); }
+  h1 .self { display:inline-block; max-width:100%; }
+  h1 span[lang] { display:inline-block; letter-spacing:-.025em; font-weight:665; }
+  h1 :global(.seal) { margin-left:.22em; width:.37em; height:auto; display:inline-block; color:var(--jade); vertical-align:super; }
   .bio p, .roles p { color:var(--text); }
-  .bio .opener { font-size:clamp(20px,1.58vw,30px); line-height:1.46; font-weight:550; letter-spacing:-.023em; color:var(--ink); }
+  .bio .opener { font-size:clamp(1.25rem,1.58vw,1.875rem); line-height:1.46; font-weight:550; letter-spacing:-.023em; color:var(--ink); }
   .bio .opener:lang(zh) { line-height:1.63; letter-spacing:0; }
   .bio p { max-width:52ch; }
   .bio p+p { margin-top:18px; }
@@ -84,31 +85,43 @@ const projects = localize(lang,'/work/');
   .cv-grid { padding-top:14px; }
   .cv h3 { border-bottom:1px solid var(--ink); padding-bottom:16px; font-weight:550; letter-spacing:.06em; }
   .cv h3:not(:first-child) { margin-top:48px; }
-  article { padding-top:22px; }
-  article+article { border-top:1px solid var(--line); margin-top:29px; }
-  .mono { font-size:13px; color:var(--jade); }
+  .roles article { padding:24px 0 0 28px; position:relative; }
+  .roles article+article { padding-top:35px; }
+  .roles article::before { content:""; position:absolute; top:calc(24px + .7em); left:1px; width:7px; height:7px; border:2px solid var(--jade); background:var(--paper); transform:translateY(-50%) rotate(45deg); z-index:1; }
+  .roles article+article::before { top:calc(35px + .7em); }
+  .roles article:not(:last-child)::after { content:""; position:absolute; width:1px; top:calc(24px + .7em); left:6px; bottom:calc(-35px - .7em); background:#8eb4ae; }
+  .roles article:has(+h3)::after { bottom:0; background:linear-gradient(#8eb4ae,transparent); }
+  .roles article:first-of-type::before { background:var(--teal); }
+  .mono { font-size:0.8125rem; color:var(--jade); }
   .place { margin-block:5px 10px; font-size:.97em; }
-  .roles p:not(.place) { margin-top:16px; font-size:16px; line-height:1.68; color:var(--muted); }
-  h4 { font-size:clamp(21px,1.7vw,32px); line-height:1.32; font-weight:610; margin:9px 0 0; letter-spacing:-.025em; }
-  li { padding-block:14px; border-bottom:1px solid var(--line); color:var(--text); font-size:15px; }
+  .roles p:not(.place) { margin-top:16px; font-size:1rem; line-height:1.68; color:var(--muted); }
+  h4 { font-size:clamp(1.3125rem,1.7vw,2rem); line-height:1.32; font-weight:610; margin:9px 0 0; letter-spacing:-.025em; }
+  li { padding-block:14px; border-bottom:1px solid var(--line); color:var(--text); font-size:0.9375rem; }
   .related { display:grid; grid-template-columns:1fr 1fr; gap:7vw; padding-block:clamp(36px,4vw,72px); }
-  .related a { display:flex; align-items:center; justify-content:space-between; min-height:50px; gap:16px; font-size:clamp(22px,2vw,38px); font-weight:570; letter-spacing:-.04em; }
+  .related a { display:flex; align-items:center; justify-content:space-between; min-height:50px; gap:16px; font-size:clamp(1.375rem,2vw,2.375rem); font-weight:570; letter-spacing:-.02em; }
   .related a:hover { color:var(--jade); }
   @media(max-width:1050px) {
     .portrait,.cv-grid { gap:5vw; }
     .portrait img { aspect-ratio:.8; }
   }
   @media(max-width:750px) {
-    .portrait,.cv-grid { grid-template-columns:1fr; gap:38px; }
+    .portrait,.cv-grid { grid-template-columns:minmax(0,1fr); gap:38px; }
     .portrait img { aspect-ratio:1.4; }
     .portrait figure { grid-row:2; }
-    .portrait h1 { margin:14px 0 18px; font-size:clamp(36px,9.1vw,60px); }
-    .portrait h1:lang(en) { font-size:clamp(39px,10.85vw,76px); }
-    .portrait .opener { font-size:19px; }
+    .portrait h1 { margin:14px 0 18px; font-size:clamp(2.25rem,9.1vw,3.75rem); }
+    .portrait h1:lang(en) { font-size:clamp(2.4375rem,10.85vw,4.75rem); }
+    .portrait .opener { font-size:1.1875rem; }
     .portrait p+p { margin-top:14px; }
     .actions { margin-top:21px; }
     .related { grid-template-columns:1fr; gap:12px; }
     .cv-grid { padding-top:0; }
     .cv h3:not(:first-child) { margin-top:36px; }
+  }
+  :global([data-large-type]) .portrait h1:lang(en),
+  :global([data-large-type]) .portrait h1:lang(zh) { font-size:min(15vw,3rem); }
+  @media(max-width:1140px) {
+    :global([data-large-type]) .portrait, :global([data-large-type]) .cv-grid { grid-template-columns:minmax(0,1fr); gap:38px; }
+    :global([data-large-type]) .portrait figure { grid-row:2; }
+    :global([data-large-type]) .portrait img { aspect-ratio:1.55; }
   }
 </style>

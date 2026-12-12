@@ -1,0 +1,9 @@
+---
+/** Keep short Chinese phrases together wherever an article title appears. */
+interface Props { title:string }
+const {title}=Astro.props;
+const groups=/((?:胜利|赛道|决定吗|车手|车队|与规则|如何|共同|塑造|竞技公平|成为|全球生意|赛事|还需要|为谁|服务|技术规则|从来不是|中立的|与厂商|争夺|性能边界)[、，：？]?)/;
+const parts=title.split(groups);
+---
+{parts.map((part,i)=>i%2?<span>{part}</span>:part)}
+<style>span { white-space:nowrap; }</style>

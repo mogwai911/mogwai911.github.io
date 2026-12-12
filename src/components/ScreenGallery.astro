@@ -7,11 +7,23 @@ const { lang, project } = Astro.props;
 const zh=lang==='zh';
 const altHeights = [755,672,827];
 const screens = project.images!;
+// Fixed source-pixel bounds keep a complete decision, toolbar or insight
+// in frame even at 320 px. Zoom opens at the centre of the same detail.
+const previews = [
+  { x:882, y:154, width:337, height:222 },
+  { x:1101, y:259, width:294, height:189 },
+  { x:189, y:179, width:448, height:243 },
+];
+const focus = previews.map(({x,y,width,height},i) => [(x+width/2)/1400,(y+height/2)/altHeights[i]]);
+function crop(index:number) {
+  const {x,y,width,height} = previews[index];
+  return `--left:${-100*x/width}%;--top:${-100*y/height}%;--width:${140000/width}%;--size:${width} / ${height}`;
+}
 ---
 <div class="screens">
   {screens.map((image,i)=>
     <figure>
-      <a href={image.src} class="screen-shot" data-open-screen target="_blank" rel="noreferrer">
+      <a href={image.src} class="screen-shot" data-open-screen data-x={focus[i][0]} data-y={focus[i][1]} style={crop(i)} target="_blank" rel="noreferrer">
         <img src={image.src} width="1400" height={altHeights[i]} loading="lazy" alt={image.alt[lang]} />
         <span><Icon name="expand" size={17}/>{zh?'放大':'Enlarge'}</span>
       </a>
@@ -24,10 +36,17 @@ const screens = project.images!;
     <div id="screen-title" aria-live="polite"></div>
     <button type="button" data-close aria-label={zh?'关闭预览':'Close preview'}><Icon name="close" /></button>
   </header>
-  <div class="zoom-body"><img src={screens[0].src} alt="" data-zoomed loading="lazy"/></div>
+  <div class="zoom-body" tabindex="0" role="region" aria-label={zh?'界面截图，放大后可以滑动':'Screenshot. Scroll to pan when zoomed.'}>
+    <img src={screens[0].src} alt="" data-zoomed loading="lazy" draggable="false" />
+  </div>
   <div class="modal-bar">
     <button type="button" data-prev aria-label={zh?'前一张':'Previous image'}><Icon name="left" /></button>
-    <a class="text-link" data-full target="_blank" rel="noreferrer">{zh?'打开原图':'Open full size'}<Icon name="external" size={16}/></a>
+    <div class="zoom-levels" role="group" aria-label={zh?'缩放比例':'Magnification'}>
+      <button type="button" data-size="fit">{zh?'全图':'Fit'}</button>
+      <button type="button" data-size="1">1×</button>
+      <button type="button" data-size="2">2×</button>
+    </div>
+    <a class="text-link" data-full target="_blank" rel="noreferrer">{zh?'原图':'Original'}<Icon name="external" size={16}/></a>
     <button type="button" data-next aria-label={zh?'后一张':'Next image'}><Icon name="right" /></button>
   </div>
 </dialog>
@@ -37,21 +56,60 @@ const screens = project.images!;
   const image = viewer.querySelector<HTMLImageElement>('[data-zoomed]')!;
   const title = viewer.querySelector<HTMLElement>('#screen-title')!;
   const full = viewer.querySelector<HTMLAnchorElement>('[data-full]')!;
+  const viewport = viewer.querySelector<HTMLElement>('.zoom-body')!;
+  const scales = Array.from(viewer.querySelectorAll<HTMLButtonElement>('[data-size]'));
   let active = 0;
+  let size = 'fit';
+  let last: HTMLAnchorElement | undefined;
+  function scaleTo(value: string, refocus = true) {
+    size=value;
+    const fit=value==='fit';
+    const link=shots[active];
+    const x=refocus? Number(link.dataset.x) : (viewport.scrollLeft+viewport.clientWidth/2)/viewport.scrollWidth;
+    const y=refocus? Number(link.dataset.y) : (viewport.scrollTop+viewport.clientHeight/2)/viewport.scrollHeight;
+    viewport.classList.toggle('zoomed',!fit);
+    image.style.width=fit?'':(Number(value)*1400)+'px';
+    scales.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.size===value)));
+    const left=fit?0:x*viewport.scrollWidth-viewport.clientWidth/2;
+    const top=fit?0:y*viewport.scrollHeight-viewport.clientHeight/2;
+    viewport.scrollTo(left,top);
+  }
   function loadShot(index: number) {
     active=(index+shots.length)%shots.length;
     const link=shots[active];
+    image.width=1400;
+    image.height=Number(link.querySelector('img')!.getAttribute('height'));
+    image.style.aspectRatio = '1400 / '+link.querySelector('img')!.getAttribute('height');
     image.src=full.href=link.href;
     image.alt=link.querySelector('img')!.alt;
     title.textContent=(active+1)+' / '+shots.length+'   ·   '+image.alt;
+    scaleTo(size);
   }
   if (viewer && typeof viewer.showModal==='function') {
     shots.forEach((link,i) => link.addEventListener('click', e => {
       if (e.shiftKey || e.metaKey || e.altKey || e.ctrlKey) return;
       e.preventDefault();
-      loadShot(i);
+      last=link;
+      size=innerWidth<820?'1':'fit';
       viewer.showModal();
+      loadShot(i);
     }));
+    viewer.addEventListener('close',()=>last?.focus({preventScroll:true}));
+    for (const button of scales) {
+      button.addEventListener('click',()=>scaleTo(button.dataset.size!,size==='fit'));
+    }
+    // Touch devices pan natively. Provide the same grab gesture for a mouse.
+    let drag: {x:number;y:number;left:number;top:number} | null=null;
+    viewport.addEventListener('pointerdown',e=>{
+      if(e.pointerType==='touch'||e.button!==0||size==='fit') return;
+      viewport.setPointerCapture(e.pointerId);
+      drag={x:e.clientX,y:e.clientY,left:viewport.scrollLeft,top:viewport.scrollTop};
+    });
+    viewport.addEventListener('pointermove',e=>{
+      if(!drag) return;
+      viewport.scrollTo(drag.left+drag.x-e.clientX,drag.top+drag.y-e.clientY);
+    });
+    viewport.addEventListener('lostpointercapture',()=>{drag=null;});
     viewer.addEventListener('click', e => {
       const bounds = viewer.getBoundingClientRect();
       if (e.target===viewer && (e.clientY<bounds.top || e.clientY>bounds.bottom || e.clientX<bounds.left || e.clientX>bounds.right)) viewer.close();
@@ -60,6 +118,7 @@ const screens = project.images!;
     viewer.querySelector('[data-prev]')!.addEventListener('click',()=>loadShot(active-1));
     viewer.querySelector('[data-next]')!.addEventListener('click',()=>loadShot(active+1));
     viewer.addEventListener('keydown', e=>{
+      if (e.target===viewport && size!=='fit') return;
       if (e.key==='ArrowLeft'||e.key==='ArrowRight') {
         e.preventDefault();
         loadShot(active+(e.key==='ArrowRight'?1:-1));
@@ -73,21 +132,37 @@ const screens = project.images!;
   .screen-shot { display:block; position:relative; border:1px solid #c7cac5; background:var(--wash); }
   figure:not(:first-child) .screen-shot { aspect-ratio:1.8; display:flex; align-items:center; }
   .screen-shot img { width:100%; height:100%; object-fit:contain; }
-  .screen-shot span { position:absolute; bottom:8px; right:8px; display:flex; padding:7px 9px; color:white; background:var(--ink); align-items:center; gap:7px; font-size:13px; }
+  .screen-shot span { position:absolute; bottom:8px; right:8px; display:flex; padding:7px 9px; color:white; background:var(--ink); align-items:center; gap:7px; font-size:0.8125rem; }
   .screen-shot:hover span { background:var(--jade); }
   figcaption { display:flex; gap:16px; margin-top:14px; align-items:baseline; }
-  figcaption .micro { color:var(--red); }
-  figcaption p { font-size:15px; color:var(--muted); line-height:1.56; margin-top:4px; }
+  figcaption .micro { color:var(--jade); }
+  figcaption p { font-size:0.9375rem; color:var(--muted); line-height:1.56; margin-top:4px; }
   :global(html:has(dialog[open])) { overflow:hidden; }
   dialog { color:var(--ink); border:none; padding:0; width:min(1420px,96vw); max-height:96dvh; max-width:96vw; background:var(--paper); }
   dialog::backdrop { background:#091511d9; }
-  .modal-bar { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:7px 15px; font-size:14px; }
+  .modal-bar { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:7px 15px; font-size:0.875rem; }
   .modal-bar button { width:44px; height:44px; display:grid; place-items:center; }
   .modal-bar button:hover { background:var(--ink); color:white; }
-  .zoom-body img { width:100%; object-fit:contain; max-height:calc(96dvh - 132px); }
+  .zoom-body { overflow:auto; overscroll-behavior:contain; max-height:calc(96dvh - 145px); background:var(--wash); }
+  .zoom-body:focus-visible { outline-offset:-3px; }
+  .zoom-body img { display:block; margin:auto; width:100%; height:auto; object-fit:contain; max-height:calc(96dvh - 145px); }
+  .zoom-body.zoomed { cursor:grab; }
+  .zoom-body.zoomed:active { cursor:grabbing; }
+  .zoom-body.zoomed img { max-width:none; max-height:none; }
+  .zoom-levels { display:flex; align-items:center; gap:2px; }
+  .zoom-levels button { font-size:0.875rem; }
+  .zoom-levels button[aria-pressed=true] { background:var(--ink); color:var(--spring); }
+  dialog .text-link { gap:6px; }
   @media (max-width:630px) {
     .screens { grid-template-columns:1fr; gap:28px; }
-    figure:not(:first-child) .screen-shot { aspect-ratio:auto; }
-    .modal-bar { padding-inline:9px; }
+    .modal-bar { padding-inline:7px; font-size:0.8125rem; gap:2px; }
+    .screen-shot, figure:not(:first-child) .screen-shot { aspect-ratio:var(--size); overflow:hidden; display:block; }
+    .screen-shot img { position:absolute; left:var(--left); top:var(--top); width:var(--width); max-width:none; height:auto; }
+    .screen-shot span { top:0; bottom:auto; right:0; padding:6px 9px; gap:5px; font-size:0.75rem; }
+    .modal-bar button { flex:none; }
+    dialog .text-link { font-size:0.75rem; }
+  }
+  @media (max-width:350px) {
+    dialog .text-link { width:42px; font-size:0; gap:0; }
   }
 </style>

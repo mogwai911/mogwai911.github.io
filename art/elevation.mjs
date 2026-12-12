@@ -9,11 +9,7 @@ import { execFileSync } from 'node:child_process';
 import { writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 
-export const places = {
-  wuling: [29.35,110.47],
-  huangshan: [30.14,118.165],
-  huashan: [34.484,110.08],
-};
+import { places } from './places.mjs';
 const target = resolve('output/elevation');
 mkdirSync(target,{recursive:true});
 async function collect(name, [lat, lon]){

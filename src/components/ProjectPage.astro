@@ -4,7 +4,7 @@ import { cases, plateOf, localize, projectUrl, num, externalCase, repository } f
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from './Icon.astro';
 import ProjectSubnav from './ProjectSubnav.astro';
-import CaseImage from './CaseImage.astro';
+import CaseProof from './CaseProof.astro';
 import Example from './Example.astro';
 import CaseResults from './CaseResults.astro';
 import BusinessFlow from './BusinessFlow.astro';
@@ -17,6 +17,7 @@ const plate=plateOf(project);
 const tb2=project.slug==='tb2-diagnostics';
 const movie=!!project.video;
 const pos=cases.findIndex(p=>p.slug===project.slug);
+const prev=pos>0?cases[pos-1]:undefined;
 const next=cases[(pos+1)%cases.length];
 const parent=movie?'/hobbies/':'/work/';
 const back=movie?(zh?'全部兴趣':'All interests'):(zh?'全部作品':'All work');
@@ -32,7 +33,7 @@ const sample = {
 const sections = [
   { id:'context', title:zh?'问题与角色':'Context & role' },
   { id:'example', title:sample },
-  { id:'workflow', title:zh?'工作流程':'Workflow' },
+  { id:'workflow', title:zh?'流程演示':'Try the workflow' },
   { id:'decisions', title:zh?'关键取舍':'Key decisions' },
   { id:'results', title:zh?'结果与边界':'Results & limits' },
 ];
@@ -49,8 +50,9 @@ const sections = [
           <p class="case-abstract">{plate.summary[lang]}</p>
           <div class="actions">
             <a href="#example" class="button">{movie ? (zh?'影片介绍':'Film notes') : project.images ? (zh?'查看界面':'View screens') : (zh?'看实例':'See example')}<Icon name="down" size={17}/></a>
-            {view && <a href={view} class="inline" target="_blank" rel="noreferrer">{viewTitle}<Icon name="external" size={16}/></a>}
-            {source && <a class="inline" target="_blank" rel="noreferrer" href={source}>GitHub<Icon name="external" size={16}/></a>}
+            {!movie && <a href={project.images?'#workflow':'#scenario'} class="inline">{zh?(project.images?'查看流程':tb2?'试一次诊断':'试一次验证'):project.images?'Full workflow':'Try the workflow'}<Icon name="down" size={16}/></a>}
+            {view && !tb2 && <a href={view} class="inline" target="_blank" rel="noreferrer">{viewTitle}<Icon name="external" size={16}/></a>}
+            {source && !project.images && <a class="inline" target="_blank" rel="noreferrer" href={source}>GitHub<Icon name="external" size={16}/></a>}
           </div>
         </div>
         {movie ? <div class="film-type" aria-hidden="true">
@@ -58,13 +60,7 @@ const sections = [
           <span lang="zh-CN">山田小姐</span>
           <span lang="zh-CN">今天休息<i>。</i></span>
         </div> :
-        <figure class="case-model">
-          <div class="model-frame">
-            <CaseImage {project} {lang} eager informative/>
-            <span class="model-tag micro">FIG. {num(pos)} &nbsp; / &nbsp; {zh?'概念模型':'Concept'}</span>
-          </div>
-          <figcaption>{plate.caption[lang]}</figcaption>
-        </figure>}
+        <CaseProof {lang} {project} />}
       </div>
     </header>
     <div class="frame case-body">
@@ -83,6 +79,10 @@ const sections = [
               <dd>{project.role[lang]}</dd>
               <dt>{zh?'领域':'Focus'}</dt>
               <dd lang="en">{project.tags.join('  /  ')}</dd>
+              {source && project.images && <>
+                <dt>{zh?'代码':'Source'}</dt>
+                <dd><a href={source} class="inline" rel="noreferrer" target="_blank">GitHub<Icon name="external" size={16}/></a></dd>
+              </>}
             </dl>
           </>}
           {s.id==='example' && <Example {project} {lang}/>}
@@ -98,5 +98,11 @@ const sections = [
       </div>
     </div>
   </article>
-  <NextPage {lang} back={parent} backText={back} path={movie?'/pet/':projectUrl(next)} title={movie?(zh?'陈千语桌宠':'Chen Qianyu'):next.title} label={movie?(zh?'在线试用':'Try in your browser'):(zh?'下一件作品':'Next case')} />
+  <NextPage {lang} back={prev?projectUrl(prev):parent} backText={prev?prev.title:back}
+    backLabel={prev?(zh?'上一件作品':'Previous case')+'  /  '+num(pos-1):undefined}
+    path={movie?'/pet/':projectUrl(next)} title={movie?(zh?'陈千语桌宠':'Chen Qianyu'):next.title}
+    label={movie?(zh?'在线试用':'Try in your browser'):pos===cases.length-1?(zh?'回到第一件作品  /  01':'Back to the first case  /  01'):(zh?'下一件作品':'Next case')+'  /  '+num(pos+1)} />
 </BaseLayout>
+<script>
+  import '../scripts/case-state';
+</script>

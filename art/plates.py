@@ -13,11 +13,12 @@ import bpy as b
 from mathutils import Vector, noise
 
 parser=argparse.ArgumentParser()
-parser.add_argument("plate", choices=["tb2","fomo","geo"])
+parser.add_argument("plate", choices=["tb2","fomo","geo","helmet"])
 parser.add_argument("--output", default="output/")
 parser.add_argument("--width", type=int, default=1280)
 parser.add_argument("--samples", type=int, default=64)
 parser.add_argument("--save", action="store_true")
+parser.add_argument("--cutout",action="store_true",help="Transparent concept art, lit by an unseen studio floor")
 args=parser.parse_args(sys.argv[sys.argv.index("--")+1:])
 out=Path(args.output).resolve()
 out.mkdir(parents=True,exist_ok=True)
@@ -26,7 +27,8 @@ b.ops.wm.read_factory_settings(use_empty=True)
 scene=b.context.scene
 scene.render.engine="CYCLES"
 scene.cycles.samples=args.samples
-scene.cycles.use_denoising=False
+scene.cycles.use_denoising=args.cutout
+scene.render.film_transparent=args.cutout
 scene.cycles.max_bounces=9
 scene.cycles.transmission_bounces=6
 scene.cycles.sample_clamp_indirect=4
@@ -153,7 +155,8 @@ def studio(eye,scale,target,floor='BBC0C0',level=-1.7):
     point_at(cam,target)
     data.type="ORTHO"
     data.ortho_scale=scale
-    box(0,0,level-.05,300,300,.1,surface('Paper',floor,0,.83),0)
+    backdrop=box(0,0,level-.05,300,300,.1,surface('Paper',floor,0,.83),0)
+    backdrop.visible_camera=not args.cutout
     softbox((-4,-4.5,6),740,4.5,(1,.97,.93))
     softbox((2.3,4.5,4),495,4,(.87,.93,1),1.3)
     softbox((5,-3,1.2),195,1,(1,.97,.95),4)
@@ -163,7 +166,7 @@ ink=surface("Graphite","212327",.48,.31,grain=.22)
 pitch=surface("Rubber","111417",.03,.53,grain=.27)
 gray=surface("Anodized","515458",.79,.32,grain=.18)
 alloy=surface("Titanium","B2B7B9",.93,.29,grain=.22)
-signal=surface("Enamel","00AE8A" if args.plate=="fomo" else "D2221C",.11,.35,emit=.21)
+signal=surface("Enamel",{"helmet":"F33817","tb2":"F33817","geo":"C2FF30" if args.cutout else "D2221C","fomo":"06C0A9"}[args.plate],.11,.35,emit=.21)
 fire=surface("Indicator","FE2E0C",.09,.24,emit=2)
 lens=surface("Optics","171B20",.48,.103)
 
@@ -288,9 +291,9 @@ def geo():
     fr=nt.nodes.new("ShaderNodeMath");fr.operation="FRACT";nt.links.new(mul.outputs[0],fr.inputs[0])
     ramp=nt.nodes.new("ShaderNodeValToRGB")
     ramp.color_ramp.elements[0].position=.062
-    ramp.color_ramp.elements[0].color=rgb("4A5051")
+    ramp.color_ramp.elements[0].color=rgb("92FAE2" if args.cutout else "4A5051")
     ramp.color_ramp.elements[1].position=.163
-    ramp.color_ramp.elements[1].color=rgb("F3F0E7")
+    ramp.color_ramp.elements[1].color=rgb("153E46" if args.cutout else "F3F0E7")
     nt.links.new(fr.outputs[0],ramp.inputs[0])
     nt.links.new(ramp.outputs['Color'],nt.nodes["Principled BSDF"].inputs["Base Color"])
 
@@ -334,7 +337,14 @@ def geo():
         box(x,y,z+h,.167,.167,.167,signal,.012)
         box(x,y,z+h+.091,.057,.057,.01,ivory,.002)
 
+def helmet():
+    sys.path.insert(0,str(Path(__file__).resolve().parent))
+    from helmet import build
+    build(scene,stock,surface,mesh,wire,softbox,point_at,drum,box,rgb)
+
 globals()[args.plate]()
 if args.save:
-    b.ops.wm.save_as_mainfile(filepath=str(out/(args.plate+".blend")))
+    scene.render.filepath='//renders/'+args.plate+'.png'
+    b.ops.wm.save_as_mainfile(filepath=str(out/(args.plate+".blend")),compress=True)
+scene.render.filepath=str(out/(args.plate+".png"))
 b.ops.render.render(write_still=True)

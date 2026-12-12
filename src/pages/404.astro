@@ -4,39 +4,64 @@ import Icon from '../components/Icon.astro';
 ---
 <BaseLayout lang="en" title="404 — Kylian" path="/404.html" description="Page not found. 页面未找到。">
   <section class="missing">
+    <img class="summit" src="/flight/wuling.webp" srcset="/flight/wuling-sm.webp 1280w, /flight/wuling.webp 2560w" sizes="(max-width:750px) 120vw, 75vw" alt="" width="2560" height="1475" />
     <div class="frame">
       <div class="lost">
         <span class="flag micro">Page not found</span>
-        <h1 class="marked">404</h1>
-        <p>This page couldn’t be found.</p>
-        <div lang="zh-CN" class="missing-zh">这个地址没有对应的页面。</div>
+        <h1>404</h1>
+        <p>Even Topo can’t find this page.</p>
+        <div lang="zh-CN" class="missing-zh">小图翻遍了地图，也没找到这个页面。</div>
         <div class="actions">
           <a href="/" class="button">Home <Icon name="right" size={16}/></a>
           <a href="/zh/" class="inline" lang="zh-CN">中文首页 <Icon name="right" size={16}/></a>
         </div>
         <div class="maps">
           <a class="text-link" href="/map/">Site map</a>
-          <span> / </span>
+          <span>/</span>
           <a class="text-link" href="/zh/map/" lang="zh-CN">网站地图</a>
         </div>
+      </div>
+      <div class="rabbit" aria-hidden="true">
+        <svg viewBox="0 0 600 518" fill="none">
+          <circle cx="289" cy="248" r="204" stroke="white" stroke-width="1.5" />
+          <circle cx="289" cy="248" r="185" stroke="#95ffeb" stroke-width="27" stroke-dasharray="181 29 238 140 72 96 190 253" />
+          <path class="trail" d="M-30 429 C-20 375 50 370 59 391 C82 453 0 399 88 332 C182 258 338 259 517 137 C580 94 536 14 472 92 C432 142 363 106 391 77" stroke="#24424d" stroke-width="2" stroke-dasharray="7 7"/>
+          <path d="m380 56 25 25m-25 0 25-25" stroke="#ed4b2b" stroke-width="8"/>
+          <path fill="white" d="M92 144q1 12 10 13-9 1-10 13-1-12-10-13 9-1 10-13ZM526 270q1 20 18 21-17 1-18 21-1-20-18-21 17-1 18-21Z"/>
+        </svg>
+        <img src="/flight/lost.webp" srcset="/flight/lost-sm.webp 720w, /flight/lost.webp 1440w" sizes="(max-width:750px) 85vw, 42vw" width="1440" height="1440" alt=""/>
       </div>
     </div>
   </section>
 </BaseLayout>
 <style>
-  .missing {
-    background:linear-gradient(92deg,var(--paper) 18%,#f8f8f4c9 33%,transparent 64%),
-      url(/field/huashan.webp) right bottom / max(80%,1000px) auto no-repeat,var(--paper);
-    background-blend-mode:normal,multiply,normal;
-    padding:clamp(72px,7.5vw,150px) 0;
-  }
-  h1 { font-size:clamp(100px,11vw,196px); margin:20px 0; line-height:1.15; }
-  p { font-size:clamp(20px,1.6vw,30px); font-weight:590; }
-  .missing-zh { font-size:17px; color:var(--muted); }
+  .missing { isolation:isolate; position:relative; overflow:clip; }
+  .summit { position:absolute; right:0; bottom:0; width:78%; height:100%; object-fit:cover; z-index:-2; mask-image:linear-gradient(110deg,transparent 8%,#0001 35%,black 86%); }
+  .frame { display:grid; grid-template-columns:.92fr 1.18fr; align-items:center; }
+  .lost { padding-block:clamp(56px,6vw,120px); }
+  h1 { font:400 clamp(7.75rem,13vw,13.625rem)/1 var(--condensed); margin:18px 0; }
+  p { font-size:clamp(1.25rem,1.6vw,1.875rem); font-weight:630; letter-spacing:-.028em; }
+  .missing-zh { font-size:clamp(1rem,1.17vw,1.3125rem); color:var(--muted); }
   .actions { margin-top:30px; }
-  .maps { display:flex; align-items:center; gap:13px; margin-top:16px; }
-  .maps span { color:var(--muted); font-size:12px; }
+  .maps { display:flex; align-items:center; gap:13px; margin-top:14px; }
+  .maps span { color:var(--muted); font-size:0.75rem; }
+  .rabbit { position:relative; }
+  .rabbit svg { position:absolute; width:100%; inset:0; margin:auto; overflow:visible; z-index:-1; }
+  .rabbit img { width:88%; margin:auto; }
+  @media(prefers-reduced-motion:no-preference) {
+    .trail { animation: dash 1.4s linear 2; }
+    @keyframes dash { to { stroke-dashoffset:-56; } }
+  }
   @media(max-width:750px) {
-    .missing { padding-block:56px 220px; background-image:linear-gradient(to bottom,var(--paper) 45%,#f8f8f4f0 62%,transparent 83%),url(/field/huashan.webp); background-size:cover,650px auto; background-position:top,80% bottom; }
+    .frame { display:block; }
+    .summit { width:100%; height:65%; mask-image:linear-gradient(transparent,#0001 20%,black 80%); }
+    .lost { padding:36px 0 0; }
+    h1 { margin:12px 0; font-size:clamp(6rem,25vw,9rem); }
+    p { font-size:1.1875rem; }
+    .missing-zh { font-size:0.9375rem; }
+    .actions { margin-top:18px; }
+    .maps { margin-top:7px; }
+    .rabbit { max-width:446px; margin:auto; }
+    .rabbit img { width:96%; }
   }
 </style>

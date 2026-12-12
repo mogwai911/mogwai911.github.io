@@ -8,23 +8,31 @@ const { lang, detailed=false } = Astro.props;
 const zh = lang === 'zh';
 const Heading = detailed ? 'h2' : 'h3';
 ---
-<div class:list={['cards', { detailed }]} id="project-list">
+<div class:list={['cards', { detailed, list:detailed }]} id="project-list">
+  {detailed && <div class="columns micro" aria-hidden="true">
+    <span>{zh?'项目':'Project'}</span>
+    <span>{zh?'任务与我的分工':'Task & my role'}</span>
+    <span>{zh?'项目数据':'Project data'}</span>
+  </div>}
   {cases.map((project, i) => (
-    <a class="work-card" href={localize(lang,projectUrl(project))}>
+    <article class="work-card" id={detailed?project.slug:undefined} data-chapter={detailed?'project':undefined}>
       <div class="card-cover">
-        <CaseImage {lang} {project} eager={detailed && i===0}/>
+        <CaseImage {lang} {project}/>
         <span class="serial mono" aria-hidden="true"><i></i>{num(i)}</span>
       </div>
       <div class="card-type">
         <div class="project-info micro"><span>{plateOf(project).category[lang]}</span><time>{project.year}</time></div>
         <div class="card-action">
-          <Heading lang="en">{project.title}</Heading>
+          <Heading lang="en"><a class="case-link" href={localize(lang,projectUrl(project))} aria-describedby={detailed?'data-'+project.slug:'summary-'+project.slug}>{project.title} <span class="sr-only" lang={zh?'zh-CN':'en'}>{zh?'查看案例':'Read case study'}</span></a></Heading>
           <span class="card-arrow"><Icon name="right" size={25}/></span>
         </div>
-        <p>{detailed ? plateOf(project).summary[lang] : project.displayTitle[lang]}</p>
-        {detailed && <div class="work-fact"><b>{plateOf(project).fact}</b><span>{plateOf(project).meaning[lang]}</span></div>}
+        <p class="description" id={'summary-'+project.slug}>{detailed ? plateOf(project).summary[lang] : project.displayTitle[lang]}</p>
+        {detailed && <div class="comparison">
+          <strong>{plateOf(project).focus[lang]}</strong>
+          <span>{plateOf(project).contribution[lang]}</span>
+        </div>}
+        {detailed && <div class="work-fact" id={'data-'+project.slug}><b>{plateOf(project).fact}</b><span>{plateOf(project).meaning[lang]}</span></div>}
       </div>
-      <span class="sr-only">{zh ? '查看案例' : 'Read case study'}</span>
-    </a>
+    </article>
   ))}
 </div>

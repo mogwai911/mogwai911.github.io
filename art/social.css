@@ -1,0 +1,57 @@
+/* Art direction for link cards only. This stylesheet is not in the site bundle. */
+html,body { margin:0; padding:0; }
+.cover {
+  position:relative; width:1200px; height:630px; overflow:hidden; isolation:isolate;
+  display:flex; flex-direction:column; align-items:flex-start; justify-content:center;
+  --pigment:#00c5a3; --cover-tint:#b3f7e8;
+  background:linear-gradient(112deg,#fff 0%,#f8fbf8 41%,var(--cover-tint) 115%);
+  padding:70px; font-family:var(--sans);
+}
+.cover.race,.cover.aigc-pov { --pigment:#f4492e; --cover-tint:#ffded3; }
+.cover.f1,.cover.race { --cover-tint:#e8ebe8; }
+.cover.tb2-diagnostics { --pigment:#ff5238; --cover-tint:#ffa68b; }
+.cover.geoagent { --cover-tint:#d5f287; --pigment:#b1e33a; }
+.cover::after {
+  content:""; z-index:-2; position:absolute; inset:0; pointer-events:none;
+  background:radial-gradient(#14273342 1px,transparent 1.12px) 0 0 / 6px 6px;
+  mask-image:linear-gradient(123deg,transparent 46%,#000 75%,transparent);
+}
+.cover-stamp,.cover-host { display:flex; align-items:center; gap:15px; position:absolute; left:70px; }
+.cover-stamp { top:61px; font-weight:690; font-size:28px; letter-spacing:-.045em; }
+.cover-stamp svg { width:56px; height:auto; }
+.cover-stamp span { font:600 21px/1.26 var(--sans); letter-spacing:0; display:flex; align-items:center; gap:24px; margin-left:12px; color:#314249; }
+.cover-stamp span::before { content:""; height:22px; width:3px; background:var(--pigment); transform:skew(-17deg); }
+.cover-host { bottom:64px; font:500 19px/1.2 var(--mono); color:var(--jade); }
+.cover-host::before { content:""; width:9px; height:15px; background:var(--ink); transform:skew(-19deg); margin-right:24px; box-shadow:12px 0 var(--ink),24px 0 var(--pigment); }
+.cover-copy { width:561px; }
+.cover-head { font:800 103px/1.01 var(--display); letter-spacing:-.036em; text-wrap:balance; width:fit-content; overflow-wrap:normal; }
+.cover-head:lang(zh) { letter-spacing:-.024em; font-size:98px; line-height:1.12; }
+.cover.race .cover-head { font-size:62px; font-weight:670; font-family:var(--sans); line-height:1.12; width:602px; }
+.cover.race .cover-head:lang(zh) { font-weight:815; line-height:1.24; }
+.cover.f1 .cover-head { font-size:112px; }
+.cover.f1 .cover-head span { font:400 1.1em/1 var(--condensed); }
+.cover-body { font-size:29px; font-weight:550; line-height:1.37; margin-top:28px; text-wrap:balance; letter-spacing:-.015em; color:#33464f; }
+.cover-image { z-index:-1; position:absolute; width:666px; height:100%; inset:0 -44px 0 auto; display:grid; place-items:center; }
+.cover-image img { max-width:none; width:100%; height:auto; display:block; }
+.cover-image > .livery { width:677px; transform:translateX(-36px); }
+.cover-image > .livery img { width:92%; }
+.cover-image > svg { width:98%; height:auto; opacity:1; margin:0; }
+.cover.race .cover-image { width:550px; right:0; }
+.cover .device > img { filter:drop-shadow(12px 23px 19px #13283225); transform:translate(-10px,5px); }
+.cover .device::before,.cover .device::after { position:absolute; content:""; z-index:-1; inset:-28px 0; clip-path:polygon(17% 95%,65% 0,83% 0,33% 95%,37% 95%,87% 0,89% 0,39% 95%); background:var(--pigment); opacity:.64; }
+.cover .device::after { background:none; width:457px; height:457px; border-radius:50%; border:5px dotted #14273260; clip-path:none; inset:0; margin:auto; box-shadow:0 0 0 22px #ffffff92; }
+.cover.geoagent .device { background:url(/field/huangshan-contours.svg) center/contain no-repeat; }
+.cover .spread { width:695px; right:0; mask-image:linear-gradient(102deg,transparent 0%,black 37%); }
+.cover .spread img { width:100%; height:100%; object-fit:cover; object-position:54% 50%; }
+.cover.about .self { display:block; white-space:nowrap; }
+.cover.about .cover-head { font-size:84px; line-height:1.13; }
+.cover.aigc-pov .spread { width:604px; }
+.cover.about .spread { mask-image:none; width:613px; clip-path:polygon(24% 0,100% 0,100% 100%,0 100%); }
+.cover.about .spread img { object-position:33% 50%; }
+.cover.terrain .spread { width:885px; mask-image:linear-gradient(99deg,transparent 0%,black 53%); }
+.cover.terrain .spread img { object-position:78% 100%; }
+.cover.pet .cover-image { right:30px; width:480px; row-gap:20px; align-content:center; background:var(--ink); transform:skew(-7deg); }
+.cover.pet .cover-image > * { transform:skew(7deg); }
+.cover.pet .companion-sprite { --pet:275px; }
+.cover.pet strong { color:var(--spring); font:400 108px/1 var(--condensed); }
+.cover .map-line { transform:rotate(-5deg) scale(1.08); }

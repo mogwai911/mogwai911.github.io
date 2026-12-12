@@ -4,6 +4,7 @@ import { localize, articleUrl, film, projectUrl } from '../data/atlas';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageTitle from './PageTitle.astro';
 import Icon from './Icon.astro';
+import NoteTitle from './NoteTitle.astro';
 import RacePhoto from './RacePhoto.astro';
 import PetAvatar from './PetAvatar.astro';
 import NextPage from './NextPage.astro';
@@ -14,7 +15,7 @@ const title=zh?'工作之外':'Interests';
 const description=zh?'我喜欢拍照，也喜欢看 F1。偶尔把一个好奇的问题，做成一段短片或一只桌宠。':'I take photographs and follow Formula 1. Sometimes an idea turns into a short film or a little desktop companion.';
 ---
 <BaseLayout {lang} title={title+' — Kylian'} path="/hobbies/" {description}>
-  <PageTitle {title} label={zh?'兴趣与实验':'After hours'} summary={description}/>
+  <PageTitle graphic="interests" {title} label={zh?'兴趣与实验':'After hours'} summary={description}/>
   <div class="frame">
     <section class="feature-race" id="racing" data-chapter>
       <figure>
@@ -28,7 +29,7 @@ const description=zh?'我喜欢拍照，也喜欢看 F1。偶尔把一个好奇�
         <ul>
           {f1Notes.map(note=><li><a href={localize(lang,articleUrl(note.id))}>
             <span class="micro">{note.category[lang]}</span>
-            <span>{note.title[lang].split(/[？?：:]/)[0]}{note.title[lang].includes(zh?'？':'?')?(zh?'？':'?'):''}</span>
+            <span><NoteTitle title={note.title[lang].split(/[：:]/)[0].replace(/([？?]).*$/,'$1')}/></span>
             <Icon name="right" size={18}/>
           </a></li>)}
         </ul>
@@ -51,7 +52,9 @@ const description=zh?'我喜欢拍照，也喜欢看 F1。偶尔把一个好奇�
       </article>
       <article>
         <a class="photo pet-link" href={localize(lang,'/pet/')}>
-          <PetAvatar {lang}/><i></i>
+          <span class="demo-message" aria-hidden="true">{zh?'我在。你可以慢慢来。':'I’m here. Take your time.'}</span>
+          <PetAvatar {lang}/>
+          <span class="demo-clock mono" aria-hidden="true">25:00</span>
         </a>
         <span class="eyeline"><i class="signal"></i>{zh?'桌面伙伴':'Desktop companion'} / 03</span>
         <h2>{zh?'陈千语桌宠':'Chen Qianyu'}</h2>
@@ -62,7 +65,7 @@ const description=zh?'我喜欢拍照，也喜欢看 F1。偶尔把一个好奇�
       </article>
     </section>
   </div>
-  <NextPage {lang} path="/terrain/" label={zh?'关于本站':'Behind the site'} title={zh?'山水与高程':'Terrain prints'} back="/about/" backText={zh?'关于我':'About me'} />
+  <NextPage {lang} path="/terrain/" label={zh?'关于本站':'Behind the site'} title={zh?'地形图集':'Terrain atlas'} back="/about/" backText={zh?'关于我':'About me'} />
 </BaseLayout>
 <style>
   .feature-race { display:grid; grid-template-columns:1.14fr 1fr; gap:6vw; align-items:center; padding-block:36px var(--block); border-top:1px solid var(--ink); }
@@ -77,17 +80,21 @@ const description=zh?'我喜欢拍照，也喜欢看 F1。偶尔把一个好奇�
   li a { display:grid; grid-template-columns:minmax(92px,23%) 1fr auto; align-items:center; padding-block:15px; gap:12px; font-weight:560; line-height:1.42; }
   li a:lang(zh) { grid-template-columns:minmax(44px,15%) 1fr auto; }
   li a:hover { color:var(--jade); }
-  li .micro { color:var(--muted); font-size:11px; }
+  li .micro { color:var(--muted); font-size:0.6875rem; }
   .off-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4vw; padding-block:clamp(44px,5.5vw,97px) var(--block); }
   article { display:flex; flex-direction:column; align-items:start; }
   article .photo { width:100%; aspect-ratio:16/9; position:relative; overflow:hidden; margin-bottom:26px; }
-  .time-code { position:absolute; bottom:14px; right:14px; border:1px solid #fff6; color:white; background:#0e1516e3; font-size:12px; padding:4px 10px; }
+  .time-code { position:absolute; bottom:14px; right:14px; border:1px solid #fff6; color:white; background:#0e1516e3; font-size:0.75rem; padding:4px 10px; }
   .pet-link {
-    --pet:clamp(172px,19vw,320px);
-    background:#143532; display:grid; place-items:center; isolation:isolate;
+    --pet:min(36cqi,205px); container-type:inline-size; isolation:isolate;
+    background:radial-gradient(ellipse 70% 66% at 48% 62%,#17575a,#112927); display:flex; align-items:center; flex-direction:column; justify-content:center;
   }
   .pet-link::before { content:""; position:absolute; inset:0; background:url(/field/wuling-contours.svg) 40%/cover; opacity:.64; z-index:-1; mix-blend-mode:screen; mask:radial-gradient(ellipse 50% 64%,transparent,#000); }
-  .pet-link i { position:absolute; z-index:-1; top:50%; left:50%; width:37%; transform:translate(-50%,-50%); aspect-ratio:1; border-radius:50%; background:#c4df84; }
+  .demo-message { position:relative; background:var(--paper); font-size:clamp(0.75rem,2.62cqi,1.125rem); line-height:1.34; padding:1.45cqi 3.15cqi; margin-bottom:2cqi; }
+  .demo-message::after { content:""; position:absolute; inset:100% auto auto 50%; transform:translateX(-50%); border:1.25cqi solid transparent; border-top-color:var(--paper); }
+  .demo-clock { color:white; letter-spacing:-.045em; font-size:min(8cqi,3.5rem); line-height:1.15; margin-top:1cqi; }
+  .pet-link:hover .demo-message { background:var(--spring); }
+  .pet-link:hover .demo-message::after { border-top-color:var(--spring); }
   .off-grid p { margin-bottom:18px; }
   .actions { margin-top:auto; gap:10px 24px; }
   @media(max-width:980px) {
@@ -101,7 +108,6 @@ const description=zh?'我喜欢拍照，也喜欢看 F1。偶尔把一个好奇�
     .feature-race,.off-grid { grid-template-columns:1fr; gap:27px; padding-top:22px; }
     .feature-race .photo { aspect-ratio:1.5; }
     .off-grid { gap:52px; padding-top:48px; }
-    .pet-link { --pet:clamp(154px,38vw,250px); }
     .off-grid .photo { margin-bottom:20px; }
     .off-grid p { margin-bottom:12px; }
   }

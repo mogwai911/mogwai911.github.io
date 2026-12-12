@@ -4,9 +4,9 @@ import { extname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
-const textExtensions = new Set(['.astro', '.css', '.html', '.js', '.json', '.md', '.mjs', '.svg', '.ts', '.txt', '.xml', '.yml', '.yaml']);
+const textExtensions = new Set(['.py', '.h', '.cpp', '.sh', '.astro', '.css', '.html', '.js', '.json', '.md', '.mjs', '.svg', '.ts', '.txt', '.xml', '.yml', '.yaml']);
 const scanRoots = ['.'];
-const ignored = new Set(['node_modules', '.git', '.astro']);
+const ignored = new Set(['node_modules', '.git', '.astro', 'output', '.playwright-cli', 'test-results', 'playwright-report']);
 const fromCodes = (codes) => String.fromCharCode(...codes);
 
 const forbidden = [
@@ -45,13 +45,12 @@ for (const file of files) {
   }
 }
 
-try {
-  const history = execFileSync('git', ['log', '-p', '--all', '--no-ext-diff'], { cwd: root, encoding: 'utf8', maxBuffer: 20 * 1024 * 1024 });
+const repository = (await readdir(root)).includes('.git');
+if (repository) {
+  const history = execFileSync('git', ['log', '-p', '--all', '--no-ext-diff'], { cwd: root, encoding: 'utf8', maxBuffer: 96 * 1024 * 1024 });
   for (const [label, needle] of forbidden) {
     if (history.toLowerCase().includes(needle.toLowerCase())) violations.push(`git history: ${label}`);
   }
-} catch {
-  // The source scan still works before the repository is initialized.
 }
 
 if (violations.length) {
@@ -59,4 +58,4 @@ if (violations.length) {
   process.exit(1);
 }
 
-console.log(`Privacy check passed (${files.length} text files plus Git history scanned).`);
+console.log(`Privacy check passed (${files.length} text files${repository ? ' plus Git history' : ', no local Git history'} scanned).`);

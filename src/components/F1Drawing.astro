@@ -33,10 +33,16 @@ const row=Array.from({length:17},(_,i)=>i);
       <g clip-path="url(#sphere)">
         {row.map(i=><path d={`M121 ${24+i*21} q165 78 320 0`} stroke="currentColor" stroke-width="1.7"/>)}
       </g>
-      <path d="M137 145Q29 161 26 203c0 41 131 69 258 69s255-28 255-69q0-38-114-60" stroke="currentColor" stroke-width="18"/>
+      <path d="M137 145Q29 161 26 203c0 41 131 69 258 69s255-28 255-69q0-38-114-60" stroke="currentColor" stroke-width="6"/>
       <path class="trajectory" d="M153 107 Q39 126 29 160c-8 30 97 74 255 74s249-37 249-74q0-32-125-53" stroke="var(--red-bright)" stroke-width="8"/>
       <circle cx="161" cy="225" r="12" fill="var(--red-bright)" />
-      <circle cx="413" cy="220" r="17" fill="var(--red-bright)" stroke="var(--paper)" stroke-width="4" />
+      <g transform="translate(292 212) rotate(-1)">
+        <path d="M0 0H201V25a12 12 0 0 0 0 24V74H0V49a12 12 0 0 0 0-24Z" fill="var(--paper)" stroke="currentColor" stroke-width="4"/>
+        <path d="M20 10H99V64H20Z" fill="url(#checkers)"/>
+        <path d="M107 10h14v54h-14Z" fill="var(--red-bright)"/>
+        <path d="M133 0V74" stroke="currentColor" stroke-width="3" stroke-dasharray="6 5"/>
+        {[2,5,2,1,4,3,1,2].map((weight,i)=><path d={`M${145+i*5} 13V61`} stroke="currentColor" stroke-width={weight}/>)}
+      </g>
     </g>
   </> : <>
     <g transform="rotate(-11 280 208)">

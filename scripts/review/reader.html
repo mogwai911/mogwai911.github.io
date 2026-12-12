@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex">
+<link rel="icon" href="@@icon@@">
+<title>@@title@@</title>
+<style>
+@font-face { font-family:Space; font-weight:300 700; src:url("@@font@@") format("woff2"); }
+@font-face { font-family:Strike; font-weight:400; src:url("@@display@@") format("woff2"); }
+@@css@@
+</style>
+<noscript><style>.split,.split-tools,.split-actions,.pictures,.rounds-tools,#gallery,[href='#gallery'],#device{display:none}</style></noscript>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="brand" href="#compare"><img src="@@icon@@" width="42" height="42" alt="">Kylian</a>
+  <nav aria-label="阅读目录"><a href="#compare">首页对照</a><a href="#gallery">全站预览</a><a href="#rounds">迭代记录</a><a href="#appendix">制作与验收</a></nav>
+</div></header>
+<main>
+  <section id="compare" class="wrap">
+    <div class="eyebrow"><i></i> 个人网站重构　 /　 2026</div>
+    <div class="intro">
+      <h1>从黄山到小图<span>.</span></h1>
+      <div class="compare-note">
+        <p>测绘兔飞到前景，山水退到身后。<br>拖动分界线，看同一尺寸下的首页变化。</p>
+        <select id="device" aria-label="对照语言与屏幕尺寸">
+          <option value="zh-1440">中文 · 桌面</option>
+          <option value="zh-390">中文 · 手机</option>
+          <option value="en-1440">English · 桌面</option>
+          <option value="en-390">English · 手机</option>
+        </select>
+      </div>
+    </div>
+    <div class="split-tools"><div role="group" aria-label="选择左边的首页设计" class="choices">
+      <button data-base="r0" aria-pressed="false">原站</button>
+      <button data-base="r3" aria-pressed="true">水墨版</button>
+      <button data-base="r7" aria-pressed="false">小图初稿</button>
+    </div><span class="tag">交付版</span></div>
+    <div class="split">
+      <img id="after" width="1440" height="900" alt="交付版中文首页">
+      <img id="before" width="1440" height="900" alt="水墨版首页">
+      <div class="cut" aria-hidden="true"><span>↔</span></div>
+      <input aria-label="首页方案对比，调整左侧占比" type="range" min="0" max="100" value="43" id="amount">
+    </div>
+    <div class="split-actions"><button data-amount="100">只看旧稿</button><button data-amount="50">各看一半</button><button data-amount="0">只看交付版</button></div>
+    <noscript>本地对照、放大和页面预览需要开启脚本。请在系统浏览器中打开此文件。下方所有轮次仍可阅读。</noscript>
+  </section>
+  <section id="gallery" class="wrap chapter">
+    <div class="eyebrow"><i></i> 01　 /　 30 个正式地址与双语 404</div>
+    <h2>全站预览</h2>
+    <div class="gallery-tools">
+      <div class="choose-row"><button data-shift="-1" aria-label="上一页">←</button>
+      <select aria-label="预览页面" id="gallery-page">@@routeOptions@@</select>
+      <button data-shift="1" aria-label="下一页">→</button></div>
+      <div role="group" aria-label="预览语言" class="choices">
+        <button data-lang="zh" aria-pressed="true">中文</button><button data-lang="en" aria-pressed="false">English</button>
+      </div>
+    </div>
+    <p id="gallery-path" role="status"></p>
+    <div class="previews">
+      <div class="preview-item">
+        <button class="visual" id="desktop"><img width="1440" height="900" alt="桌面图"><span>桌面 1440 × 900 <b aria-hidden="true">↗</b></span></button>
+        <button class="entire" id="desktop-full" data-width="1440">查看桌面长图 <span aria-hidden="true">↓</span></button>
+      </div>
+      <div class="preview-item">
+        <button class="visual" id="phone"><img width="390" height="844" alt="手机图"><span>手机 390 × 844 <b aria-hidden="true">↗</b></span></button>
+        <button class="entire" id="phone-full" data-width="390">查看手机长图 <span aria-hidden="true">↓</span></button>
+      </div>
+    </div>
+    <p class="muted">点击图片放大首屏，打开长图可以一路滚到页脚。所有画面均来自同一次静态构建。交互和动效请在网站中体验。</p>
+  </section>
+  <section id="rounds">
+    <div class="wrap">
+      <div class="eyebrow"><i></i> 02　 /　 原站与 @@count@@ 轮迭代</div>
+      <h2>迭代记录</h2>
+      <div class="choose-row rounds-tools">
+        <button data-step="-1" aria-label="上一轮">←</button>
+        <select aria-label="选择迭代轮次" id="round-picker">@@roundOptions@@</select>
+        <button data-step="1" aria-label="下一轮">→</button>
+        <button id="expand" aria-pressed="false">展开全部</button>
+      </div>
+      <div id="records">@@cards@@</div>
+    </div>
+  </section>
+  <section class="wrap chapter" id="appendix">
+    <div class="eyebrow"><i></i> 03　 /　 附录</div><h2>制作与验收</h2>
+    @@docs@@
+    <details><summary>本文档的字体许可</summary><pre>@@copyrights@@</pre></details>
+  </section>
+</main>
+<footer><div class="bar wrap"><strong>KYLIAN</strong><a href="#compare">回到开头 ↑</a></div></footer>
+<dialog aria-label="放大查看">
+  <div class="dialog-tools"><span id="zoom-title"></span><button id="scale">原尺寸</button><button id="close">关闭 ×</button></div>
+  <div class="viewport" role="region" aria-label="放大的图片，可以滚动" tabindex="0"><img alt=""></div>
+</dialog>
+<script type="application/json" id="payload">@@payload@@</script>
+<script>@@js@@</script>
+</body>
+</html>

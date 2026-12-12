@@ -1,12 +1,20 @@
 export {};
 const zh = document.documentElement.lang.startsWith('zh');
 const header = document.querySelector<HTMLElement>('[data-header]')!;
+// Browser text-only zoom and a larger default font can both outgrow the
+// normal fixed-size controls. Observe the actual rendered navigation type.
+const brand = header.querySelector<HTMLElement>('.brand span')!;
+function adaptType() {
+  document.documentElement.toggleAttribute('data-large-type', brand.getBoundingClientRect().height > 35);
+}
+new ResizeObserver(adaptType).observe(brand);
+adaptType();
 const menu = header.querySelector<HTMLDetailsElement>('[data-nav]')!;
 const toggle = menu.querySelector('summary')!;
 const picker = document.querySelector<HTMLDetailsElement>('[data-picker]');
 const currentTitle = picker?.querySelector<HTMLElement>('[data-current-title]');
 const firstLabel = currentTitle?.textContent ?? '';
-const close = () => { menu.open = false; if (picker) picker.open = false; };
+const close = () => { if (menu.open) menu.open = false; if (picker?.open) picker.open = false; };
 function outside(e: Event) {
   const node = e.target;
   if (!(node instanceof Element)) return;
@@ -14,6 +22,38 @@ function outside(e: Event) {
   if (menu.open && (!menu.contains(node) || chosen)) menu.open = false;
   if (picker?.open && (!picker.contains(node) || chosen)) picker.open = false;
 }
+// Preserve the link used to leave an entry. Native scroll restoration can
+// put the selected work back in view but leave Tab at the start of the page.
+type ReturnTarget = { index:number; path:string; fragment:string };
+document.addEventListener('click',e=>{
+  if (!(e.target instanceof Element) || e.defaultPrevented || e.button!==0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+  const a=e.target.closest<HTMLAnchorElement>('a[href]');
+  if (!a || a.origin!==location.origin || a.target || a.hasAttribute('download')) return;
+  const fragment=a.pathname===location.pathname && a.search===location.search ? a.hash : '';
+  if(fragment && fragment===location.hash) return;
+  const returnTarget:ReturnTarget={index:Array.from(document.links).indexOf(a),path:a.pathname,fragment};
+  try { history.replaceState({ ...history.state, returnTarget },''); } catch { /* History may be disabled. */ }
+});
+function focusLink(record:ReturnTarget) {
+  const a=document.links[record.index];
+  if(!a || a.pathname!==record.path || (record.fragment && a.hash!==record.fragment)) return;
+  const trigger=a.closest('details:not([open])')?.querySelector('summary') ?? a;
+  if(trigger.getClientRects().length) trigger.focus({preventScroll:true});
+}
+window.addEventListener('popstate',e=>{
+  const record=e.state?.returnTarget;
+  if(record?.fragment)requestAnimationFrame(()=>focusLink(record));
+});
+window.addEventListener('pageshow',event=>{
+  const record=history.state?.returnTarget;
+  if(!record || record.fragment) return;
+  const entry=performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming|undefined;
+  if(!event.persisted && entry?.type!=='back_forward')return;
+  requestAnimationFrame(()=>{
+    // Do not override a focus restored by the browser or chosen by the reader.
+    if(document.activeElement===document.body)focusLink(record);
+  });
+});
 document.addEventListener('click', outside);
 document.addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
@@ -33,20 +73,39 @@ const chapters = Array.from(document.querySelectorAll<HTMLElement>('[data-chapte
 const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-index] a[href^="#"]'));
 function measure() {
   const atEnd = document.documentElement.scrollHeight - window.scrollY - innerHeight < 3;
-  const y = header.offsetHeight + Math.min(innerHeight * .24, 155);
+  const sticky = getComputedStyle(header).position==='sticky' ? header.offsetHeight : 0;
+  const y = sticky + Math.min(innerHeight * .24, 155);
   let chapter = '';
+  let rowTop = -Infinity;
   for (const item of chapters) {
-    if (item.getBoundingClientRect().top <= y || atEnd) chapter = item.id;
+    const top=item.getBoundingClientRect().top;
+    if (item.dataset.chapter==='project') {
+      // Cards can share a grid row. Don't select the last card just
+      // because the DOM lists it last. Respect an explicit card in the row.
+      if (top <= sticky + Math.min(innerHeight*.19,120)) {
+        if (top!==rowTop || item.contains(document.activeElement) || location.hash==='#'+item.id) chapter=item.id;
+        rowTop=top;
+      }
+    } else if (top <= y) chapter = item.id;
   }
-  if (scrollY < 6) chapter = '';
+  // At the very end a deep-linked final chapter can be fully in view
+  // together with the footer. A translation should still open that chapter.
+  if (atEnd) {
+    const explicit = chapters.find(item => '#'+item.id===location.hash);
+    const rect = explicit?.getBoundingClientRect();
+    const stillReading = rect && rect.bottom > sticky + 24 && rect.top < innerHeight;
+    chapter = stillReading && !document.activeElement?.closest('#contact') ? explicit!.id : 'contact';
+  }
+  if (scrollY < 6 && location.hash!=='#contact') chapter = '';
   if (!missing) langLink.href = alt + (chapter ? '#' + chapter : '');
+  const section = chapter === 'scenario' ? 'workflow' : chapter;
   if (currentTitle) {
-    const active = links.find(link => link.hash==='#'+chapter && picker?.contains(link));
+    const active = links.find(link => link.hash==='#'+section && picker?.contains(link));
     const name=active?.lastElementChild?.textContent ?? firstLabel;
     if (name !== currentTitle.textContent) currentTitle.textContent = name;
   }
   for (const link of links) {
-    if (link.hash === '#' + chapter) link.setAttribute('aria-current', 'location');
+    if (link.hash === '#' + section) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');
   }
   const available = document.documentElement.scrollHeight - innerHeight;
@@ -62,6 +121,8 @@ function schedule() {
 window.addEventListener('scroll', schedule, { passive: true });
 window.addEventListener('resize', schedule);
 window.addEventListener('pageshow', schedule);
+window.addEventListener('hashchange', schedule);
+document.addEventListener('focusin', schedule);
 document.fonts.ready.then(schedule);
 measure();
 

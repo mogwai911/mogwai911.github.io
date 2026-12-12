@@ -13,7 +13,14 @@
     "check:astro": "astro check",
     "check:links": "node scripts/check-links.mjs",
     "check:privacy": "node scripts/privacy-check.mjs",
-    "check": "npm run check:astro && npm run build && npm run check:links && npm run check:privacy"
+    "check": "npm run check:astro && npm run build && npm run check:links && npm run check:privacy",
+    "serve": "node scripts/serve.mjs",
+    "review:shots": "node scripts/review/capture.mjs",
+    "review": "node scripts/review/build.mjs",
+    "review:measure": "node scripts/review/measure.mjs",
+    "review:check": "node scripts/review/check.mjs",
+    "test": "npm run build && playwright test",
+    "test:interactions": "npm run build && playwright test tests/journeys.spec.ts tests/details.spec.ts"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.3",
@@ -23,6 +30,7 @@
     "@astrojs/check": "^0.9.6",
     "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.66.0",
+    "marked": "18.4.1",
     "parse5": "^8.1.1",
     "sharp": "^0.35.3",
     "typescript": "^5.9.3"

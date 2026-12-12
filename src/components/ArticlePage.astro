@@ -1,17 +1,21 @@
 ---
 import { f1Notes, type F1Note, type Lang } from '../data/content';
-import { articleUrl, localize, num } from '../data/atlas';
+import { articleUrl, localize, num, noteHeadline } from '../data/atlas';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import NextPage from './NextPage.astro';
 import F1Drawing from './F1Drawing.astro';
 import Icon from './Icon.astro';
+import NoteTitle from './NoteTitle.astro';
 interface Props { lang:Lang; note:F1Note }
 const {lang,note}=Astro.props;
 const zh=lang==='zh';
 const title=note.title[lang];
 const book=zh?'F1 短札':'F1 notes';
 const idx=f1Notes.findIndex(n=>n.id===note.id);
+const {headline,subtitle}=noteHeadline(title);
+const prev=idx>0?f1Notes[idx-1]:null;
 const next=f1Notes[(idx+1)%f1Notes.length];
+const last=idx===f1Notes.length-1;
 const length=note.body[lang].join(' ');
 const minutes=Math.max(1,Math.round(zh?length.length/330:length.split(/\s+/).length/220));
 ---
@@ -21,7 +25,8 @@ const minutes=Math.max(1,Math.round(zh?length.length/330:length.split(/\s+/).len
     <header class="story-title">
       <div>
         <div class="eyeline"><span class="flag">{note.category[lang]}</span>{book} / {num(idx)}</div>
-        <h1>{title}</h1>
+        <h1 class:list={{business:!zh&&note.id==='global-business'}}><NoteTitle title={headline}/></h1>
+        {subtitle && <p class="story-subtitle"><NoteTitle title={subtitle}/></p>}
         <div class="byline"><strong>Kylian</strong><span class="mono">/</span><span>{zh?'约 '+minutes+' 分钟':minutes+' min read'}</span></div>
       </div>
       <div class="engraving"><F1Drawing variant={note.id}/></div>
@@ -48,41 +53,49 @@ const minutes=Math.max(1,Math.round(zh?length.length/330:length.split(/\s+/).len
       </div>
     </section>
   </article>
-  <NextPage {lang} back="/f1/" backText={book} path={articleUrl(next.id)} title={next.title[lang]} label={zh?'下一篇':'Read next'}/>
+  <NextPage {lang} back={prev?articleUrl(prev.id):'/hobbies/'}
+    backText={prev?noteHeadline(prev.title[lang]).headline:(zh?'全部兴趣':'All interests')}
+    backLabel={prev?(zh?'上一篇':'Previous')+'  /  '+num(idx-1):undefined}
+    path={articleUrl(next.id)} title={noteHeadline(next.title[lang]).headline}
+    label={(last?(zh?'回到首篇':'Back to the first note'):(zh?'下一篇':'Read next'))+'  /  '+num((idx+1)%f1Notes.length)}/>
 </BaseLayout>
 <style>
   .notebook-article { padding-block:clamp(16px,2.4vw,46px) var(--block); }
   .story-title { display:grid; grid-template-columns:1.6fr 1fr; gap:6vw; align-items:center; padding-block:clamp(28px,3.7vw,70px) clamp(50px,5vw,96px); border-bottom:1px solid var(--ink); }
-  h1 { font-size:clamp(44px,4.1vw,78px); margin-block:30px; line-height:1.17; text-wrap:pretty; letter-spacing:-.034em; }
-  h1:lang(zh) { line-height:1.39; letter-spacing:-.016em; font-size:clamp(40px,3.65vw,67px); }
-  .byline { display:flex; gap:14px; align-items:center; color:var(--muted); font-size:14px; }
+  h1 { font:660 clamp(2.625rem,3.76vw,4.25rem)/1.13 var(--sans); margin-block:30px; text-wrap:balance; letter-spacing:-.017em; }
+  h1:lang(zh) { text-wrap:balance; font-weight:780; line-height:1.39; letter-spacing:-.016em; font-size:clamp(2.5rem,3.65vw,4.1875rem); }
+  .story-subtitle { font-size:clamp(1.1875rem,1.69vw,1.75rem); line-height:1.45; margin:-10px 0 24px; text-wrap:balance; max-width:36ch; color:var(--muted); }
+  .byline { display:flex; gap:14px; align-items:center; color:var(--muted); font-size:0.875rem; }
   .byline strong { color:var(--ink); }
   .engraving { mask-image:url(/field/fibre.png); mask-size:325px; }
   .paper-column { margin: clamp(44px,5vw,86px) auto 0; display:grid; grid-template-columns:135px minmax(0,1fr); gap:40px; width:min(100%,1010px); padding-right:4%; }
-  .rubric { display:flex; gap:14px; align-items:center; height:42px; font-size:12px; }
+  .rubric { display:flex; gap:14px; align-items:center; height:42px; font-size:0.75rem; }
   .rubric .mono { white-space:nowrap; }
-  .prose { font-size:clamp(18px,1.38vw,22px); line-height:1.84; letter-spacing:-.009em; color:var(--text); max-width:66ch; }
+  .prose { font-size:clamp(1.125rem,1.38vw,1.375rem); line-height:1.84; letter-spacing:-.009em; color:var(--text); max-width:66ch; }
   .prose:lang(zh) { letter-spacing:.012em; max-width:38em; line-height:2; }
   .prose p+p { margin-top:1.38em; }
   .prose .deck { font-size:1.24em; font-weight:580; line-height:1.58; letter-spacing:-.027em; color:var(--ink); }
   .prose .deck:lang(zh) { letter-spacing:0; line-height:1.67; }
   .bibliography { border-top:1px solid var(--line); margin-top:48px; padding-top:27px; }
-  .bibliography h2 { font-size:28px; margin-bottom:12px; }
-  .bibliography a { display:flex; align-items:center; gap:12px; width:fit-content; color:var(--jade); text-decoration:underline; text-underline-offset:.2em; font-size:15px; line-height:1.48; padding-block:9px; min-height:44px; }
-  .bibliography a:hover { color:var(--red); }
+  .bibliography h2 { font-size:1.75rem; margin-bottom:12px; }
+  .bibliography a { display:flex; align-items:center; gap:12px; width:fit-content; color:var(--jade); text-decoration:underline; text-underline-offset:.2em; font-size:0.9375rem; line-height:1.48; padding-block:9px; min-height:44px; }
+  .bibliography a:hover { color:var(--jade); }
   .story-actions { margin-top:38px; display:flex; justify-content:space-between; gap:12px; position:relative; }
-  .story-message { position:absolute; right:0; top:100%; font-size:14px; color:var(--jade); overflow-wrap:anywhere; }
+  .story-message { position:absolute; right:0; top:100%; font-size:0.875rem; color:var(--jade); overflow-wrap:anywhere; }
   @media(max-width:930px) {
     .paper-column { display:block; padding:0; max-width:690px; }
     .rubric { display:none; }
-    h1,h1:lang(zh) { font-size:37px; }
+    h1,h1:lang(zh) { font-size:2.3125rem; }
   }
   @media(max-width:710px) {
     .story-title { display:flex; align-items:stretch; flex-direction:column; padding-block:22px 30px; gap:20px; }
     .engraving { width:min(65%,285px); margin-inline:auto; }
-    h1,h1:lang(zh) { font-size:clamp(29px,7.7vw,40px); margin-block:20px; }
-    .prose { font-size:17px; }
-    .story-actions .text-link, .story-actions .inline { font-size:13px; gap:6px; }
+    h1,h1:lang(zh) { font-size:clamp(1.8125rem,7.7vw,2.5rem); margin-block:20px; }
+    .prose { font-size:1.0625rem; }
+    .story-actions .text-link, .story-actions .inline { font-size:0.8125rem; gap:6px; }
     .paper-column { margin-top:30px; }
+  }
+  @media(max-width:343px) {
+    h1.business { font-size:clamp(1.6875rem,8.44vw,1.8125rem); }
   }
 </style>

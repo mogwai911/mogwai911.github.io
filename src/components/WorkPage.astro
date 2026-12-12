@@ -10,16 +10,16 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const zh = lang === 'zh';
 const title = zh ? '作品' : 'Work';
-const description = zh ? '我在三个项目里追问同一个问题。AI 做完一件事，我们怎么知道它做对了？' : 'One question runs through these projects. When an AI tool finishes a task, how do we know it worked?';
+const description = zh ? '三个项目，同一个问题。AI 完成任务后，我们怎样验证结果？' : 'One question runs through these projects. When an AI tool finishes a task, how do we know it worked?';
 ---
 <BaseLayout {lang} title={title+' — Kylian'} path="/work/" {description}>
-  <PageTitle {title} label={zh?'项目案例':'Case studies'} summary={description} />
+  <PageTitle graphic="work" {title} label={zh?'项目案例':'Case studies'} summary={description} />
   <section aria-label={zh?'作品列表':'Projects'} class="frame work-shelf">
     <div class="shelf-bar">
       <div class="eyeline"><span class="signal"></span>{zh ? '全部项目' : 'All projects'} <span class="total">({String(cases.length).padStart(2,'0')})</span></div>
       <div hidden class="view-toggle" role="group" aria-label={zh?'浏览方式':'Project view'} data-views>
-        <button type="button" data-view="grid" aria-pressed="true" aria-controls="project-list"><Icon name="grid" size={16}/>{zh?'图册':'Grid'}</button>
-        <button type="button" data-view="list" aria-pressed="false" aria-controls="project-list"><Icon name="list" size={17}/>{zh?'列表':'List'}</button>
+        <button type="button" data-view="grid" aria-pressed="false" aria-controls="project-list"><Icon name="grid" size={16}/>{zh?'图册':'Grid'}</button>
+        <button type="button" data-view="list" aria-pressed="true" aria-controls="project-list"><Icon name="list" size={17}/>{zh?'对比':'Compare'}</button>
       </div>
     </div>
     <ProjectCards {lang} detailed />
@@ -35,7 +35,17 @@ const description = zh ? '我在三个项目里追问同一个问题。AI 做完
     grid.classList.toggle('list',view === 'list');
     buttons.forEach(b => b.setAttribute('aria-pressed', String(view===b.dataset.view)));
   }
-  try { if (sessionStorage.getItem(key)==='list') setView('list'); } catch { /* Storage is optional. */ }
+  // An explicit entry point takes priority over the last general view.
+  const url=new URL(location.href);
+  const view=url.searchParams.get('view');
+  if (view==='list'||view==='grid') {
+    setView(view);
+    try { sessionStorage.setItem(key,view); } catch { /* Private mode. */ }
+    url.searchParams.delete('view');
+    history.replaceState(history.state,'',url);
+  } else {
+    try { if (sessionStorage.getItem(key)==='grid') setView('grid'); } catch { /* Storage is optional. */ }
+  }
   toggles.hidden=false;
   buttons.forEach(b => b.addEventListener('click', () => {
     const value=b.dataset.view!;
@@ -48,46 +58,55 @@ const description = zh ? '我在三个项目里追问同一个问题。AI 做完
 .shelf-bar, .view-toggle, .view-toggle button { display:flex; align-items:center; }
 .shelf-bar { border-top:1px solid var(--ink); padding-block:13px 17px; justify-content:space-between; min-height:74px; }
 .total { color:var(--muted); }
-.view-toggle { gap:3px; font-size:14px; }
+.view-toggle { gap:3px; font-size:0.875rem; }
 .view-toggle button { justify-content:center; min-height:44px; gap:8px; padding:0 14px; font-weight:540; }
 .view-toggle button[aria-pressed="true"] { background:var(--ink); color:white; }
 .view-toggle button:not([aria-pressed="true"]):hover { background:var(--wash); }
 .detailed .card-type p { margin-top:4px; line-height:1.65; }
-.detailed .work-fact { margin-top:auto; }
-.detailed .card-type p { padding-bottom:28px; }
-.cards.list { display:block; }
-.cards.list .work-card {
-  display:grid; grid-template-columns: minmax(150px,.72fr) 2.85fr;
-  gap:clamp(20px,3.2vw,64px); padding:30px 0; border-block-start:1px solid var(--line); align-items:center;
-}
-.cards.list .work-card:last-child { border-bottom:1px solid var(--line); }
-.list .card-type { display:grid; grid-template-columns:1.7fr 1fr; padding:0; column-gap:6vw; }
-.list .card-type p { padding-bottom:0; font-size:15px; max-width:58ch; }
-.list .work-fact { grid-column:2; grid-row:1/span 3; flex-direction:column; align-items:start; gap:11px; align-self:center; border:0; border-left:1px solid var(--line); padding:8px 25px 8px 3vw; margin-block:auto; }
-.list .work-fact b { font-size:clamp(36px,3.6vw,68px); }
-.list .project-info, .list .card-action { justify-content:start; gap:18px; }
-@media(max-width:940px){
-  .list .card-type { grid-template-columns:1.7fr .8fr; column-gap:3vw; }
-  .list .work-fact { padding-right:0; }
-  .detailed .work-fact { gap:10px; }
-  .detailed .card-type p { font-size:15px; }
+.detailed:not(.list) .work-fact { margin-top:auto; min-height:76px; }
+.detailed:not(.list) .card-type p { padding-bottom:28px; }
+.detailed:not(.list) :is(.columns,.comparison), .list .description { display:none; }
+.cards.list { display:block; --cols:minmax(0,1.09fr) minmax(0,1.42fr) minmax(0,1fr) 35px; --gutter:clamp(18px,3.5vw,74px); }
+.list .columns, .cards.list .work-card { display:grid; grid-template-columns:var(--cols); column-gap:var(--gutter); }
+.list .columns { padding:15px 0; color:var(--muted); border-bottom:2px solid var(--ink); }
+.cards.list .work-card { display:grid; padding:clamp(28px,3vw,62px) 0; align-items:center; border-bottom:1px solid var(--line); position:relative; }
+.list .work-card::before { content:""; position:absolute; inset:2px -2vw; z-index:-1; background:linear-gradient(100deg,#e7f7f0,#e1f7f566); transform:scaleX(.97); opacity:0; transition:transform .32s var(--ease),opacity .25s; }
+.list .work-card:is(:hover,:focus-within)::before { transform:none; opacity:1; }
+.list .work-card:is(:hover,:focus-within) .card-action h2 { color:var(--jade); }
+.list .card-cover { display:none; }
+.list .card-type, .list .card-action { display:contents; }
+.list .card-action h2 { grid-area:2/1; font:710 clamp(1.4375rem,2.15vw,2.375rem)/1.18 var(--display); margin-top:8px; transition:color .24s; align-self:start; }
+.list .project-info { justify-content:start; gap:16px; grid-area:1/1; align-self:end; }
+.list .comparison { grid-area:1/2/3/3; }
+.list .comparison strong { display:block; text-wrap:balance; font-size:clamp(1rem,1.19vw,1.3125rem); font-weight:650; line-height:1.53; }
+.list .comparison span { display:block; text-wrap:pretty; margin-top:6px; color:var(--muted); line-height:1.6; font-size:0.9375rem; }
+.list .work-fact { grid-area:1/3/3/4; border:none; gap:13px; margin:0; padding:0; }
+.list .work-fact span { text-wrap:balance; }
+.list .work-fact b { font:400 clamp(2.125rem,3vw,3.375rem)/1 var(--condensed); letter-spacing:.01em; color:var(--jade); }
+.list .card-arrow { grid-area:1/4/3/5; }
+@media(max-width:1060px){
+  .cards.list { --gutter:22px; --cols:minmax(0,1fr) minmax(0,1.35fr) minmax(0,.77fr) 25px; }
+  .list .project-info { flex-wrap:wrap; gap:4px 12px; }
+  .list .work-fact { flex-direction:column; gap:6px; align-items:start; }
+  .detailed:not(.list) .work-fact { gap:11px; }
 }
 @media(max-width:750px){
-  .view-toggle button { padding:0 10px; font-size:13px; gap:6px; }
+  .view-toggle button { padding:0 10px; font-size:0.8125rem; gap:6px; }
   .shelf-bar { padding-block:10px 14px; min-height:68px; }
   .shelf-bar .eyeline { gap:7px; }
-  .cards.list .work-card { grid-template-columns:1fr; gap:0; padding-block:17px; }
-  .list .card-cover { display:none; }
-  .list .card-type { display:flex; }
-  .list .card-action { justify-content:space-between; }
-  .list .work-fact { flex-direction:row; padding:0; border:none; align-items:center; align-self:stretch; }
-  .list .work-fact b { font-size:28px; }
-  .list .work-fact span { max-width:36ch; }
-  .list .card-type p { display:none; }
-  .list .card-action { margin-bottom:17px; }
-  .detailed .card-type p { padding-bottom:18px; }
+  .list .columns { display:none; }
+  .cards.list .work-card { grid-template-columns:1fr 28px; row-gap:0; column-gap:8px; padding-block:24px; align-items:center; }
+  .cards.list .work-card:first-of-type { border-top:1px solid var(--line); }
+  .list .card-action h2 { font-size:clamp(1.4375rem,6.5vw,2rem); margin-top:7px; }
+  .list .card-arrow { grid-area:2/2; }
+  .list .comparison { grid-area:3/1/4/3; margin:15px 0; }
+  .list .comparison span { font-size:0.875rem; }
+  .list .work-fact { grid-area:4/1/5/3; flex-direction:row; align-items:center; gap:12px; }
+  .list .work-fact b { font-size:1.875rem; }
+  .detailed:not(.list) .card-type p { padding-bottom:16px; }
 }
-@media(max-width:365px) {
+@media(max-width:390px) {
   .shelf-bar .total { display:none; }
+  .view-toggle button { gap:5px; padding-inline:8px; }
 }
 </style>

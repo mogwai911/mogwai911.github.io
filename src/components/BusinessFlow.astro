@@ -17,19 +17,21 @@ const flow=project.workflow[lang];
       {i!==flow.stages.length-1 && <Icon name="right" size={18}/>}
     </li>)}
   </ol>
-  <div class="fork">
+  <div class="fork" id="scenario" tabindex="-1" data-chapter>
     <span class="micro">{flow.decision.actor}</span>
     <h4>{flow.decision.title}</h4>
     <p>{flow.decision.text}</p>
   </div>
   <fieldset class="paths">
     <legend>{zh?'选择一种情况，查看下一步':'Choose a scenario to see what happens next'}</legend>
-    {flow.branches.map((branch,i)=>
-      <label class="outcome">
-        <input type="radio" name="scenario" value={i} checked={i===0} aria-controls={'result-'+i}/>
-        <span>{branch.condition}</span>
-      </label>
-    )}
+    <div class="branch-options">
+      {flow.branches.map((branch,i)=>
+        <label class="outcome">
+          <input type="radio" name="scenario" value={i} checked={i===0} aria-controls={'result-'+i}/>
+          <span>{branch.condition}</span>
+        </label>
+      )}
+    </div>
     <div class="branch-result" aria-live="polite" aria-atomic="true">
       {flow.branches.map((branch,i)=>
         <div id={'result-'+i} class="branch">
@@ -45,8 +47,8 @@ const flow=project.workflow[lang];
   </div>
 </div>
 <style>
-  .flow h3 { font-size:clamp(21px,1.9vw,32px); margin-bottom:28px; }
-  .flow p { line-height:1.54; font-size:15px; margin-top:6px; }
+  .flow h3 { font-size:clamp(1.3125rem,1.9vw,2rem); margin-bottom:28px; }
+  .flow p { line-height:1.54; font-size:0.9375rem; margin-top:6px; }
   .flow p:lang(zh) { line-height:1.74; }
   .flow strong { font-weight:620; display:block; line-height:1.33; }
   .stages { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4.4%; }
@@ -58,31 +60,36 @@ const flow=project.workflow[lang];
   .fork { padding:24px 30px 28px; color:var(--paper); background:var(--ink); position:relative; margin:38px 0 18px; }
   .fork::before { content:""; position:absolute; bottom:100%; left:50%; height:25px; border-left:1px solid var(--ink); }
   .fork::after { content:""; position:absolute; left:50%; width:14px; height:14px; background:inherit; bottom:-6px; transform:translateX(-50%) rotate(45deg); }
-  .fork .micro { color:#9bdfcd; }
-  .fork h4 { margin:5px 0 0; line-height:1.4; font-size:clamp(20px,1.62vw,28px); font-weight:560; letter-spacing:-.015em; }
+  .fork .micro { color:#c4f270; }
+  #scenario { scroll-margin-top:calc(var(--anchor) + 61px); }
+  #scenario:focus-visible { outline:2px solid var(--jade); outline-offset:3px; }
+  .fork h4 { margin:5px 0 0; line-height:1.4; font-size:clamp(1.25rem,1.62vw,1.75rem); font-weight:560; letter-spacing:-.015em; }
   .fork p { color:#d2d8d4; }
-  .paths { display:grid; grid-template-columns:repeat(3,1fr); padding:0; border:0; margin:0; min-width:0; }
-  .paths legend { padding:10px 0 14px; color:var(--muted); font-size:14px; line-height:1.4; }
-  .outcome { display:flex; align-items:center; justify-content:start; gap:10px; border:1px solid var(--rule); padding:14px; min-height:54px; font-size:14px; line-height:1.32; font-weight:560; cursor:pointer; transition:background .25s; }
+  .paths { padding:0; border:0; margin:0; min-width:0; }
+  /* In WebKit the legend can occupy a fieldset's first grid column. */
+  .branch-options { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .paths legend { padding:10px 0 14px; color:var(--muted); font-size:0.875rem; line-height:1.4; }
+  .outcome { display:flex; align-items:center; justify-content:start; gap:10px; border:1px solid var(--rule); padding:14px; min-height:54px; font-size:0.875rem; line-height:1.32; font-weight:560; cursor:pointer; transition:background .25s; }
   .outcome + .outcome { border-left:none; }
   .outcome:hover { background:#dce8e3; }
-  .outcome:has(:checked) { color:white; background:var(--jade); border-color:var(--jade); }
-  .outcome:has(:focus-visible) { outline:3px solid var(--red); outline-offset:3px; position:relative; z-index:1; }
+  .outcome:has(:checked) { color:var(--spring); background:var(--ink); border-color:var(--ink); }
+  .outcome:has(:checked) input { accent-color:var(--spring); }
+  .outcome:has(:focus-visible) { outline:3px solid var(--jade); outline-offset:3px; position:relative; z-index:1; }
   .outcome input { flex:none; width:16px; height:16px; margin:0; accent-color:#5cc4a6; }
-  .branch-result { grid-column:1/-1; display:grid; background:#dfebe5; padding:24px; color:#0c3430; }
+  .branch-result { display:grid; background:#dfebe5; padding:24px; color:#0c3430; }
   .branch { grid-area:1/1; visibility:hidden; }
   .paths:has([value="0"]:checked) #result-0,
   .paths:has([value="1"]:checked) #result-1,
   .paths:has([value="2"]:checked) #result-2 { visibility:visible; animation:result-in .32s var(--ease); }
   @keyframes result-in { from { opacity:.25; transform:translateY(5px); } }
-  .cycle { display:flex; gap:14px; padding:24px 0; align-items:start; border-bottom:1px solid var(--line); }
+  .cycle { display:flex; gap:14px; padding:24px 0 0; align-items:start; }
   .cycle :global(.icon) { color:var(--jade); margin-top:4px; }
   @supports not selector(:has(*)) {
     .branch { grid-area:auto; visibility:visible; padding-bottom:12px; }
     .outcome { display:none; }
   }
   @media (max-width:960px) {
-    .outcome { font-size:13px; padding:10px; }
+    .outcome { font-size:0.8125rem; padding:10px; }
   }
   @media(max-width:680px) {
     .flow h3 { margin-bottom:18px; }
@@ -93,10 +100,27 @@ const flow=project.workflow[lang];
     .stage-id { margin-bottom:6px; }
     .fork { padding:16px 18px 20px; margin-top:0; }
     .fork::before { display:none; }
-    .paths { grid-template-columns:1fr; }
-    .outcome { padding:12px 14px; min-height:48px; font-size:15px; }
+    .branch-options { grid-template-columns:1fr; }
+    .outcome { padding:12px 14px; min-height:48px; font-size:0.9375rem; }
     .outcome + .outcome { border-left:1px solid var(--rule); border-top:0; }
     .branch-result { padding:20px; }
+  }
+  @media(max-height:500px) and (min-width:540px) {
+    .fork { padding:13px 18px 16px; margin-bottom:5px; }
+    .fork h4 { font-size:1.125rem; margin-top:1px; }
+    .fork p { margin-top:4px; font-size:0.875rem; line-height:1.5; }
+    .branch-options { grid-template-columns:repeat(3,minmax(0,1fr)); }
+    .paths legend { padding:8px 0; font-size:0.8125rem; }
+    .outcome { min-height:44px; padding:6px 9px; font-size:0.8125rem; }
+    .outcome+.outcome { border-left:0; border-top:1px solid var(--rule); }
+    .branch-result { padding:13px 18px; }
+    .branch-result p { font-size:0.875rem; line-height:1.5; }
+    #scenario { scroll-margin-top:calc(var(--anchor) + 46px); }
+  }
+  @media(max-height:340px) and (min-width:540px) {
+    .fork { padding-block:8px 10px; margin-bottom:2px; }
+    .paths legend { padding-block:6px; }
+    .branch-result { padding-block:10px; }
   }
   @media print {
     .branch { grid-area:auto; visibility:visible; margin-block:12px; }

@@ -22,13 +22,13 @@ const interests = [
   <AtlasHero {lang} />
   <section class="frame home-selected" id="selected" data-chapter aria-labelledby="work-title">
     <Heading title={zh?'作品精选':'Selected work'} id="work-title">
-      <a href={localize(lang,'/work/')} class="inline">{zh?'全部作品':'All work'}<Icon name="right" size={18}/></a>
+      <a href={localize(lang,'/work/?view=list')} class="inline">{zh?'项目对比':<span>Compare<span class="compare-tail"> projects</span></span>}<Icon name="right" size={18}/></a>
     </Heading>
     <ProjectCards {lang} />
   </section>
   <section class="frame home-off rule" id="interests" data-chapter aria-labelledby="hobbies-title">
     <a href={localize(lang,'/f1/')} class="photo photo-link">
-      <img src="/images/f1-notes-1800.webp" srcset="/images/f1-notes-960.webp 960w, /images/f1-notes-1800.webp 1800w" sizes="(max-width: 750px) 90vw, 49vw" alt={zh ? '我在德国拍摄的方程式赛车，进入 F1 短札' : 'A formula car I photographed in Germany. Read F1 notes.'} width="1800" height="1200" loading="lazy"/>
+      <img src="/images/f1-notes-1800.webp" srcset="/images/f1-notes-960.webp 960w, /images/f1-notes-1800.webp 1800w" sizes="(max-width: 750px) 162vw, 87vw" alt={zh ? '我在德国拍摄的方程式赛车前翼，进入 F1 短札' : 'Front wing of a formula car I photographed in Germany. Read F1 notes.'} width="1800" height="1200" loading="lazy"/>
       <span class="micro">DE &nbsp; / &nbsp; {zh?'个人摄影':'Personal photograph'}</span>
     </a>
     <div>

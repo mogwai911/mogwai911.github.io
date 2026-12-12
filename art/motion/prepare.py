@@ -18,7 +18,8 @@ grid=out/'camera'
 fonts=out/'fonts'
 for d in [out,grid,fonts]: d.mkdir(exist_ok=True,parents=True)
 for family,axes in [('bodoni-moda',dict(wght=660,opsz=16)),('inter',dict(wght=640)),('plex-mono',{}),('serif-sc',dict(wght=900))]:
-    font=TTFont(root/'public/fonts'/(family+'.woff2'))
+    assets=root/('public/fonts' if family=='plex-mono' else 'art/motion/fonts')
+    font=TTFont(assets/(family+'.woff2'))
     font.flavor=None
     if axes:font=instantiateVariableFont(font,axes)
     font.save(fonts/(family+'.ttf'))

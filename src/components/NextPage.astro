@@ -2,19 +2,44 @@
 import type { Lang } from '../data/content';
 import { localize } from '../data/atlas';
 import Icon from './Icon.astro';
-interface Props { lang: Lang; back?: string; backText?: string; path: string; title: string; label?: string }
-const { lang, back, backText, path, title, label } = Astro.props;
+import NoteTitle from './NoteTitle.astro';
+interface Props { lang: Lang; back?: string; backText?: string; backLabel?: string; path: string; title: string; label?: string }
+const { lang, back, backText, backLabel, path, title, label } = Astro.props;
 const zh = lang==='zh';
 ---
 <nav class="next-page" aria-label={zh?'继续浏览':'Continue browsing'}>
-  <div class="frame">
-    {back && <a href={localize(lang,back)} class="text-link"><Icon name="left" size={18}/>{backText}</a>}
+  <div class:list={['frame',{'paired':backLabel}]}>
+    {back && (backLabel?
+      <a href={localize(lang,back)} class="return-article">
+        <Icon name="left" size={40} weight={1.45}/>
+        <div><span class="eyeline"><i class="signal"></i>{backLabel}</span><strong><NoteTitle title={backText??''}/></strong></div>
+      </a> :
+      <a href={localize(lang,back)} class="text-link"><Icon name="left" size={18}/>{backText}</a>
+    )}
     <a href={localize(lang,path)} class="continuation">
       <div>
         <span class="eyeline"><i class="signal"></i>{label ?? (zh ? '接下来' : 'Up next')}</span>
-        <strong>{title}</strong>
+        <strong>{path.startsWith('/f1/')?<NoteTitle {title}/>:title}</strong>
       </div>
       <Icon name="right" size={42} weight={1.45}/>
     </a>
   </div>
 </nav>
+
+<style>
+  .next-page .paired { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:stretch; gap:4.4vw; }
+  .paired a { display:flex; align-items:center; gap:clamp(18px,2vw,36px); width:100%; }
+  .paired .eyeline { color:var(--muted); }
+  .paired strong { display:block; font-weight:620; font-size:clamp(1.375rem,2vw,2.3125rem); margin-top:10px; line-height:1.28; text-wrap:balance; letter-spacing:-.025em; }
+  .paired strong:lang(zh) { letter-spacing:0; line-height:1.46; }
+  .paired a:hover { color:var(--jade); }
+  .return-article :global(.icon) { transition:transform .28s var(--ease); }
+  .return-article:hover :global(.icon) { transform:translateX(-5px); }
+  @media(max-width:750px){
+    .next-page .paired { grid-template-columns:1fr; gap:20px; }
+    .paired .continuation { border-top:1px solid var(--line); padding-top:20px; }
+    .paired a { gap:14px; }
+    .paired strong { font-size:1.375rem; }
+    .paired :global(.icon) { width:30px; }
+  }
+</style>

@@ -1,118 +1,61 @@
-# Atlas Phase 1 Design QA
+# 验收记录
 
-## Evidence
+2026 年 12 月 12 日。Linux 中使用 Node.js 24.22.3 构建，浏览器为 Playwright 驱动的 Chromium 156.0.8078.79、Firefox 162.0 和 WebKit 27.2。所有网页测试均针对本地静态构建。原站还在 [mogwai911.github.io](https://mogwai911.github.io/)，未向线上分支推送。
 
-- Source visual truth: `%USERPROFILE%\Downloads\个人网站 · 地图志概念稿.pdf`
-- The clean Ardot invitation URL was opened successfully but resolved to the phone-login screen in the isolated browser session. No canvas content was inferred from that screen; the supplied four-page PDF was used as the exact visual source.
-- Rendered source frames:
-  - `%USERPROFILE%\.codex\visualizations\2026\08\21\01a0243c-7c1b-7a73-9677-96644e9ae7e6\atlas-phase1-readiness\frame-1.png` — 1440 × 3171
-  - `%USERPROFILE%\.codex\visualizations\2026\08\21\01a0243c-7c1b-7a73-9677-96644e9ae7e6\atlas-phase1-readiness\frame-2.png` — 390 × 3022
-- Browser implementation: `http://127.0.0.1:4321/`
-- Desktop implementation screenshot: `%USERPROFILE%\.codex\visualizations\2026\08\21\01a0243c-7c1b-7a73-9677-96644e9ae7e6\atlas-phase1-implementation\home-1440-final.png`
-- Mobile implementation screenshot: `%USERPROFILE%\.codex\visualizations\2026\08\21\01a0243c-7c1b-7a73-9677-96644e9ae7e6\atlas-phase1-implementation\home-390-final.png`
-- Focused route screenshot: `%USERPROFILE%\.codex\visualizations\2026\08\21\01a0243c-7c1b-7a73-9677-96644e9ae7e6\atlas-phase1-implementation\home-390-route-final.png`
-- Focused Cartouche screenshot: `%USERPROFILE%\.codex\visualizations\2026\08\21\01a0243c-7c1b-7a73-9677-96644e9ae7e6\atlas-phase1-implementation\home-390-contact-links.png`
-- Phase 1.5 desktop Hero screenshot: `%USERPROFILE%\.codex\visualizations\2026\08\21\01a0243c-7c1b-7a73-9677-96644e9ae7e6\atlas-phase1-5\home-hero-final.png`
-- Phase 1.5 desktop Route screenshot: `%USERPROFILE%\.codex\visualizations\2026\08\21\01a0243c-7c1b-7a73-9677-96644e9ae7e6\atlas-phase1-5\home-route-final.png`
-- Phase 1.5 combined comparisons: `compare-hero.png` and `compare-route.png` in the same directory.
+## 核对结果
 
-## Normalization
+| 检查 | 范围与结果 |
+| --- | --- |
+| 静态检查 | Astro 类型检查无报错和警告。46 个 HTML 文件，包含 30 个正式地址、15 个英文旧地址和一张双语 404 |
+| 站点地图和资源 | 30 张独立分享图均为 1200 × 630，含替代文本。校验 1151 处页面引用、617 处页内锚点或标识引用、705 处资源引用，含重复使用。站内入口可达，站点地图只列正式地址 |
+| 浏览器操作 | `npm test` 全部 112 项通过。每个引擎 36 项，另有 4 项 Chromium 专项检查 |
+| 普通字号 | 31 个页面，Chromium 18 种宽度，Firefox 和 WebKit 各 7 种，共 992 个页面与宽度组合。范围为 320 至 2560 CSS 像素 |
+| 放大字号与横屏 | 另外将 7 页根字号调至 32px，测试 5 种视口、3 个引擎，共 105 组。横屏单独试了 568 × 320 至 915 × 412 的五种尺寸 |
+| 无障碍 | Chromium 的 axe 检查覆盖 390、1440 两档宽度下的 31 页、图册模式、FOMO 看图弹层，另测手机菜单，共 67 个状态。在启用的规则中没有报告违规项 |
+| 可视化记录 | 交付版 62 张首屏，分别为 1440 × 900 和 390 × 844，另有同一构建的 62 张全页长图。阶段浏览器截图和模型试片单独归档，详见[迭代记录](docs/ITERATIONS.md) |
+| 隐私 | 使用原仓库隐私检查规则扫过工程、构建文本和本地 Git 历史。站内操作使用本机存储，表单与分析脚本不参与浏览过程 |
 
-- Desktop comparison: source cropped to 1426 × 891; implementation 1426 × 891; CSS viewport requested at 1440 × 900; device density 1×.
-- Mobile comparison: source cropped to 376 × 814; implementation 376 × 814; CSS viewport requested at 390 × 844; device density 1×.
-- State: initial viewport for Hero; scrolled settled state for Route and Cartouche.
-- Combined comparisons:
-  - `compare-desktop-final.png`
-  - `compare-mobile-final.png`
-  - `compare-mobile-route-final.png`
-  - `compare-mobile-cartouche-final.png`
+## 可以直接重走的路径
 
-## Fidelity Review
+1. 在中文首页点「打个招呼」，连续再点。动作只响应一次，不会层层叠加。开启减少动态后，问候仍有文字反馈。改选武陵源，在「看地形对照」中核对同一个样点，再拖动分界、换画法、切换语言。
+2. 首页进入作品，比较三个项目。在图册里打开 FOMO Firewall，操作文章分流、放大界面、拖动原图、切换截图。按 Esc 退出，键盘回到原入口。再从首页明确打开「项目对比」，应始终进入表格视图。
+3. 在 TB2 里定位一次失败。点案例章节、改语言、返回项目概览。访问 GeoAgent 的三个取样点，核对地图与读数。使用手机菜单跳到联系区再后退，焦点应回到原来的开关。
+4. 从旧 F1 链接进入系列，打开一篇文章、复制链接、读下一篇，从第三篇回到第一篇。桌宠计时测试覆盖暂停、跨语言继续、完成与重置。
+5. 请求不存在的地址，检查 HTTP 404、双语主页、目录和小图的迷路姿势。关掉 JavaScript 再试主要导航、案例选择、截图链接、短札和视频原生控件。
+6. 模拟存储被拒绝、场景图延迟且响应乱序、首次挥手图片失败、影片返回 503。存储关闭时偏好可能无法跨页保留，当页操作仍能继续。影片故障时仍能读文字说明和使用地形对照。
 
-- Fonts and typography: the Phase 1 system-serif fallback failed visual review on Windows, so the approved Phase 1.5 path is now active. The four Chinese Atlas headings use a self-hosted 11,740-byte Noto Serif SC Bold subset with `font-display: swap`, homepage-only preload, `font-synthesis: none`, and the source-matched Hero line-height/letter-spacing. The real Allura wordmark and all English typography remain unchanged.
-- Spacing and layout: Hero keeps the live Vienna crop and right-side desktop copy. Route is staggered above 780px and becomes a single column at 780px and below. Marginalia and Cartouche follow the approved desktop/mobile reading order.
-- Colors and tokens: existing navy, royal blue, cream, and gold tokens are retained; information text uses `--gold-text` without opacity.
-- Image quality and assets: Vienna, AIGC, and project poster systems use the existing production assets and CSS. One scoped WOFF2 subset and its OFL 1.1 license were added; no bitmap changed.
-- Copy and content: existing role, intro, project summaries, CTA copy, Email, and X are preserved. The mobile implementation intentionally restores X even though the concept crop omits it.
-- Interaction and accessibility: whole station anchors are keyboard-focusable; focus outlines remain visible; menu, CTA, project, hobby, Email, and X links are functional. Route and grid layers do not intercept pointer events.
+## 内容与数据
 
-## Comparison History
+- [TB2 评测原表](https://github.com/mogwai911/agent-failure-diagnosis-case-study/blob/main/docs/evaluation.md)将开发集、测试集和两种口径分开。本站开发集 25 例，严格 88%、宽松 92%。测试集 20 例，严格 70%、宽松 75%。列表上采用 75%。三件作品的交互样例都在浏览器本地运行。
+- 地形数字来自投影选取的高程样点，山名标识取景地区。黄山首页样点 694 米。用户切景后样点、读数、按钮去向和无障碍描述一并变动。
+- F1 商业篇引用的是 Liberty Media 截至 2025 年末的[年度报告](https://www.sec.gov/Archives/edgar/data/1560385/000110465926020653/lmca-20251231x10k.htm)。用 SEC 正文替换了返回 403 的原始 PDF。
+- 站内引用的 16 个不同站外网页地址中，14 个自动访问返回 200。X 个人页与 Petdex 桌宠页返回 403，保留原始链接，未确认访客实际打开时的状态。桌宠页先列[开发者的 GitHub 安装说明](https://github.com/mogwai911/chen-qianyu-codex-pet)，其中还说明了两个渠道的版本差异。
 
-### Pass 1
+## 首次访问资源抽样
 
-- P2: the primary Hero CTA remained outlined instead of using the concept's gold emphasis.
-- P2: the existing fine-pointer cursor mark appeared in narrow responsive screenshots.
-- P2: the Route line read as a generic solid timeline rather than the concept's lighter mapped path.
+在本地静态服务上，使用全新的 Chromium 浏览器上下文逐页打开。保持正常动效，不滚动、不点击，等待字体就绪后再观察 750 毫秒。表中按导航和资源的 `encodedBodySize` 合计，以 KiB 四舍五入，不计响应头。本地服务没有再压缩 HTML 和脚本。原始数据可通过 `npm run review:measure` 生成到 `output/measurements.json`。
 
-Fixes applied:
+| 页面 | 1440 × 900，1 倍 | 390 × 844，3 倍 | 320 × 740，2 倍 |
+| --- | --- | --- | --- |
+| 英文首页 | 509 | 824 | 509 |
+| 中文首页 | 740 | 1055 | 740 |
+| 中文作品对比 | 402 | 402 | 402 |
+| 中文地形图集 | 800 | 800 | 800 |
+| 中文 FOMO 案例 | 499 | 558 | 558 |
+| 中文 F1 目录 | 435 | 511 | 435 |
+| 中文桌宠 | 454 | 454 | 454 |
 
-- Scoped the gold-filled CTA treatment to the Chinese Atlas Hero.
-- Hid the pointer-only cursor mark at 780px and below.
-- Changed the static Route path to a fine dashed stroke while keeping markers owned by station DOM nodes.
+全部 31 页 × 3 档首次加载，共 93 次。在上述采样窗口内，无站外网络请求、运行时异常或提前请求挥手动画和短片的情况。两版首页观察到的无输入布局偏移之和均为零，全站本次最高 0.0084，出现在 320 宽的英文地形页。交付采样见源码中的 `docs/measurements.json`。这些数值只描述本地观察窗口，不能推算真实访客的加载时间或 Core Web Vitals 成绩。
 
-### Pass 2
+## 可编辑工程
 
-- Desktop Hero, mobile Hero, mobile Route, and mobile Cartouche were recaptured and recombined with matching source crops.
-- No actionable P0, P1, or P2 mismatch remains.
-- Intentional deviations: real Allura header identity; preserved live photo crop; complete mobile intro, CTA, Email, X, and Contact copy; no optional footer scale.
+将七个 Blender 场景移到新目录重新打开。六个模型低采样试渲染通过，短片核对外链与图像序列后，重算第 1、51、100、141 和 168 帧，和原输出逐像素一致。三个浏览器引擎中检查了用户触发播放、跳转至第 5 秒以及播放结束。详见[制作说明](art/README.md)。
 
-### Pass 3 — Phase 1.5 typography and Route correction
+## 离线手册与发布文件
 
-- Source inspection confirmed the heading face is Noto Serif SC Bold, not an arbitrary platform Song/SimSun rendering.
-- Hero line-height and tracking were calibrated against the rendered source rather than OCR output.
-- The desktop Route now follows a visible long S-curve with separate low-opacity solid and round-dash layers, matching the source's two-stroke treatment. Station markers remain owned by their station anchors and align without runtime geometry measurement.
-- The 780px-and-below Route intentionally remains straight, matching the mobile source rather than forcing the desktop curve into a narrow column.
-- The desktop Route heading returns to the source hierarchy: eyebrow above, a constrained two-line title at left, and the all-work link at right.
-- Side-by-side source/implementation inspection found no remaining actionable typography or Route mismatch for this correction.
+- `npm run review:check` 以本机临时 HTTP 地址载入单文件 HTML，载入之后模拟断网。云端测试浏览器限制直接访问 `file:` 地址。测试覆盖 320、390、768、1440 四种宽度，以及首屏比较、全站预览、长图滚动到页尾、放大还原、键盘、逐轮切换、深链接、打印准备和关闭脚本后阅读文字记录。链接到参考站的外部资料仍需要联网。
+- 三个独立构建中均有 152 个发布文件，文件内容逐字节相同。测试用服务器实测正常地址返回 200，未知地址返回自定义 404，视频的部分字节请求返回 206。交付版不包含本地测试器、说明文档或建模程序。
 
-## Browser Verification
+## 边界
 
-- Responsive widths checked: 1440, 1280, 1051 side, 1050, 1024, 781 side, 780 side, 431 side, 430, 390, 320.
-- Chinese and English desktop/mobile home pages checked.
-- Horizontal overflow: none at tested widths.
-- Mobile menu: opens, exposes Email, and closes with Escape.
-- Console errors and warnings: none.
-- Reduced motion: `motion-ready` is not enabled and all reveal content remains visible.
-- JavaScript disabled: Hero intro, three stations, Email, X, and all main copy remain readable.
-- 200% equivalent reflow: checked at a 720 CSS-pixel layout with no overflow or clipped contact links.
-
-## Follow-up Polish
-
-- Route stroke-on-scroll remains Phase 2 by contract. It was not silently added during this Phase 1.5 visual correction because it adds scroll-progress JavaScript, reduced-motion behavior, resize handling, and a separate acceptance pass.
-- English Atlas typography remains deferred.
-
-## English Atlas Adaptation — 2026-08-22
-
-### Evidence and normalization
-
-- Source visual truth: the approved Chinese Atlas homepage rendered at `http://127.0.0.1:4321/`.
-- Implementation: `http://127.0.0.1:4321/en/` and `http://127.0.0.1:4321/en/projects/tb2-diagnostics/`.
-- Desktop Hero comparison: `atlas-en-adaptation/15-hero-comparison.png`, combining `11-zh-hero-reference.png` and `13-en-hero-final.png`.
-- Desktop Route comparison: `atlas-en-adaptation/16-route-comparison.png`, combining `12-zh-route-reference.png` and `14-en-route-final.png`.
-- English TB2 continuation: `atlas-en-adaptation/07-en-tb2-continuation.png`.
-- Mobile navigation and Route: `atlas-en-adaptation/09-en-mobile-menu.png` and `atlas-en-adaptation/10-en-mobile-route.png`.
-- Desktop CSS viewport: 1440 × 1000; captured pixels: 1426 × 990; device density 1×.
-- Mobile CSS viewport: 390 × 844; captured pixels: 376 × 814; device density 1×.
-- State: settled initial Hero; scrolled Route with reveal transitions completed; expanded mobile navigation; settled TB2 evidence/continuation section.
-
-### Fidelity review
-
-- Fonts and typography: English Atlas headings use an editorial serif stack (`Iowan Old Style`, `Palatino Linotype`, `Book Antiqua`, `Georgia`) while retaining the existing sans-serif body and navigation. The longer English Hero wraps to three lines by design; hierarchy and copy column remain aligned with the Chinese source.
-- Spacing and layout rhythm: English now uses the same Atlas grid, staggered three-station Route, Marginalia section, and Cartouche. Desktop and 390px mobile captures show no clipped headings, collapsed cards, or horizontal overflow.
-- Colors and tokens: English uses the same navy, cream, royal blue, and gold system as the approved Chinese page. No new color tokens were introduced.
-- Image quality and asset fidelity: the existing Vienna photo, AIGC image, and project-poster system are reused without raster modification. Route, poster, and Cartouche treatments remain shared CSS.
-- Copy and content: Atlas vocabulary is adapted rather than translated literally (`Plate`, `Station`, `Marginalia`, `Cartouche`). The TB2 overview retains its existing evidence boundaries and now exposes the previously Chinese-only Diagnosis Walkthrough links, continuation card, and language-correct back/overview routes.
-- Interaction and accessibility: English mobile menu opens and exposes Home, Work, Hobbies, About, and Email; station links route to `/en/projects/*`; the English TB2 subnavigation exposes Overview, Diagnosis Walkthrough, and GitHub. Browser console warnings/errors: none.
-
-### Comparison history
-
-- Pass 1 finding (P1): English homepage remained on the legacy three-card branch, creating a visible language mismatch. Fixed by sharing the Atlas Hero, Route, Marginalia, and Cartouche structure across both languages.
-- Pass 1 finding (P1): English TB2 excluded the earlier Diagnosis Walkthrough integration. Fixed by removing the language gate and making ProjectSubnav language-aware.
-- Pass 2: same-viewport Hero and Route comparisons found no remaining actionable P0/P1/P2 differences. The English three-line Hero and longer station titles are expected localization differences, not design drift.
-- Pass 2 mobile: menu and staggered Route remain readable at 390px; no actionable P0/P1/P2 issues remain.
-
-### Follow-up polish
-
-- The English display serif is intentionally a stable system stack. A later typography-only pass may bundle a licensed Latin face if identical cross-platform metrics become necessary.
-
-final result: passed
+自动检查使用 axe 的 `wcag2a`、`wcag2aa`、`wcag21a`、`wcag21aa` 和 `wcag22aa` 标签，另有键盘、强制色彩与减少动态测试。本次未在实体手机、VoiceOver 或 NVDA 上验证，自动扫描无法给出整站合规认证。WebKit 测试也无法覆盖所有 iOS 系统版本。外部平台的访问、实际网络延迟和域名上线后的缓存策略仍由各自服务决定。
